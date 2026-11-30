@@ -64,4 +64,6 @@ jobs:
       - name: Check production Hosting artifacts
         if: matrix.directory == 'frontend'
         working-directory: .
-        run: node scripts/Verify-Hosting.mjs
+        run: |
+          node --test scripts/render-release.test.mjs
+          node scripts/Verify-Hosting.mjs

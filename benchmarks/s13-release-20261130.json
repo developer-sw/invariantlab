@@ -1,0 +1,56 @@
+{
+  "checkedOn": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "localVerification": {
+    "mavenCleanVerify": { "tests": 86, "failures": 0, "errors": 0, "skipped": 0, "seconds": 20.446 },
+    "frontendUnitTests": { "passed": 21, "failed": 0 },
+    "frontendProductionBuild": "passed",
+    "browserRegressions": ["workbench", "privacy", "intent", "eight-task participant smoke", "isolated TLS cross-origin API fixture"],
+    "publicReleaseContractTests": 2,
+    "hostingEmulator": { "byteIdenticalFiles": 15, "headersChecked": true, "productionDebugAssignment": false },
+    "renderProfile": {
+      "environment": "local containers",
+      "memoryMiB": 512,
+      "cpuCores": 0.1,
+      "readiness": 200,
+      "allowedOriginPreflight": 204,
+      "missingOrInvalidCredential": 401,
+      "missingOrInvalidOrigin": 403,
+      "authorizedScenarioCatalog": 200,
+      "activeDatabaseConnectionsUsingTLS13": 4,
+      "springAndDatabasePublishedPorts": 0,
+      "bookingRequests": 6,
+      "bookingAcknowledgedWinnerEqualsCommittedWinner": true,
+      "pointsRequests": 8,
+      "pointsBalanceAfter": 990,
+      "pointsReceiptMatched": true,
+      "inferenceInput": "archived h02 extraction",
+      "newFirebaseCalls": 0
+    },
+    "publishedStage6ProtectedPostgresReplays": { "rollback": 1, "combined": 3, "failures": 0 },
+    "priorEvidence": {
+      "frozenTrialRecordsPreserved": 54,
+      "baselineAndStudyIntegrityRechecked": true,
+      "aggregationTestsPassed": 3,
+      "priorJarReplacementRunRecordsMatched": 50
+    }
+  },
+  "publicDeploymentCheck": {
+    "firebaseCliSignedInAccountsAtCheck": 0,
+    "firebaseHostingManagementAccess": "authentication required",
+    "defaultHostingHttps": { "/": 404, "/participant.html": 404, "/api/scenarios": 404 },
+    "renderBlueprintSchema": "validated against official schema",
+    "renderDashboardProvisioning": "not confirmed",
+    "deployedFrontendToDatabaseRunAndExport": "not observed"
+  },
+  "workbenchHandoff": {
+    "localWorkbenchHttp": 200,
+    "localParticipantHttp": 200,
+    "localApiScenarios": ["BOOKING","POINTS"],
+    "existingChromeProfile": "control stopped before input because Windows could not determine the active browser URL",
+    "newMeasuredAppCheckResults": 0,
+    "newMeasuredSdkInferences": 0,
+    "independentlyApprovedNewBrowserReportReceived": false
+  },
+  "humanStudy": { "participantRecordsReceived": 0, "usabilityAndTimeSavings": "unmeasured" }
+}

@@ -4,6 +4,8 @@
 
 ## 로컬 실행
 
+Firebase Hosting과 무료 Render 웹·PostgreSQL 구성, 운영자 접근 방법, 외부 검증 진행 상태는 배포 문서에 있다. [Render 배포](docs/RENDER.md) · [실측 상태](docs/IMPLEMENTATION_STATUS.md)
+
 Windows에서 Docker Desktop의 Linux 엔진, JDK 21, Maven 3.9+, Node 24.18.0과 npm을 사용했다. 저장소 루트에서 PowerShell 창 두 개를 연다.
 
 첫 번째 창에서 프로젝트 전용 PostgreSQL과 Spring API를 시작한다. 스크립트는 PATH 또는 IntelliJ의 Maven을 찾고, 처음 실행할 때 로컬 DB 비밀번호를 Git에서 제외한 `.env`에 생성한다.

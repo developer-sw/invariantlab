@@ -41,3 +41,14 @@ node scripts/Test-RenderRelease.mjs
 스모크는 테스트 전용 CA로 127.0.0.1에 HTTPS 연결하고 인증서 호스트 이름을 검증한다. 별도 컨테이너에서 PostgreSQL TLS와 두 합성 거래를 확인한 뒤 이 실행의 자원만 정리한다.
 
 2026-11-30 Maven `clean verify`는 17:58:21 KST에 완료됐다. 86건 통과, 실패·오류·건너뜀 각 0건, Maven 경과 20.446초. 기존 79건에 Render 인증·CORS 5건, JDBC 주소·TLS 2건을 추가했다. Blueprint는 Render가 배포한 JSON Schema 및 두 `free` 플랜과 빈 DB IP 목록 검사를 통과했다. 공식 스키마 SHA-256은 `13248a0ed6e60d3ba2f770a62b2b3075deffcdb141502d7324b3566c9260444f`다. Render CLI가 설치된 계정에서는 `render blueprints validate render.yaml`로 플랫폼 검증도 실행할 수 있다. [공식 검증 방법](https://render.com/docs/blueprint-spec#validating-blueprints)
+
+`node scripts/Test-RenderRelease.mjs`도 종료 코드 0으로 완료됐다. 웹 컨테이너에 512MiB와 CPU 0.1개를 할당한 뒤 루프백 19443에서 다음 결과를 관측했다.
+
+| 관측 | 실제 결과 |
+| --- | --- |
+| 인증·CORS | 상태 점검 200, preflight 204, 누락·오류 토큰 401, 외부·누락 Origin 403, 운영자 시나리오 목록 200 |
+| 보존된 h02 추출 → Java → DB | 기존 SDK 출처 `IN_CLOUD`, `EXACTLY_ONE` 6건. 독립 기준·보존 후보·DSL 일치. 실행 `f0405847-4c14-42e6-803f-33a393888f59`의 성공 ACK와 DB 커밋 사용자 ID 모두 1 |
+| 포인트 | 실행 `d02f69b4-181c-42a7-8ab5-3a3a249afa1f`, 요청 8개, 커밋 1건, 잔액 990, 영수증 일치 |
+| 내부 연결 | `pg_stat_ssl`에 나타난 앱 연결 4개 모두 TLS 1.3, Spring·PostgreSQL 호스트 공개 포트 각 0개 |
+
+이 실행의 신규 모델 호출은 0회다. 위 UUID는 실행 후 정리된 로컬 전용 DB에 속한다. 실제 Render 운영자 계정의 자원 상태와 외부 HTTPS 관측은 해당 서비스 주소에서 별도로 확인해야 한다.

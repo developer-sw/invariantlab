@@ -135,3 +135,23 @@ Chrome 자동 회귀에서 실제 Spring·PostgreSQL로 수동 예약 두 정책
 사용자는 Spark를 유지하고 로컬 통합과 배포 준비까지 진행하는 방식을 선택했다. 결제 계정 연결, 유료 서비스 가입, 외부 게시 및 Devpost 제출은 수행하지 않았다. 준비된 패키지로 로컬 참가자 파일럿을 시작할 수 있다.
 
 같은 Chrome 프로필에서 [로컬 정식 제품](http://127.0.0.1:5173/)을 열어 **Firebase App Check → Verify App Check**를 누른다. 성공하면 고정 **Explicit booking rule**에 **Prefer on-device**와 공개 합성 입력 동의를 선택해 **Extract intent**를 실행한다. 원문을 읽고 독립 정책과 요청 수를 선택한 뒤 **Compile approved intent**에서 DSL·오라클을 확인한다. 별도 실행 승인 후 **Run verification → Export JSON**을 누르면 다운로드한 파일 하나를 `node scripts/Verify-WorkbenchReport.mjs "<보고서 경로>"`로 로컬 DB와 대조할 수 있다. 이 기술 확인에는 참가자 실험 시간을 합산하지 않는다. [참가 페이지](http://127.0.0.1:5173/participant.html)
+
+## S13–S14 · 무료 외부 배포와 최종 검증
+
+소유자가 Spark Hosting과 Render Free 웹·DB의 외부 배포 및 공개 GitHub 반영을 승인했다. 최초 공개 커밋은 `0abac0c`며 배포 소스와 Blueprint를 담은 `26e0d8e`를 원격 main에 반영했다. 당시 Git 인덱스에 포함된 172개 파일을 검사했고 동결된 benchmark JSON 14개의 원본 바이트가 일치했다. [배포 소스 커밋](https://github.com/developer-sw/invariantlab/commit/26e0d8e) · [배포 검증 수치](../benchmarks/s13-release-20261130.json)
+
+| 범위 | 11월 30일에 확인한 결과 |
+|---|---|
+| Java 및 PostgreSQL | Maven clean verify 86/86, 실패·오류·스킵 0. 기존 79개에 Render 인증·CORS 및 DB 연결 검증 7개를 추가했다. 로컬에서 512MiB·0.1 CPU로 Render 프로필을 기동했다. 실제 DB에서 예약 요청 6개의 성공 응답과 커밋 사용자가 일치했고, 포인트 요청 8개 후 잔액은 990이었다. 활성 DB 연결 4개는 모두 TLS 1.3이었다. |
+| 제품·참가 화면 | 프런트엔드 21/21, 프로덕션 빌드 성공. 실제 Chrome의 격리 프로필로 화면·의도 검토·개인정보 처리·참가 흐름 회귀 및 모의 Render API에 대한 CORS 동작을 확인했다. 최종 정적 빌드 15개 파일과 응답 헤더를 Firebase Hosting 에뮬레이터에서 대조했다. |
+| 배포 접근 제어 | Hosting의 정적 소개·근거는 공개한다. Render를 설정한 두 화면은 운영자 토큰으로 시나리오 목록 인증에 성공해야 모델 및 Java 작업이 열린다. 토큰은 탭 메모리에만 둔다. API는 등록한 단일 Hosting Origin과 운영자 토큰을 검사한다. Render가 설정되지 않은 기본 Hosting 도메인에서는 소개·근거만 열린다. App Check는 Firebase 요청을 보호하며 Spring API 인증은 별도로 적용된다. |
+| 과거 증거 | 원본 54회와 실패를 포함한 집계, DSL, 오라클, DB 기록 보존을 위한 기존 해시 검사가 통과했다. 50건의 DB 내용 일치는 S11 JAR 교체 때 측정했다. 이번 로컬 Render 프로필 검증에는 보존된 h02 추출을 사용했다. |
+| 실제 외부 서비스 | Spark 프로젝트 기본 HTTPS의 루트·참가 경로·같은 출처 API는 모두 404였다. 단일 출처 API의 404는 Hosting이 정적 파일만 제공하는 구성에서 배포 후에도 예상된다. Firebase CLI 계정 0개, 관리 API의 로그인 요구를 확인했다. Render 자원 생성, 공용 도메인 App Check·SDK 실행 및 실제 외부 DB 보고서 다운로드는 인증·사용자 승인 대기 상태다. |
+| 독립 승인 및 참가 기록 | 기존 프로필에서 Windows 제어 도구가 현재 URL을 판별하지 못해 이번 시도에서도 브라우저 입력 전에 중단됐다. 로컬 제품·참가 화면 HTTP 200과 실제 API 시나리오 두 개를 다시 확인했다. 현재 접수한 새 제품 보고서와 실제 사람의 비교 실험은 각각 0건이다. 편의성·작업시간 단축은 미검증이다. |
+
+### 소유자가 이어서 수행할 작업
+
+1. 프로젝트 루트의 PowerShell에서 `& .\.local\hosting-tools\node_modules\.bin\firebase.cmd login`으로 Spark 프로젝트 계정에 로그인한다. Render에서 **New → Blueprint**를 열고 GitHub의 이 저장소와 `main`을 선택한다. **Free** 웹 서비스와 **Free** PostgreSQL 각 하나를 확인한다. `INVARIANTLAB_HOSTING_ORIGIN`에는 Firebase 콘솔의 기본 `.web.app` HTTPS 출처만 입력하고 배포한다. 비용이나 결제수단 등록이 요구되면 진행을 멈춘다. [Render 구성과 한도](RENDER.md)
+2. Render에서 웹 서비스가 **Live**가 되면 공개 `.onrender.com` 주소를 확인한다. `./scripts/Publish-Hosting.ps1 -RenderOrigin <Render의-HTTPS-출처>`는 실제 서비스의 준비 상태·운영자 인증 요구·Hosting Origin 허용을 확인한 후, 해당 출처로 새 빌드를 생성하여 정적 Hosting만 배포한다. 이어서 공용 HTTPS의 응답 바이트와 헤더를 확인한다. [배포 스크립트](../scripts/Publish-Hosting.ps1)
+3. 운영 Hosting 주소에서 Render 운영자 토큰을 **Operator credential**에 직접 입력한다. **Verify App Check → Extract intent** 실행 후 사람 본인이 독립 정책·요청 수를 선택하고 의도를 승인한다. **Compile approved intent**로 DSL·오라클 결과를 읽고 실행 승인 후 **Run verification → Export JSON**을 완료한다. 토큰 값은 로컬 보고서에도 들어가지 않는다. 같은 조건으로 로컬 기기 검증도 가능하다.
+4. 로컬 보고서는 `node scripts/Verify-WorkbenchReport.mjs "<파일>"`로 확인한다. Render 보고서는 같은 명령 끝에 `--render`를 붙이고, 로컬 프로세스에 `INVARIANTLAB_RENDER_API_ORIGIN`, `INVARIANTLAB_HOSTING_ORIGIN`, `INVARIANTLAB_OPERATOR_TOKEN`을 설정한다. 검증기는 독립적으로 설정한 주소에서 DB 보고서를 다시 읽어 전체 내용을 대조한다. SDK 출처·App Check 시간은 브라우저 관측값이며, 이 대조로 계정 소유자의 신원까지 입증할 수는 없다. [보고서 검증기](../scripts/Verify-WorkbenchReport.mjs)
