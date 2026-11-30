@@ -1,0 +1,15 @@
+{
+  "dateKst": "2026-11-30",
+  "diagnosticOrigin": "http://127.0.0.1:5174",
+  "browser": "Chrome 158.0.8127.37, existing Firebase Console profile",
+  "sdk": "firebase 13.0.0",
+  "appCheckProvider": "Local development debug provider",
+  "operation": "getToken(appCheck, true)",
+  "attempts": [
+    {"verified": false, "errorCode": "appCheck/fetch-status-error", "httpStatus": null, "totalMs": 556},
+    {"verified": false, "errorCode": "appCheck/fetch-status-error", "httpStatus": 403, "totalMs": 585},
+    {"verified": true, "errorCode": null, "totalMs": 435, "condition": "Same Chrome profile after debug token registration"}
+  ],
+  "modelAttemptsBeforeFirstVerifiedAppCheck": 0,
+  "firstAttemptNote": "HTTP status was not captured by the first diagnostic build."
+}

@@ -1,0 +1,75 @@
+{
+  "recordedUtc": "2026-11-30T08:45:11.7887403Z",
+  "environment": "Local final workbench and isolated synthetic PostgreSQL fixtures",
+  "kind": "AUTOMATED_PRODUCT_QA",
+  "maven": {
+    "command": "mvn -B -ntp -f backend/pom.xml clean verify",
+    "mavenSeconds": 18.701,
+    "suites": [
+      {
+        "name": "lab.invariant.api.LocalApiTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "lab.invariant.api.PrivateOriginTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "lab.invariant.api.RunLifecycleTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "lab.invariant.db.FixtureServiceTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "lab.invariant.engine.IntentCompilerTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "lab.invariant.engine.OracleEngineTest",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "unitTests": {
+    "frontendPassed": 18,
+    "stage05Passed": 59,
+    "studyScorerPassed": 3,
+    "participantAndAggregationIncludedInFrontend": 8
+  },
+  "chrome": {
+    "workbenchManual": "Two booking policies and points; three exported PostgreSQL reports; weak rule rejected",
+    "compactIntegration": "Simulated model, real Java and PostgreSQL; unknown/approval/conflict regression passed",
+    "privacy": "Absent/unavailable device; zero observed inference requests and zero synthetic private markers",
+    "participant": "Eight automated tasks, three real DB PASS, incomplete/withdrawn/fallback included",
+    "viewports": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "evidenceDownloads": 7
+  },
+  "finalReleaseAppCheckToReport": "Not yet observed with a new live model response in the final product UI",
+  "newLiveModelCallsInAutomatedQa": 0,
+  "actualParticipantExportsReceived": 0
+}

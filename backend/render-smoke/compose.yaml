@@ -1,0 +1,63 @@
+services:
+  db-cert:
+    image: eclipse-temurin@sha256:cdbc48132dd37b9e65cfccf2417c5668ac75046c4168af5486526eb9788f0e8f
+    network_mode: none
+    volumes: [db_tls:/certs]
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=postgres -keyout /certs/server.key -out /certs/server.crt 2>/dev/null
+        chown 70:70 /certs/server.key /certs/server.crt
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: invariantlab_private
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${INVARIANTLAB_SMOKE_ADMIN:?}
+      INVARIANTLAB_RUNTIME_PASSWORD: ${INVARIANTLAB_SMOKE_DB_PASSWORD:?}
+    command: ["postgres","-c","ssl=on","-c","ssl_cert_file=/certs/server.crt","-c","ssl_key_file=/certs/server.key"]
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - db_tls:/certs:ro
+      - ../private-db-init.sql:/docker-entrypoint-initdb.d/10-invariantlab.sql:ro
+    depends_on:
+      db-cert: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","postgres","-d","invariantlab_private"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [internal]
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile.render
+    mem_limit: 512m
+    cpus: 0.1
+    environment:
+      SPRING_PROFILES_ACTIVE: render
+      PORT: 10000
+      RENDER_EXTERNAL_HOSTNAME: invariantlab-smoke.onrender.com
+      INVARIANTLAB_HOSTING_ORIGIN: https://invariantlab-smoke.web.app
+      INVARIANTLAB_OPERATOR_TOKEN: ${INVARIANTLAB_SMOKE_TOKEN:?}
+      INVARIANTLAB_PG_URL: postgresql://postgres:5432/invariantlab_private
+      INVARIANTLAB_PG_USER: invariantlab
+      INVARIANTLAB_PG_PASSWORD: ${INVARIANTLAB_SMOKE_DB_PASSWORD:?}
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [internal]
+  edge:
+    image: docker.io/library/caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports: ["127.0.0.1:${INVARIANTLAB_SMOKE_PORT:?}:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - edge_tls:/data
+    networks: [edge,internal]
+networks:
+  internal: {internal: true}
+  edge: {}
+volumes:
+  db_data: {}
+  db_tls: {}
+  edge_tls: {}

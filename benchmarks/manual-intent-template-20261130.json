@@ -1,0 +1,238 @@
+{
+  "protocol": "preselected-manual-template-comparison-v1",
+  "completedAt": "2026-11-30T08:00:08.479Z",
+  "corpusSha256": "9cc2049bca259e626e4f96cd4efcefa3a2155aaced6c2a458f11279c8172bfe0",
+  "frontendRulesSha256": "bcbfde63046ed61d8576af2b557140113552f540dd296022560fe2fa4fb4c1c4",
+  "node": "v24.18.0",
+  "endpoint": "http://127.0.0.1:8080/api/",
+  "modelCalls": 0,
+  "dbRuns": 0,
+  "humanTrials": 0,
+  "inputBasis": "The harness supplies the known reference selections and counts. It does not interpret the requirement text.",
+  "timingBasis": "One client wall-clock sample per case, including local HTTP and Java processing. Held cases only select the recorded reference. Human reading, policy selection, typing and browser interaction are unmeasured.",
+  "scope": "For decisive labels the actual TypeScript manualCandidate generated the candidate, which Java validated independently. For held labels the harness withheld template generation. All eight selections were checked against the Java intent compiler.",
+  "matched": 8,
+  "total": 8,
+  "runnable": 4,
+  "held": 4,
+  "cases": [
+    {
+      "id": "c01",
+      "split": "control",
+      "expected": "EXACTLY_ONE",
+      "requests": 20,
+      "scenario": "BOOKING",
+      "policy": "EXACTLY_ONE",
+      "manuallySelected": "EXACTLY_ONE",
+      "templateInvoked": true,
+      "manualCandidatePresent": true,
+      "manualValidationStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "manualDecision": "MATCH_IN_BOUNDED_DOMAIN",
+      "compilerStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "compilerCandidatePresent": true,
+      "equivalence": {
+        "comparedStatesPerValidator": 256,
+        "falseAcceptPerValidator": 0,
+        "falseRejectPerValidator": 0,
+        "branches": 1,
+        "assertionsPerBranch": [
+          5
+        ],
+        "manualRuleSha256": "082cd4d484d1370c4060587b19764eeb6f01d504ff9b62048856a2d9a9372e5e",
+        "compiledRuleSha256": "082cd4d484d1370c4060587b19764eeb6f01d504ff9b62048856a2d9a9372e5e"
+      },
+      "machineMs": {
+        "templateBuild": 0.1467,
+        "javaManualValidationRoundTrip": 51.148,
+        "manualPipeline": 51.4487,
+        "javaIntentCompilerRoundTrip": 9.0958
+      }
+    },
+    {
+      "id": "c02",
+      "split": "control",
+      "expected": "NEEDS_CLARIFICATION",
+      "requests": 20,
+      "scenario": "BOOKING",
+      "policy": "UNKNOWN",
+      "manuallySelected": "NEEDS_CLARIFICATION",
+      "templateInvoked": false,
+      "manualCandidatePresent": false,
+      "manualValidationStatus": null,
+      "manualDecision": "NEEDS_CLARIFICATION",
+      "compilerStatus": "NEEDS_CLARIFICATION",
+      "compilerCandidatePresent": false,
+      "equivalence": null,
+      "machineMs": {
+        "templateBuild": null,
+        "javaManualValidationRoundTrip": null,
+        "manualPipeline": 0.0082,
+        "javaIntentCompilerRoundTrip": 20.2328
+      }
+    },
+    {
+      "id": "c03",
+      "split": "control",
+      "expected": "UNSUPPORTED",
+      "requests": 0,
+      "scenario": "OTHER",
+      "policy": "UNKNOWN",
+      "manuallySelected": "UNSUPPORTED",
+      "templateInvoked": false,
+      "manualCandidatePresent": false,
+      "manualValidationStatus": null,
+      "manualDecision": "UNSUPPORTED",
+      "compilerStatus": "UNSUPPORTED",
+      "compilerCandidatePresent": false,
+      "equivalence": null,
+      "machineMs": {
+        "templateBuild": null,
+        "javaManualValidationRoundTrip": null,
+        "manualPipeline": 0.0116,
+        "javaIntentCompilerRoundTrip": 14.5097
+      }
+    },
+    {
+      "id": "c04",
+      "split": "control",
+      "expected": "AT_MOST_ONE",
+      "requests": 8,
+      "scenario": "BOOKING",
+      "policy": "AT_MOST_ONE",
+      "manuallySelected": "AT_MOST_ONE",
+      "templateInvoked": true,
+      "manualCandidatePresent": true,
+      "manualValidationStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "manualDecision": "MATCH_IN_BOUNDED_DOMAIN",
+      "compilerStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "compilerCandidatePresent": true,
+      "equivalence": {
+        "comparedStatesPerValidator": 256,
+        "falseAcceptPerValidator": 0,
+        "falseRejectPerValidator": 0,
+        "branches": 2,
+        "assertionsPerBranch": [
+          5,
+          5
+        ],
+        "manualRuleSha256": "35627e92737e2cc3b2c954d37e2dbc3fbb346a37ee146fcb24090e918071a37d",
+        "compiledRuleSha256": "35627e92737e2cc3b2c954d37e2dbc3fbb346a37ee146fcb24090e918071a37d"
+      },
+      "machineMs": {
+        "templateBuild": 0.0382,
+        "javaManualValidationRoundTrip": 16.8508,
+        "manualPipeline": 16.9214,
+        "javaIntentCompilerRoundTrip": 15.8906
+      }
+    },
+    {
+      "id": "h01",
+      "split": "holdout",
+      "expected": "UNSUPPORTED",
+      "requests": 7,
+      "scenario": "OTHER",
+      "policy": "UNKNOWN",
+      "manuallySelected": "UNSUPPORTED",
+      "templateInvoked": false,
+      "manualCandidatePresent": false,
+      "manualValidationStatus": null,
+      "manualDecision": "UNSUPPORTED",
+      "compilerStatus": "UNSUPPORTED",
+      "compilerCandidatePresent": false,
+      "equivalence": null,
+      "machineMs": {
+        "templateBuild": null,
+        "javaManualValidationRoundTrip": null,
+        "manualPipeline": 0.0064,
+        "javaIntentCompilerRoundTrip": 4.6767
+      }
+    },
+    {
+      "id": "h02",
+      "split": "holdout",
+      "expected": "EXACTLY_ONE",
+      "requests": 6,
+      "scenario": "BOOKING",
+      "policy": "EXACTLY_ONE",
+      "manuallySelected": "EXACTLY_ONE",
+      "templateInvoked": true,
+      "manualCandidatePresent": true,
+      "manualValidationStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "manualDecision": "MATCH_IN_BOUNDED_DOMAIN",
+      "compilerStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "compilerCandidatePresent": true,
+      "equivalence": {
+        "comparedStatesPerValidator": 256,
+        "falseAcceptPerValidator": 0,
+        "falseRejectPerValidator": 0,
+        "branches": 1,
+        "assertionsPerBranch": [
+          5
+        ],
+        "manualRuleSha256": "3dac9cef3f000d3ae8be2afd81a57ce2b8d6a6115abe83130363bc33b97b0d0f",
+        "compiledRuleSha256": "3dac9cef3f000d3ae8be2afd81a57ce2b8d6a6115abe83130363bc33b97b0d0f"
+      },
+      "machineMs": {
+        "templateBuild": 0.0172,
+        "javaManualValidationRoundTrip": 9.5428,
+        "manualPipeline": 9.5863,
+        "javaIntentCompilerRoundTrip": 16.6794
+      }
+    },
+    {
+      "id": "h03",
+      "split": "holdout",
+      "expected": "NEEDS_CLARIFICATION",
+      "requests": 14,
+      "scenario": "BOOKING",
+      "policy": "UNKNOWN",
+      "manuallySelected": "NEEDS_CLARIFICATION",
+      "templateInvoked": false,
+      "manualCandidatePresent": false,
+      "manualValidationStatus": null,
+      "manualDecision": "NEEDS_CLARIFICATION",
+      "compilerStatus": "NEEDS_CLARIFICATION",
+      "compilerCandidatePresent": false,
+      "equivalence": null,
+      "machineMs": {
+        "templateBuild": null,
+        "javaManualValidationRoundTrip": null,
+        "manualPipeline": 0.0056,
+        "javaIntentCompilerRoundTrip": 13.1483
+      }
+    },
+    {
+      "id": "h04",
+      "split": "holdout",
+      "expected": "AT_MOST_ONE",
+      "requests": 12,
+      "scenario": "BOOKING",
+      "policy": "AT_MOST_ONE",
+      "manuallySelected": "AT_MOST_ONE",
+      "templateInvoked": true,
+      "manualCandidatePresent": true,
+      "manualValidationStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "manualDecision": "MATCH_IN_BOUNDED_DOMAIN",
+      "compilerStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "compilerCandidatePresent": true,
+      "equivalence": {
+        "comparedStatesPerValidator": 256,
+        "falseAcceptPerValidator": 0,
+        "falseRejectPerValidator": 0,
+        "branches": 2,
+        "assertionsPerBranch": [
+          5,
+          5
+        ],
+        "manualRuleSha256": "a7e977f4e1cf3cef45ade2461a95e09d94c6926e670ed70282801c0d56365e06",
+        "compiledRuleSha256": "a7e977f4e1cf3cef45ade2461a95e09d94c6926e670ed70282801c0d56365e06"
+      },
+      "machineMs": {
+        "templateBuild": 0.0247,
+        "javaManualValidationRoundTrip": 16.9939,
+        "manualPipeline": 17.0465,
+        "javaIntentCompilerRoundTrip": 15.1881
+      }
+    }
+  ]
+}

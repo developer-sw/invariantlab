@@ -1,0 +1,72 @@
+{
+  "recordedAt": "2026-11-30T07:19:33.562Z",
+  "browser": "158.0.8127.37",
+  "controls": [
+    {
+      "origin": "http://127.0.0.1:5174",
+      "java": {
+        "exact": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "comparedStates": 256,
+          "falseAccept": 0,
+          "falseReject": 0,
+          "policyVersion": "EXACTLY_ONE/v1"
+        },
+        "weak": {
+          "status": "REJECTED_ORACLE",
+          "comparedStates": 256,
+          "falseAccept": 127,
+          "falseReject": 0,
+          "policyVersion": "EXACTLY_ONE/v1"
+        },
+        "ambiguous": {
+          "status": "NEEDS_CLARIFICATION",
+          "comparedStates": 0,
+          "falseAccept": 0,
+          "falseReject": 0,
+          "policyVersion": "EXACTLY_ONE/v1"
+        },
+        "unsupported": {
+          "status": "UNSUPPORTED",
+          "comparedStates": 0,
+          "falseAccept": 0,
+          "falseReject": 0,
+          "policyVersion": "EXACTLY_ONE/v1"
+        }
+      }
+    },
+    {
+      "origin": "http://localhost:5174",
+      "java": {
+        "exact": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "comparedStates": 256,
+          "falseAccept": 0,
+          "falseReject": 0,
+          "policyVersion": "EXACTLY_ONE/v1"
+        },
+        "weak": {
+          "status": "REJECTED_ORACLE",
+          "comparedStates": 256,
+          "falseAccept": 127,
+          "falseReject": 0,
+          "policyVersion": "EXACTLY_ONE/v1"
+        },
+        "ambiguous": {
+          "status": "NEEDS_CLARIFICATION",
+          "comparedStates": 0,
+          "falseAccept": 0,
+          "falseReject": 0,
+          "policyVersion": "EXACTLY_ONE/v1"
+        },
+        "unsupported": {
+          "status": "UNSUPPORTED",
+          "comparedStates": 0,
+          "falseAccept": 0,
+          "falseReject": 0,
+          "policyVersion": "EXACTLY_ONE/v1"
+        }
+      }
+    }
+  ]
+}

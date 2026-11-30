@@ -1,0 +1,224 @@
+
+> test
+> node --test core.test.mjs
+
+TAP version 13
+# Subtest: policy SENSITIVE true LOCAL
+ok 1 - policy SENSITIVE true LOCAL
+  ---
+  duration_ms: 2.205188
+  type: 'test'
+  ...
+# Subtest: policy SENSITIVE true HYBRID
+ok 2 - policy SENSITIVE true HYBRID
+  ---
+  duration_ms: 0.946513
+  type: 'test'
+  ...
+# Subtest: policy SENSITIVE true CLOUD
+ok 3 - policy SENSITIVE true CLOUD
+  ---
+  duration_ms: 0.322969
+  type: 'test'
+  ...
+# Subtest: policy SENSITIVE false LOCAL
+ok 4 - policy SENSITIVE false LOCAL
+  ---
+  duration_ms: 0.239607
+  type: 'test'
+  ...
+# Subtest: policy SENSITIVE false HYBRID
+ok 5 - policy SENSITIVE false HYBRID
+  ---
+  duration_ms: 0.146761
+  type: 'test'
+  ...
+# Subtest: policy SENSITIVE false CLOUD
+ok 6 - policy SENSITIVE false CLOUD
+  ---
+  duration_ms: 0.167399
+  type: 'test'
+  ...
+# Subtest: policy UNKNOWN true LOCAL
+ok 7 - policy UNKNOWN true LOCAL
+  ---
+  duration_ms: 0.147405
+  type: 'test'
+  ...
+# Subtest: policy UNKNOWN true HYBRID
+ok 8 - policy UNKNOWN true HYBRID
+  ---
+  duration_ms: 0.13169
+  type: 'test'
+  ...
+# Subtest: policy UNKNOWN true CLOUD
+ok 9 - policy UNKNOWN true CLOUD
+  ---
+  duration_ms: 0.512375
+  type: 'test'
+  ...
+# Subtest: policy UNKNOWN false LOCAL
+ok 10 - policy UNKNOWN false LOCAL
+  ---
+  duration_ms: 0.510548
+  type: 'test'
+  ...
+# Subtest: policy UNKNOWN false HYBRID
+ok 11 - policy UNKNOWN false HYBRID
+  ---
+  duration_ms: 0.585689
+  type: 'test'
+  ...
+# Subtest: policy UNKNOWN false CLOUD
+ok 12 - policy UNKNOWN false CLOUD
+  ---
+  duration_ms: 0.143186
+  type: 'test'
+  ...
+# Subtest: policy PUBLIC_SYNTHETIC true LOCAL
+ok 13 - policy PUBLIC_SYNTHETIC true LOCAL
+  ---
+  duration_ms: 0.13282
+  type: 'test'
+  ...
+# Subtest: policy PUBLIC_SYNTHETIC true HYBRID
+ok 14 - policy PUBLIC_SYNTHETIC true HYBRID
+  ---
+  duration_ms: 1.778015
+  type: 'test'
+  ...
+# Subtest: policy PUBLIC_SYNTHETIC true CLOUD
+ok 15 - policy PUBLIC_SYNTHETIC true CLOUD
+  ---
+  duration_ms: 0.053634
+  type: 'test'
+  ...
+# Subtest: policy PUBLIC_SYNTHETIC false LOCAL
+ok 16 - policy PUBLIC_SYNTHETIC false LOCAL
+  ---
+  duration_ms: 0.036128
+  type: 'test'
+  ...
+# Subtest: policy PUBLIC_SYNTHETIC false HYBRID
+ok 17 - policy PUBLIC_SYNTHETIC false HYBRID
+  ---
+  duration_ms: 0.062702
+  type: 'test'
+  ...
+# Subtest: policy PUBLIC_SYNTHETIC false CLOUD
+ok 18 - policy PUBLIC_SYNTHETIC false CLOUD
+  ---
+  duration_ms: 0.044096
+  type: 'test'
+  ...
+# Subtest: source mismatch rejected
+ok 19 - source mismatch rejected
+  ---
+  duration_ms: 0.109879
+  type: 'test'
+  ...
+# Subtest: unknown source rejected
+ok 20 - unknown source rejected
+  ---
+  duration_ms: 0.100429
+  type: 'test'
+  ...
+# Subtest: exact candidate matches 256 states
+ok 21 - exact candidate matches 256 states
+  ---
+  duration_ms: 0.973187
+  type: 'test'
+  ...
+# Subtest: upper bound only misses 127
+ok 22 - upper bound only misses 127
+  ---
+  duration_ms: 0.232165
+  type: 'test'
+  ...
+# Subtest: omitted identity misses one
+ok 23 - omitted identity misses one
+  ---
+  duration_ms: 0.170462
+  type: 'test'
+  ...
+# Subtest: zero count rejected
+ok 24 - zero count rejected
+  ---
+  duration_ms: 0.514058
+  type: 'test'
+  ...
+# Subtest: ambiguity blocks execution
+ok 25 - ambiguity blocks execution
+  ---
+  duration_ms: 0.084562
+  type: 'test'
+  ...
+# Subtest: unsupported blocks execution
+ok 26 - unsupported blocks execution
+  ---
+  duration_ms: 0.053897
+  type: 'test'
+  ...
+# Subtest: extra
+ok 27 - extra
+  ---
+  duration_ms: 0.073522
+  type: 'test'
+  ...
+# Subtest: wrong count
+ok 28 - wrong count
+  ---
+  duration_ms: 0.049727
+  type: 'test'
+  ...
+# Subtest: duplicate
+ok 29 - duplicate
+  ---
+  duration_ms: 0.051316
+  type: 'test'
+  ...
+# Subtest: unknown field
+ok 30 - unknown field
+  ---
+  duration_ms: 0.24605
+  type: 'test'
+  ...
+# Subtest: bad operator
+ok 31 - bad operator
+  ---
+  duration_ms: 0.088444
+  type: 'test'
+  ...
+# Subtest: wrong type
+ok 32 - wrong type
+  ---
+  duration_ms: 0.054285
+  type: 'test'
+  ...
+# Subtest: empty
+ok 33 - empty
+  ---
+  duration_ms: 0.04577
+  type: 'test'
+  ...
+# Subtest: newline
+ok 34 - newline
+  ---
+  duration_ms: 0.048076
+  type: 'test'
+  ...
+# Subtest: malformed json rejected
+ok 35 - malformed json rejected
+  ---
+  duration_ms: 0.145395
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 164.165597

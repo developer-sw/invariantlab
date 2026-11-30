@@ -1,0 +1,46 @@
+{
+  "format": "stage5-verified-rule-v1",
+  "case": "exact",
+  "mode": "ONLY_IN_CLOUD",
+  "source": "IN_CLOUD",
+  "policy": "EXACTLY_ONE",
+  "policyVersion": "EXACTLY_ONE/v1",
+  "approvedRequests": 20,
+  "assertionCount": 5,
+  "comparedStates": 256,
+  "falseAccept": 0,
+  "falseReject": 0,
+  "status": "MATCH_IN_BOUNDED_DOMAIN",
+  "candidate": {
+    "status": "READY",
+    "parallelRequests": 20,
+    "assertions": [
+      {
+        "field": "COMMITTED",
+        "op": "EQ",
+        "value": "1"
+      },
+      {
+        "field": "SUCCESSES",
+        "op": "EQ",
+        "value": "1"
+      },
+      {
+        "field": "REMAINING",
+        "op": "EQ",
+        "value": "0"
+      },
+      {
+        "field": "SLOT_MATCH",
+        "op": "EQ",
+        "value": "true"
+      },
+      {
+        "field": "WINNER_MATCH",
+        "op": "EQ",
+        "value": "true"
+      }
+    ]
+  },
+  "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+}

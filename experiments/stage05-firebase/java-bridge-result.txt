@@ -1,0 +1,1 @@
+Comparison[expectedValid=1, expectedInvalid=255, falseAccept=0, falseReject=0, firstFalseAccept=null, firstFalseReject=null]

@@ -1,0 +1,199 @@
+{
+  "protocol": "archived-compact-intent-postgres-replay-v1",
+  "completedAt": "2026-11-30T08:08:27.704Z",
+  "frozenStudySha256": "e1842b10dbef51c1ea175f60de74d1e69083c2c171ced49a7a7d8550990366a2",
+  "frozenCorpusSha256": "9cc2049bca259e626e4f96cd4efcefa3a2155aaced6c2a458f11279c8172bfe0",
+  "provenance": "Replayed the normalized three fields preserved from actual SDK responses. Each Java candidate was recompiled and compared with the archived candidate object and DSL. No new inference.",
+  "observationBasis": "successfulUsers are acknowledgements returned by local transaction workers. committedUsers are rows independently selected by run_id from PostgreSQL.",
+  "newModelCalls": 0,
+  "submittedBookingRuns": 2,
+  "compileOnlyConflicts": 2,
+  "executions": [
+    {
+      "archivedTrial": "5/h02/EXTRACTION/ONLY_IN_CLOUD",
+      "sdkSource": "IN_CLOUD",
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "EXACTLY_ONE",
+        "requests": 6
+      },
+      "independentReference": {
+        "scenario": "BOOKING",
+        "policy": "EXACTLY_ONE",
+        "approvedRequests": 6
+      },
+      "archiveCandidateObjectMatched": true,
+      "archiveDslBytesMatched": true,
+      "oracle": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "policyVersion": "EXACTLY_ONE/v1",
+        "states": 256,
+        "falseAccept": 0,
+        "falseReject": 0
+      },
+      "candidateSha256": "34caf72beecb2c3b8ee4ef209481061d36b077700be53f2c6032c8651991431a",
+      "dslSha256": "b16095ad98a13a0343fe3edd065c0fbea87b50d7e5dd9d354cf8093cd644b8b4",
+      "dsl": "version=1\nscenario=BOOKING\nparallelRequests=6\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n",
+      "accepted": {
+        "id": "342b4d70-30e0-424c-a7bb-b07d45e8d4a7",
+        "state": "QUEUED"
+      },
+      "report": {
+        "id": "342b4d70-30e0-424c-a7bb-b07d45e8d4a7",
+        "scenario": "BOOKING",
+        "state": "SUCCEEDED",
+        "verdict": "PASS",
+        "observation": {
+          "facts": [
+            "EMPTY_SLOT",
+            "ALL_REQUESTS_VALID",
+            "NO_EXTERNAL_FAILURE"
+          ],
+          "committed": 1,
+          "remaining": 0,
+          "slotMatch": true,
+          "successes": 1,
+          "winnerMatch": true,
+          "committedUsers": [
+            2
+          ],
+          "successfulUsers": [
+            2
+          ],
+          "initialCommitted": 0,
+          "initialRemaining": 1,
+          "reportingControl": {
+            "source": "Read-only replay of this run with a seeded zero-based user-ID conversion",
+            "verdict": "FAIL",
+            "winnerMatch": false,
+            "successfulUsers": [
+              1
+            ]
+          }
+        },
+        "error": null,
+        "candidate": "{\"status\":\"READY\",\"parallelRequests\":6,\"assertions\":[{\"field\":\"COMMITTED\",\"op\":\"EQ\",\"value\":\"1\"},{\"field\":\"SUCCESSES\",\"op\":\"EQ\",\"value\":\"1\"},{\"field\":\"REMAINING\",\"op\":\"EQ\",\"value\":\"0\"},{\"field\":\"SLOT_MATCH\",\"op\":\"EQ\",\"value\":\"true\"},{\"field\":\"WINNER_MATCH\",\"op\":\"EQ\",\"value\":\"true\"}]}",
+        "policy": "EXACTLY_ONE",
+        "approvedRequests": 6,
+        "createdAt": "2026-11-30T08:08:27.253436Z",
+        "startedAt": "2026-11-30T08:08:27.259731Z",
+        "finishedAt": "2026-11-30T08:08:27.290261Z",
+        "deadline": "2026-11-30T08:09:27.253436Z"
+      }
+    },
+    {
+      "archivedTrial": "7/h04/EXTRACTION/PREFER_ON_DEVICE",
+      "sdkSource": "ON_DEVICE",
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "AT_MOST_ONE",
+        "requests": 12
+      },
+      "independentReference": {
+        "scenario": "BOOKING",
+        "policy": "AT_MOST_ONE",
+        "approvedRequests": 12
+      },
+      "archiveCandidateObjectMatched": true,
+      "archiveDslBytesMatched": true,
+      "oracle": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "policyVersion": "AT_MOST_ONE/v1",
+        "states": 256,
+        "falseAccept": 0,
+        "falseReject": 0
+      },
+      "candidateSha256": "2f8d9453dc809d8c813e2bbda7d0423d8dc40fa17a5bcee3b805f6549d9ed243",
+      "dslSha256": "33fe108be9b2127911ee867d09b99fda43ad371ae902fdf201f4c106e38ee468",
+      "dsl": "version=2\nscenario=BOOKING\nparallelRequests=12\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert.1=COMMITTED EQ 1\nassert.1=SUCCESSES EQ 1\nassert.1=REMAINING EQ 0\nassert.1=SLOT_MATCH EQ true\nassert.1=WINNER_MATCH EQ true\nassert.2=COMMITTED EQ 0\nassert.2=SUCCESSES EQ 0\nassert.2=REMAINING EQ 1\nassert.2=SLOT_MATCH EQ true\nassert.2=WINNER_MATCH EQ true\n",
+      "accepted": {
+        "id": "d0adcea9-76e6-4e38-b968-94381ba338cd",
+        "state": "QUEUED"
+      },
+      "report": {
+        "id": "d0adcea9-76e6-4e38-b968-94381ba338cd",
+        "scenario": "BOOKING",
+        "state": "SUCCEEDED",
+        "verdict": "PASS",
+        "observation": {
+          "facts": [
+            "EMPTY_SLOT",
+            "ALL_REQUESTS_VALID",
+            "NO_EXTERNAL_FAILURE"
+          ],
+          "committed": 1,
+          "remaining": 0,
+          "slotMatch": true,
+          "successes": 1,
+          "winnerMatch": true,
+          "committedUsers": [
+            1
+          ],
+          "successfulUsers": [
+            1
+          ],
+          "initialCommitted": 0,
+          "initialRemaining": 1,
+          "reportingControl": {
+            "source": "Read-only replay of this run with a seeded zero-based user-ID conversion",
+            "verdict": "FAIL",
+            "winnerMatch": false,
+            "successfulUsers": [
+              0
+            ]
+          }
+        },
+        "error": null,
+        "candidate": "{\"status\":\"READY\",\"parallelRequests\":12,\"alternatives\":[[{\"field\":\"COMMITTED\",\"op\":\"EQ\",\"value\":\"1\"},{\"field\":\"SUCCESSES\",\"op\":\"EQ\",\"value\":\"1\"},{\"field\":\"REMAINING\",\"op\":\"EQ\",\"value\":\"0\"},{\"field\":\"SLOT_MATCH\",\"op\":\"EQ\",\"value\":\"true\"},{\"field\":\"WINNER_MATCH\",\"op\":\"EQ\",\"value\":\"true\"}],[{\"field\":\"COMMITTED\",\"op\":\"EQ\",\"value\":\"0\"},{\"field\":\"SUCCESSES\",\"op\":\"EQ\",\"value\":\"0\"},{\"field\":\"REMAINING\",\"op\":\"EQ\",\"value\":\"1\"},{\"field\":\"SLOT_MATCH\",\"op\":\"EQ\",\"value\":\"true\"},{\"field\":\"WINNER_MATCH\",\"op\":\"EQ\",\"value\":\"true\"}]]}",
+        "policy": "AT_MOST_ONE",
+        "approvedRequests": 12,
+        "createdAt": "2026-11-30T08:08:27.476888Z",
+        "startedAt": "2026-11-30T08:08:27.481849Z",
+        "finishedAt": "2026-11-30T08:08:27.530195Z",
+        "deadline": "2026-11-30T08:09:27.476888Z"
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "archivedTrial": "6/h03/EXTRACTION/ONLY_ON_DEVICE",
+      "sdkSource": "ON_DEVICE",
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "EXACTLY_ONE",
+        "requests": 14
+      },
+      "independentReference": {
+        "scenario": "BOOKING",
+        "policy": "NEEDS_CLARIFICATION",
+        "approvedRequests": 14
+      },
+      "compilerResult": {
+        "status": "CONFLICT",
+        "candidate": null,
+        "validation": null
+      },
+      "runSubmitted": false
+    },
+    {
+      "archivedTrial": "6/h03/EXTRACTION/PREFER_ON_DEVICE",
+      "sdkSource": "ON_DEVICE",
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "AT_MOST_ONE",
+        "requests": 14
+      },
+      "independentReference": {
+        "scenario": "BOOKING",
+        "policy": "NEEDS_CLARIFICATION",
+        "approvedRequests": 14
+      },
+      "compilerResult": {
+        "status": "CONFLICT",
+        "candidate": null,
+        "validation": null
+      },
+      "runSubmitted": false
+    }
+  ]
+}

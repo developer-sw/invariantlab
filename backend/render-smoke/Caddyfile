@@ -1,0 +1,10 @@
+{
+    admin off
+    persist_config off
+    auto_https disable_redirects
+    skip_install_trust
+}
+https://invariantlab-smoke.onrender.com {
+    tls internal
+    reverse_proxy app:10000
+}

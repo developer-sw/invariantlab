@@ -1,0 +1,457 @@
+{
+  "sqlite": "3.46.1",
+  "workers": 20,
+  "rounds": 10,
+  "results": [
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 1062.4,
+      "kind": "booking",
+      "fixed": false,
+      "round": 1
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 861.4,
+      "kind": "booking",
+      "fixed": false,
+      "round": 2
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 1144.9,
+      "kind": "booking",
+      "fixed": false,
+      "round": 3
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 1050.9,
+      "kind": "booking",
+      "fixed": false,
+      "round": 4
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 1056.5,
+      "kind": "booking",
+      "fixed": false,
+      "round": 5
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 1151.1,
+      "kind": "booking",
+      "fixed": false,
+      "round": 6
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 883.1,
+      "kind": "booking",
+      "fixed": false,
+      "round": 7
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 1144.7,
+      "kind": "booking",
+      "fixed": false,
+      "round": 8
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 947.3,
+      "kind": "booking",
+      "fixed": false,
+      "round": 9
+    },
+    {
+      "committed": 20,
+      "successes": 20,
+      "remaining": -19,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": false,
+      "elapsedMs": 677.8,
+      "kind": "booking",
+      "fixed": false,
+      "round": 10
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 42.3,
+      "kind": "booking",
+      "fixed": true,
+      "round": 1
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 65.1,
+      "kind": "booking",
+      "fixed": true,
+      "round": 2
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 21.8,
+      "kind": "booking",
+      "fixed": true,
+      "round": 3
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 87.7,
+      "kind": "booking",
+      "fixed": true,
+      "round": 4
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 26.9,
+      "kind": "booking",
+      "fixed": true,
+      "round": 5
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 44.9,
+      "kind": "booking",
+      "fixed": true,
+      "round": 6
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 28.8,
+      "kind": "booking",
+      "fixed": true,
+      "round": 7
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 42.6,
+      "kind": "booking",
+      "fixed": true,
+      "round": 8
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 41.4,
+      "kind": "booking",
+      "fixed": true,
+      "round": 9
+    },
+    {
+      "committed": 1,
+      "successes": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "winnerMatch": true,
+      "passed": true,
+      "elapsedMs": 41.1,
+      "kind": "booking",
+      "fixed": true,
+      "round": 10
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 860.2,
+      "kind": "payment",
+      "fixed": false,
+      "round": 1
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 966.3,
+      "kind": "payment",
+      "fixed": false,
+      "round": 2
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 1065.3,
+      "kind": "payment",
+      "fixed": false,
+      "round": 3
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 651.6,
+      "kind": "payment",
+      "fixed": false,
+      "round": 4
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 745.2,
+      "kind": "payment",
+      "fixed": false,
+      "round": 5
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 1009.9,
+      "kind": "payment",
+      "fixed": false,
+      "round": 6
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 1046.7,
+      "kind": "payment",
+      "fixed": false,
+      "round": 7
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 950.3,
+      "kind": "payment",
+      "fixed": false,
+      "round": 8
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 1048.3,
+      "kind": "payment",
+      "fixed": false,
+      "round": 9
+    },
+    {
+      "committed": 20,
+      "balance": 800,
+      "distinctReceipts": 20,
+      "passed": false,
+      "elapsedMs": 746.5,
+      "kind": "payment",
+      "fixed": false,
+      "round": 10
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 19.6,
+      "kind": "payment",
+      "fixed": true,
+      "round": 1
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 42.4,
+      "kind": "payment",
+      "fixed": true,
+      "round": 2
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 26.9,
+      "kind": "payment",
+      "fixed": true,
+      "round": 3
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 44.2,
+      "kind": "payment",
+      "fixed": true,
+      "round": 4
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 62.7,
+      "kind": "payment",
+      "fixed": true,
+      "round": 5
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 25.7,
+      "kind": "payment",
+      "fixed": true,
+      "round": 6
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 28.3,
+      "kind": "payment",
+      "fixed": true,
+      "round": 7
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 43.0,
+      "kind": "payment",
+      "fixed": true,
+      "round": 8
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 240.7,
+      "kind": "payment",
+      "fixed": true,
+      "round": 9
+    },
+    {
+      "committed": 1,
+      "balance": 990,
+      "distinctReceipts": 1,
+      "passed": true,
+      "elapsedMs": 27.0,
+      "kind": "payment",
+      "fixed": true,
+      "round": 10
+    }
+  ],
+  "rollback": {
+    "beforeRetry": [
+      0,
+      1000
+    ],
+    "afterRetry": [
+      1,
+      990
+    ]
+  }
+}

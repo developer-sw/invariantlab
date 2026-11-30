@@ -1,0 +1,61 @@
+{
+  "checkedUtc": "2026-11-30T08:34:56.254Z",
+  "externalTarget": "Default project Hosting HTTPS hostname",
+  "responses": [
+    {
+      "path": "/",
+      "http": 404,
+      "mime": "text/html",
+      "hostingNotFound": true,
+      "productPage": false,
+      "scenarioCatalog": false
+    },
+    {
+      "path": "/participant.html",
+      "http": 404,
+      "mime": "text/html",
+      "hostingNotFound": true,
+      "productPage": false,
+      "scenarioCatalog": false
+    },
+    {
+      "path": "/api/scenarios",
+      "http": 404,
+      "mime": "text/html",
+      "hostingNotFound": true,
+      "productPage": false,
+      "scenarioCatalog": false
+    }
+  ],
+  "providerConsoleCheck": {
+    "method": "Read-only comparison of configured key and default HTTPS hostname with the registered website key card. No values retained.",
+    "siteKeyMatched": true,
+    "defaultHostingHostnameMatched": true
+  },
+  "emulator": {
+    "cliVersion": "15.37.0",
+    "projectType": "isolated demo",
+    "testedUtc": "2026-11-30T08:33:27Z",
+    "releaseFilesChecked": 11,
+    "exactAssetBytesAndHeaders": true,
+    "apiPathHttp": 404,
+    "diagnosticsPathHttp": 404,
+    "envPathHttp": 404
+  },
+  "externallyDeployedAndWorking": false,
+  "finalEmulator": {
+    "cliVersion": "15.37.0",
+    "projectType": "isolated demo",
+    "testedUtc": "2026-11-30T08:43:42.442Z",
+    "releaseFilesChecked": 14,
+    "exactAssetBytesAndHeaders": true,
+    "apiPathHttp": 404,
+    "diagnosticsPathHttp": 404,
+    "envPathHttp": 404,
+    "productEvidenceAssets": 7,
+    "entrySha256": {
+      "index.html": "0251f4617e9048d22cbc4dc84ab20064e106669ad522a80e3b4c821235c3decd",
+      "participant.html": "38eb707a7015007ec2ca3724a5973b6111f8fc434e78e8d89a188efcfde41394"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "command": "mvn -B -ntp \"-Dmaven.repo.local=<repo>/.local/m2\" -f backend/pom.xml clean verify",
+  "startedUtc": "2026-11-30T08:05:55.5798019+00:00",
+  "endedUtc": "2026-11-30T08:06:16.3886122+00:00",
+  "mavenSeconds": 19.175,
+  "wallSeconds": 20.809,
+  "exitCode": 0,
+  "result": "BUILD SUCCESS",
+  "reportSource": "backend/target/surefire-reports/TEST-*.xml",
+  "database": "Dedicated PostgreSQL Testcontainers service connection",
+  "sharedApi": {
+    "sameProcess": true,
+    "beforeAndAfterHealth": "GET /api/scenarios returned BOOKING",
+    "port": 8080
+  },
+  "totals": {
+    "tests": 72,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "name": "lab.invariant.api.LocalApiTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 8.993
+    },
+    {
+      "name": "lab.invariant.db.FixtureServiceTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.879
+    },
+    {
+      "name": "lab.invariant.engine.IntentCompilerTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.11
+    },
+    {
+      "name": "lab.invariant.engine.OracleEngineTest",
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.068
+    }
+  ]
+}

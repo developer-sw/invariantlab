@@ -1,0 +1,9 @@
+{
+	admin off
+	persist_config off
+	auto_https disable_redirects
+}
+
+https://{$INVARIANTLAB_PRIVATE_HTTPS_HOST} {
+	import /etc/caddy/operator.caddy
+}

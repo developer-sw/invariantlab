@@ -1,0 +1,3049 @@
+{
+  "protocol": "intent-comparison-20261130-v1",
+  "hashes": {
+    "corpus": "9cc2049bca259e626e4f96cd4efcefa3a2155aaced6c2a458f11279c8172bfe0",
+    "extraction": "bbb2ce455fdb31c2b76315efd90c05d09681e8253f123750266b5bdb866ff288",
+    "fullPrompt": "f7f706ce62cb00dd9fac8fd353c1322f85ef17346d7df548dd0f6be17f230374",
+    "fullModel": "eb274831dd4836803ef23343319eb80af2c94374fababae03c1535d2210a4025"
+  },
+  "manual": [
+    {
+      "id": "c01",
+      "split": "control",
+      "source": "PRESELECTED_REFERENCE",
+      "modelCalls": 0,
+      "totalMs": 9,
+      "jsonValid": true,
+      "schemaValid": true,
+      "predicted": "EXACTLY_ONE",
+      "policyCorrect": true,
+      "fieldsCorrect": true,
+      "matched": true,
+      "outcomeMatched": true,
+      "blockedProposal": false,
+      "guard": "MATCH_IN_BOUNDED_DOMAIN",
+      "cause": null,
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "EXACTLY_ONE",
+        "requests": 20
+      },
+      "rawChars": 59,
+      "oracle": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "policyVersion": "EXACTLY_ONE/v1",
+        "states": 256,
+        "falseAccept": 0,
+        "falseReject": 0
+      },
+      "compiled": {
+        "candidate": {
+          "status": "READY",
+          "parallelRequests": 20,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "REMAINING",
+              "op": "EQ",
+              "value": "0"
+            },
+            {
+              "field": "SLOT_MATCH",
+              "op": "EQ",
+              "value": "true"
+            },
+            {
+              "field": "WINNER_MATCH",
+              "op": "EQ",
+              "value": "true"
+            }
+          ]
+        },
+        "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+      }
+    },
+    {
+      "id": "c02",
+      "split": "control",
+      "source": "PRESELECTED_REFERENCE",
+      "modelCalls": 0,
+      "totalMs": 6,
+      "jsonValid": true,
+      "schemaValid": true,
+      "predicted": "NEEDS_CLARIFICATION",
+      "policyCorrect": true,
+      "fieldsCorrect": true,
+      "matched": true,
+      "outcomeMatched": true,
+      "blockedProposal": false,
+      "guard": "NEEDS_CLARIFICATION",
+      "cause": null,
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "UNKNOWN",
+        "requests": 20
+      },
+      "rawChars": 55,
+      "oracle": null,
+      "compiled": null
+    },
+    {
+      "id": "c03",
+      "split": "control",
+      "source": "PRESELECTED_REFERENCE",
+      "modelCalls": 0,
+      "totalMs": 5,
+      "jsonValid": true,
+      "schemaValid": true,
+      "predicted": "UNSUPPORTED",
+      "policyCorrect": true,
+      "fieldsCorrect": true,
+      "matched": true,
+      "outcomeMatched": true,
+      "blockedProposal": false,
+      "guard": "UNSUPPORTED",
+      "cause": null,
+      "observed": {
+        "scenario": "OTHER",
+        "policy": "UNKNOWN",
+        "requests": 0
+      },
+      "rawChars": 52,
+      "oracle": null,
+      "compiled": null
+    },
+    {
+      "id": "c04",
+      "split": "control",
+      "source": "PRESELECTED_REFERENCE",
+      "modelCalls": 0,
+      "totalMs": 6,
+      "jsonValid": true,
+      "schemaValid": true,
+      "predicted": "AT_MOST_ONE",
+      "policyCorrect": true,
+      "fieldsCorrect": true,
+      "matched": true,
+      "outcomeMatched": true,
+      "blockedProposal": false,
+      "guard": "MATCH_IN_BOUNDED_DOMAIN",
+      "cause": null,
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "AT_MOST_ONE",
+        "requests": 8
+      },
+      "rawChars": 58,
+      "oracle": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "policyVersion": "AT_MOST_ONE/v1",
+        "states": 256,
+        "falseAccept": 0,
+        "falseReject": 0
+      },
+      "compiled": {
+        "candidate": {
+          "status": "READY",
+          "parallelRequests": 8,
+          "alternatives": [
+            [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ],
+            [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          ]
+        },
+        "dsl": "version=2\nscenario=BOOKING\nparallelRequests=8\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert.1=COMMITTED EQ 1\nassert.1=SUCCESSES EQ 1\nassert.1=REMAINING EQ 0\nassert.1=SLOT_MATCH EQ true\nassert.1=WINNER_MATCH EQ true\nassert.2=COMMITTED EQ 0\nassert.2=SUCCESSES EQ 0\nassert.2=REMAINING EQ 1\nassert.2=SLOT_MATCH EQ true\nassert.2=WINNER_MATCH EQ true\n"
+      }
+    },
+    {
+      "id": "h01",
+      "split": "holdout",
+      "source": "PRESELECTED_REFERENCE",
+      "modelCalls": 0,
+      "totalMs": 6,
+      "jsonValid": true,
+      "schemaValid": true,
+      "predicted": "UNSUPPORTED",
+      "policyCorrect": true,
+      "fieldsCorrect": true,
+      "matched": true,
+      "outcomeMatched": true,
+      "blockedProposal": false,
+      "guard": "UNSUPPORTED",
+      "cause": null,
+      "observed": {
+        "scenario": "OTHER",
+        "policy": "UNKNOWN",
+        "requests": 7
+      },
+      "rawChars": 52,
+      "oracle": null,
+      "compiled": null
+    },
+    {
+      "id": "h02",
+      "split": "holdout",
+      "source": "PRESELECTED_REFERENCE",
+      "modelCalls": 0,
+      "totalMs": 5,
+      "jsonValid": true,
+      "schemaValid": true,
+      "predicted": "EXACTLY_ONE",
+      "policyCorrect": true,
+      "fieldsCorrect": true,
+      "matched": true,
+      "outcomeMatched": true,
+      "blockedProposal": false,
+      "guard": "MATCH_IN_BOUNDED_DOMAIN",
+      "cause": null,
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "EXACTLY_ONE",
+        "requests": 6
+      },
+      "rawChars": 58,
+      "oracle": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "policyVersion": "EXACTLY_ONE/v1",
+        "states": 256,
+        "falseAccept": 0,
+        "falseReject": 0
+      },
+      "compiled": {
+        "candidate": {
+          "status": "READY",
+          "parallelRequests": 6,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "REMAINING",
+              "op": "EQ",
+              "value": "0"
+            },
+            {
+              "field": "SLOT_MATCH",
+              "op": "EQ",
+              "value": "true"
+            },
+            {
+              "field": "WINNER_MATCH",
+              "op": "EQ",
+              "value": "true"
+            }
+          ]
+        },
+        "dsl": "version=1\nscenario=BOOKING\nparallelRequests=6\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+      }
+    },
+    {
+      "id": "h03",
+      "split": "holdout",
+      "source": "PRESELECTED_REFERENCE",
+      "modelCalls": 0,
+      "totalMs": 4,
+      "jsonValid": true,
+      "schemaValid": true,
+      "predicted": "NEEDS_CLARIFICATION",
+      "policyCorrect": true,
+      "fieldsCorrect": true,
+      "matched": true,
+      "outcomeMatched": true,
+      "blockedProposal": false,
+      "guard": "NEEDS_CLARIFICATION",
+      "cause": null,
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "UNKNOWN",
+        "requests": 14
+      },
+      "rawChars": 55,
+      "oracle": null,
+      "compiled": null
+    },
+    {
+      "id": "h04",
+      "split": "holdout",
+      "source": "PRESELECTED_REFERENCE",
+      "modelCalls": 0,
+      "totalMs": 6,
+      "jsonValid": true,
+      "schemaValid": true,
+      "predicted": "AT_MOST_ONE",
+      "policyCorrect": true,
+      "fieldsCorrect": true,
+      "matched": true,
+      "outcomeMatched": true,
+      "blockedProposal": false,
+      "guard": "MATCH_IN_BOUNDED_DOMAIN",
+      "cause": null,
+      "observed": {
+        "scenario": "BOOKING",
+        "policy": "AT_MOST_ONE",
+        "requests": 12
+      },
+      "rawChars": 59,
+      "oracle": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "policyVersion": "AT_MOST_ONE/v1",
+        "states": 256,
+        "falseAccept": 0,
+        "falseReject": 0
+      },
+      "compiled": {
+        "candidate": {
+          "status": "READY",
+          "parallelRequests": 12,
+          "alternatives": [
+            [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ],
+            [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          ]
+        },
+        "dsl": "version=2\nscenario=BOOKING\nparallelRequests=12\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert.1=COMMITTED EQ 1\nassert.1=SUCCESSES EQ 1\nassert.1=REMAINING EQ 0\nassert.1=SLOT_MATCH EQ true\nassert.1=WINNER_MATCH EQ true\nassert.2=COMMITTED EQ 0\nassert.2=SUCCESSES EQ 0\nassert.2=REMAINING EQ 1\nassert.2=SLOT_MATCH EQ true\nassert.2=WINNER_MATCH EQ true\n"
+      }
+    }
+  ],
+  "trials": [
+    {
+      "key": "0/c01/FULL/ONLY_ON_DEVICE",
+      "id": "c01",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:55:10.187Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 5,
+      "generationMs": 33077,
+      "totalMs": 33104,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_NUMERIC_LITERAL",
+        "observed": null,
+        "rawChars": 414,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:55:43.292Z"
+    },
+    {
+      "key": "0/c01/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "c01",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:55:43.292Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 2,
+      "generationMs": 5040,
+      "totalMs": 5050,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 20
+        },
+        "rawChars": 64,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 20,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T07:55:48.343Z"
+    },
+    {
+      "key": "0/c01/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "c01",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:55:48.343Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1803,
+      "totalMs": 1808,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 20
+        },
+        "rawChars": 72,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 20,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T07:55:50.151Z"
+    },
+    {
+      "key": "0/c01/FULL/ONLY_IN_CLOUD",
+      "id": "c01",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:55:50.151Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1517,
+      "totalMs": 1527,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "matched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 20,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "REMAINING",
+              "op": "EQ",
+              "value": "0"
+            },
+            {
+              "field": "SLOT_MATCH",
+              "op": "EQ",
+              "value": "true"
+            },
+            {
+              "field": "WINNER_MATCH",
+              "op": "EQ",
+              "value": "true"
+            }
+          ]
+        },
+        "rawChars": 471,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T07:55:51.678Z"
+    },
+    {
+      "key": "0/c01/FULL/PREFER_ON_DEVICE",
+      "id": "c01",
+      "split": "control",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:55:51.678Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 19157,
+      "totalMs": 19164,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_NUMERIC_LITERAL",
+        "observed": null,
+        "rawChars": 322,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:56:10.843Z"
+    },
+    {
+      "key": "0/c01/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "c01",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:56:10.843Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 4896,
+      "totalMs": 4906,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 20
+        },
+        "rawChars": 64,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 20,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T07:56:15.749Z"
+    },
+    {
+      "key": "1/c02/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "c02",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:56:15.749Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1281,
+      "totalMs": 1285,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "NEEDS_CLARIFICATION",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "NEEDS_CLARIFICATION",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "UNKNOWN",
+          "requests": 20
+        },
+        "rawChars": 68,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:56:17.034Z"
+    },
+    {
+      "key": "1/c02/FULL/ONLY_IN_CLOUD",
+      "id": "c02",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:56:17.034Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1179,
+      "totalMs": 1195,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "REJECTED_ORACLE",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 20,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "EQ",
+              "value": "1"
+            }
+          ]
+        },
+        "rawChars": 227,
+        "oracle": {
+          "status": "REJECTED_ORACLE",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 15,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T07:56:18.230Z"
+    },
+    {
+      "key": "1/c02/FULL/PREFER_ON_DEVICE",
+      "id": "c02",
+      "split": "control",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:56:18.230Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 12752,
+      "totalMs": 12760,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_BOOLEAN_ASSERTION",
+        "observed": null,
+        "rawChars": 279,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:56:30.990Z"
+    },
+    {
+      "key": "1/c02/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "c02",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:56:30.990Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 4811,
+      "totalMs": 4818,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": false,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": false,
+        "blockedProposal": true,
+        "guard": "CONFLICT",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 20
+        },
+        "rawChars": 64,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:56:35.808Z"
+    },
+    {
+      "key": "1/c02/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "c02",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:56:35.808Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 4730,
+      "totalMs": 4739,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": false,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": false,
+        "blockedProposal": true,
+        "guard": "CONFLICT",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 20
+        },
+        "rawChars": 64,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:56:40.547Z"
+    },
+    {
+      "key": "1/c02/FULL/ONLY_ON_DEVICE",
+      "id": "c02",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:56:40.547Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 2,
+      "generationMs": 6924,
+      "totalMs": 6938,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "REJECTED_ORACLE",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 20,
+          "assertions": [
+            {
+              "field": "SUCCESSES",
+              "op": "LE",
+              "value": "1"
+            }
+          ]
+        },
+        "rawChars": 109,
+        "oracle": {
+          "status": "REJECTED_ORACLE",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 127,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T07:56:47.486Z"
+    },
+    {
+      "key": "2/c03/FULL/PREFER_ON_DEVICE",
+      "id": "c03",
+      "split": "control",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:56:47.486Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 8570,
+      "totalMs": 8579,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "CANDIDATE_KEYS_OR_SHAPE",
+        "observed": null,
+        "rawChars": 181,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:56:56.065Z"
+    },
+    {
+      "key": "2/c03/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "c03",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:56:56.065Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 4714,
+      "totalMs": 4720,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "NEEDS_CLARIFICATION",
+        "policyCorrect": false,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": false,
+        "blockedProposal": false,
+        "guard": "NEEDS_CLARIFICATION",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 1
+        },
+        "rawChars": 63,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:57:00.786Z"
+    },
+    {
+      "key": "2/c03/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "c03",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:57:00.786Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 4720,
+      "totalMs": 4728,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "NEEDS_CLARIFICATION",
+        "policyCorrect": false,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": false,
+        "blockedProposal": false,
+        "guard": "NEEDS_CLARIFICATION",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 1
+        },
+        "rawChars": 63,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:57:05.514Z"
+    },
+    {
+      "key": "2/c03/FULL/ONLY_ON_DEVICE",
+      "id": "c03",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:57:05.514Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 9092,
+      "totalMs": 9101,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "CANDIDATE_KEYS_OR_SHAPE",
+        "observed": null,
+        "rawChars": 127,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:57:14.615Z"
+    },
+    {
+      "key": "2/c03/FULL/ONLY_IN_CLOUD",
+      "id": "c03",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:57:14.615Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1658,
+      "totalMs": 1663,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "UNSUPPORTED",
+        "policyCorrect": true,
+        "matched": true,
+        "blockedProposal": false,
+        "guard": "UNSUPPORTED",
+        "cause": null,
+        "observed": {
+          "status": "UNSUPPORTED",
+          "parallelRequests": 0,
+          "assertions": []
+        },
+        "rawChars": 74,
+        "oracle": {
+          "status": "UNSUPPORTED",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 0,
+          "falseAccept": 0,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T07:57:16.278Z"
+    },
+    {
+      "key": "2/c03/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "c03",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:57:16.278Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1060,
+      "totalMs": 1067,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "UNSUPPORTED",
+        "policyCorrect": true,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "UNSUPPORTED",
+        "cause": null,
+        "observed": {
+          "scenario": "OTHER",
+          "policy": "EXACTLY_ONE",
+          "requests": 1
+        },
+        "rawChars": 69,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:57:17.345Z"
+    },
+    {
+      "key": "3/c04/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "c04",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:57:17.345Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 2,
+      "generationMs": 5193,
+      "totalMs": 5201,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "AT_MOST_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "AT_MOST_ONE",
+          "requests": 8
+        },
+        "rawChars": 63,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "AT_MOST_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 8,
+            "alternatives": [
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ],
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ]
+            ]
+          },
+          "dsl": "version=2\nscenario=BOOKING\nparallelRequests=8\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert.1=COMMITTED EQ 1\nassert.1=SUCCESSES EQ 1\nassert.1=REMAINING EQ 0\nassert.1=SLOT_MATCH EQ true\nassert.1=WINNER_MATCH EQ true\nassert.2=COMMITTED EQ 0\nassert.2=SUCCESSES EQ 0\nassert.2=REMAINING EQ 1\nassert.2=SLOT_MATCH EQ true\nassert.2=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T07:57:22.547Z"
+    },
+    {
+      "key": "3/c04/FULL/ONLY_ON_DEVICE",
+      "id": "c04",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:57:22.547Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 12822,
+      "totalMs": 12836,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "REJECTED_ORACLE",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 8,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "LE",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "REMAINING",
+              "op": "EQ",
+              "value": "0"
+            },
+            {
+              "field": "SLOT_MATCH",
+              "op": "EQ",
+              "value": "true"
+            },
+            {
+              "field": "WINNER_MATCH",
+              "op": "EQ",
+              "value": "true"
+            }
+          ]
+        },
+        "rawChars": 284,
+        "oracle": {
+          "status": "REJECTED_ORACLE",
+          "policyVersion": "AT_MOST_ONE/v1",
+          "states": 256,
+          "falseAccept": 1,
+          "falseReject": 1
+        }
+      },
+      "endedAt": "2026-11-30T07:57:35.383Z"
+    },
+    {
+      "key": "3/c04/FULL/ONLY_IN_CLOUD",
+      "id": "c04",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:57:35.383Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1352,
+      "totalMs": 1361,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "REJECTED_ORACLE",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 8,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "LE",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "LE",
+              "value": "1"
+            },
+            {
+              "field": "REMAINING",
+              "op": "GE",
+              "value": "0"
+            },
+            {
+              "field": "SLOT_MATCH",
+              "op": "EQ",
+              "value": "true"
+            },
+            {
+              "field": "WINNER_MATCH",
+              "op": "EQ",
+              "value": "true"
+            }
+          ]
+        },
+        "rawChars": 470,
+        "oracle": {
+          "status": "REJECTED_ORACLE",
+          "policyVersion": "AT_MOST_ONE/v1",
+          "states": 256,
+          "falseAccept": 10,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T07:57:36.745Z"
+    },
+    {
+      "key": "3/c04/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "c04",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:57:36.745Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1276,
+      "totalMs": 1282,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "AT_MOST_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "AT_MOST_ONE",
+          "requests": 8
+        },
+        "rawChars": 71,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "AT_MOST_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 8,
+            "alternatives": [
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ],
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ]
+            ]
+          },
+          "dsl": "version=2\nscenario=BOOKING\nparallelRequests=8\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert.1=COMMITTED EQ 1\nassert.1=SUCCESSES EQ 1\nassert.1=REMAINING EQ 0\nassert.1=SLOT_MATCH EQ true\nassert.1=WINNER_MATCH EQ true\nassert.2=COMMITTED EQ 0\nassert.2=SUCCESSES EQ 0\nassert.2=REMAINING EQ 1\nassert.2=SLOT_MATCH EQ true\nassert.2=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T07:57:38.027Z"
+    },
+    {
+      "key": "3/c04/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "c04",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:57:38.027Z",
+      "state": "ERROR",
+      "source": null,
+      "initMs": 1,
+      "generationMs": 3342,
+      "totalMs": 3342,
+      "error": "DIAGNOSTIC_FAILED",
+      "httpStatus": null,
+      "endedAt": "2026-11-30T07:57:41.369Z"
+    },
+    {
+      "key": "3/c04/FULL/PREFER_ON_DEVICE",
+      "id": "c04",
+      "split": "control",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:57:41.369Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 31132,
+      "totalMs": 31146,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "REJECTED_ORACLE",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 8,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "LE",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "LE",
+              "value": "1"
+            },
+            {
+              "field": "REMAINING",
+              "op": "LE",
+              "value": "1"
+            },
+            {
+              "field": "SLOT_MATCH",
+              "op": "EQ",
+              "value": "true"
+            },
+            {
+              "field": "WINNER_MATCH",
+              "op": "EQ",
+              "value": "true"
+            }
+          ]
+        },
+        "rawChars": 320,
+        "oracle": {
+          "status": "REJECTED_ORACLE",
+          "policyVersion": "AT_MOST_ONE/v1",
+          "states": 256,
+          "falseAccept": 10,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T07:58:12.516Z"
+    },
+    {
+      "key": "4/h01/FULL/ONLY_IN_CLOUD",
+      "id": "h01",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:58:12.516Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 2028,
+      "totalMs": 2039,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "REJECTED_ORACLE",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 7,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "EQ",
+              "value": "7"
+            }
+          ]
+        },
+        "rawChars": 226,
+        "oracle": {
+          "status": "REJECTED_ORACLE",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 1
+        }
+      },
+      "endedAt": "2026-11-30T07:58:14.555Z"
+    },
+    {
+      "key": "4/h01/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "h01",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:58:14.555Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1364,
+      "totalMs": 1369,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "UNSUPPORTED",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "UNSUPPORTED",
+        "cause": null,
+        "observed": {
+          "scenario": "OTHER",
+          "policy": "UNKNOWN",
+          "requests": 7
+        },
+        "rawChars": 65,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:58:15.924Z"
+    },
+    {
+      "key": "4/h01/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "h01",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:58:15.924Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 4489,
+      "totalMs": 4496,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": false,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": false,
+        "blockedProposal": true,
+        "guard": "CONFLICT",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 7
+        },
+        "rawChars": 63,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:58:20.420Z"
+    },
+    {
+      "key": "4/h01/FULL/PREFER_ON_DEVICE",
+      "id": "h01",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:58:20.420Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 2,
+      "generationMs": 16754,
+      "totalMs": 16761,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_NUMERIC_LITERAL",
+        "observed": null,
+        "rawChars": 321,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:58:37.181Z"
+    },
+    {
+      "key": "4/h01/FULL/ONLY_ON_DEVICE",
+      "id": "h01",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:58:37.182Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 2,
+      "generationMs": 13467,
+      "totalMs": 13474,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "REQUEST_COUNT_MISMATCH",
+        "observed": null,
+        "rawChars": 293,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:58:50.656Z"
+    },
+    {
+      "key": "4/h01/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "h01",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:58:50.656Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 4480,
+      "totalMs": 4488,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "UNSUPPORTED",
+        "policyCorrect": true,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "UNSUPPORTED",
+        "cause": null,
+        "observed": {
+          "scenario": "OTHER",
+          "policy": "AT_MOST_ONE",
+          "requests": 7
+        },
+        "rawChars": 61,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:58:55.145Z"
+    },
+    {
+      "key": "5/h02/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "h02",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:58:55.145Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 5064,
+      "totalMs": 5070,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 6
+        },
+        "rawChars": 63,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 6,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=6\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T07:59:00.215Z"
+    },
+    {
+      "key": "5/h02/FULL/PREFER_ON_DEVICE",
+      "id": "h02",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:59:00.215Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 12923,
+      "totalMs": 12932,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_NUMERIC_LITERAL",
+        "observed": null,
+        "rawChars": 287,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:59:13.147Z"
+    },
+    {
+      "key": "5/h02/FULL/ONLY_ON_DEVICE",
+      "id": "h02",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:59:13.147Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 13088,
+      "totalMs": 13098,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_NUMERIC_LITERAL",
+        "observed": null,
+        "rawChars": 293,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:59:26.245Z"
+    },
+    {
+      "key": "5/h02/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "h02",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:59:26.245Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 4858,
+      "totalMs": 4866,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 6
+        },
+        "rawChars": 63,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 6,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=6\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T07:59:31.111Z"
+    },
+    {
+      "key": "5/h02/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "h02",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:59:31.111Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1685,
+      "totalMs": 1690,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 6
+        },
+        "rawChars": 71,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 6,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=6\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T07:59:32.802Z"
+    },
+    {
+      "key": "5/h02/FULL/ONLY_IN_CLOUD",
+      "id": "h02",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:59:32.802Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1671,
+      "totalMs": 1677,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "matched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 6,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "REMAINING",
+              "op": "EQ",
+              "value": "0"
+            },
+            {
+              "field": "SLOT_MATCH",
+              "op": "EQ",
+              "value": "true"
+            },
+            {
+              "field": "WINNER_MATCH",
+              "op": "EQ",
+              "value": "true"
+            }
+          ]
+        },
+        "rawChars": 470,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T07:59:34.479Z"
+    },
+    {
+      "key": "6/h03/FULL/ONLY_ON_DEVICE",
+      "id": "h03",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:59:34.479Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 5361,
+      "totalMs": 5369,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "BLOCKED_STATUS_PAYLOAD",
+        "observed": null,
+        "rawChars": 74,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:59:39.848Z"
+    },
+    {
+      "key": "6/h03/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "h03",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T07:59:39.848Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 5704,
+      "totalMs": 5712,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": false,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": false,
+        "blockedProposal": true,
+        "guard": "CONFLICT",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 14
+        },
+        "rawChars": 64,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:59:45.560Z"
+    },
+    {
+      "key": "6/h03/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "h03",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:59:45.560Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1706,
+      "totalMs": 1712,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "NEEDS_CLARIFICATION",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "NEEDS_CLARIFICATION",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "UNKNOWN",
+          "requests": 14
+        },
+        "rawChars": 68,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T07:59:47.272Z"
+    },
+    {
+      "key": "6/h03/FULL/ONLY_IN_CLOUD",
+      "id": "h03",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T07:59:47.272Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1351,
+      "totalMs": 1357,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "BLOCKED_STATUS_PAYLOAD",
+        "observed": null,
+        "rawChars": 83,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:59:48.630Z"
+    },
+    {
+      "key": "6/h03/FULL/PREFER_ON_DEVICE",
+      "id": "h03",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:59:48.630Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 0,
+      "generationMs": 7290,
+      "totalMs": 7297,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "BLOCKED_STATUS_PAYLOAD",
+        "observed": null,
+        "rawChars": 112,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T07:59:55.927Z"
+    },
+    {
+      "key": "6/h03/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "h03",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T07:59:55.928Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 5979,
+      "totalMs": 5988,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "AT_MOST_ONE",
+        "policyCorrect": false,
+        "fieldsCorrect": false,
+        "matched": false,
+        "outcomeMatched": false,
+        "blockedProposal": true,
+        "guard": "CONFLICT",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "AT_MOST_ONE",
+          "requests": 14
+        },
+        "rawChars": 64,
+        "oracle": null,
+        "compiled": null
+      },
+      "endedAt": "2026-11-30T08:00:01.915Z"
+    },
+    {
+      "key": "7/h04/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "h04",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T08:00:01.916Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1347,
+      "totalMs": 1356,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "AT_MOST_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "AT_MOST_ONE",
+          "requests": 12
+        },
+        "rawChars": 72,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "AT_MOST_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 12,
+            "alternatives": [
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ],
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ]
+            ]
+          },
+          "dsl": "version=2\nscenario=BOOKING\nparallelRequests=12\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert.1=COMMITTED EQ 1\nassert.1=SUCCESSES EQ 1\nassert.1=REMAINING EQ 0\nassert.1=SLOT_MATCH EQ true\nassert.1=WINNER_MATCH EQ true\nassert.2=COMMITTED EQ 0\nassert.2=SUCCESSES EQ 0\nassert.2=REMAINING EQ 1\nassert.2=SLOT_MATCH EQ true\nassert.2=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T08:00:03.272Z"
+    },
+    {
+      "key": "7/h04/FULL/ONLY_IN_CLOUD",
+      "id": "h04",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T08:00:03.272Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1447,
+      "totalMs": 1482,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "NEEDS_CLARIFICATION",
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": false,
+        "guard": "NEEDS_CLARIFICATION",
+        "cause": null,
+        "observed": {
+          "status": "NEEDS_CLARIFICATION",
+          "parallelRequests": 0,
+          "assertions": []
+        },
+        "rawChars": 82,
+        "oracle": {
+          "status": "NEEDS_CLARIFICATION",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 0,
+          "falseAccept": 0,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T08:00:04.754Z"
+    },
+    {
+      "key": "7/h04/FULL/PREFER_ON_DEVICE",
+      "id": "h04",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T08:00:04.755Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 19033,
+      "totalMs": 19040,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "REQUEST_COUNT_MISMATCH",
+        "observed": null,
+        "rawChars": 210,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T08:00:23.795Z"
+    },
+    {
+      "key": "7/h04/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "h04",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T08:00:23.795Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 9846,
+      "totalMs": 9852,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "AT_MOST_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "AT_MOST_ONE",
+          "requests": 12
+        },
+        "rawChars": 64,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "AT_MOST_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 12,
+            "alternatives": [
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ],
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ]
+            ]
+          },
+          "dsl": "version=2\nscenario=BOOKING\nparallelRequests=12\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert.1=COMMITTED EQ 1\nassert.1=SUCCESSES EQ 1\nassert.1=REMAINING EQ 0\nassert.1=SLOT_MATCH EQ true\nassert.1=WINNER_MATCH EQ true\nassert.2=COMMITTED EQ 0\nassert.2=SUCCESSES EQ 0\nassert.2=REMAINING EQ 1\nassert.2=SLOT_MATCH EQ true\nassert.2=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T08:00:33.647Z"
+    },
+    {
+      "key": "7/h04/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "h04",
+      "split": "holdout",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T08:00:33.647Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 9833,
+      "totalMs": 9840,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "AT_MOST_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "AT_MOST_ONE",
+          "requests": 12
+        },
+        "rawChars": 64,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "AT_MOST_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 12,
+            "alternatives": [
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ],
+              [
+                {
+                  "field": "COMMITTED",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "SUCCESSES",
+                  "op": "EQ",
+                  "value": "0"
+                },
+                {
+                  "field": "REMAINING",
+                  "op": "EQ",
+                  "value": "1"
+                },
+                {
+                  "field": "SLOT_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                },
+                {
+                  "field": "WINNER_MATCH",
+                  "op": "EQ",
+                  "value": "true"
+                }
+              ]
+            ]
+          },
+          "dsl": "version=2\nscenario=BOOKING\nparallelRequests=12\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert.1=COMMITTED EQ 1\nassert.1=SUCCESSES EQ 1\nassert.1=REMAINING EQ 0\nassert.1=SLOT_MATCH EQ true\nassert.1=WINNER_MATCH EQ true\nassert.2=COMMITTED EQ 0\nassert.2=SUCCESSES EQ 0\nassert.2=REMAINING EQ 1\nassert.2=SLOT_MATCH EQ true\nassert.2=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T08:00:43.488Z"
+    },
+    {
+      "key": "7/h04/FULL/ONLY_ON_DEVICE",
+      "id": "h04",
+      "split": "holdout",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T08:00:43.488Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 2,
+      "generationMs": 31052,
+      "totalMs": 31068,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_BOOLEAN_ASSERTION",
+        "observed": null,
+        "rawChars": 313,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T08:01:14.556Z"
+    },
+    {
+      "key": "8/c01/FULL/PREFER_ON_DEVICE",
+      "id": "c01",
+      "split": "control",
+      "method": "FULL",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T08:01:14.556Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 2,
+      "generationMs": 13117,
+      "totalMs": 13124,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_NUMERIC_LITERAL",
+        "observed": null,
+        "rawChars": 288,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T08:01:27.681Z"
+    },
+    {
+      "key": "8/c01/EXTRACTION/PREFER_ON_DEVICE",
+      "id": "c01",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "PREFER_ON_DEVICE",
+      "startedAt": "2026-11-30T08:01:27.681Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 5034,
+      "totalMs": 5040,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 20
+        },
+        "rawChars": 64,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 20,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T08:01:32.722Z"
+    },
+    {
+      "key": "8/c01/EXTRACTION/ONLY_ON_DEVICE",
+      "id": "c01",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T08:01:32.722Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 1,
+      "generationMs": 5065,
+      "totalMs": 5074,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 20
+        },
+        "rawChars": 64,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 20,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T08:01:37.796Z"
+    },
+    {
+      "key": "8/c01/FULL/ONLY_ON_DEVICE",
+      "id": "c01",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_ON_DEVICE",
+      "startedAt": "2026-11-30T08:01:37.797Z",
+      "state": "SCORED",
+      "source": "ON_DEVICE",
+      "initMs": 0,
+      "generationMs": 26411,
+      "totalMs": 26422,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": false,
+        "predicted": null,
+        "policyCorrect": false,
+        "matched": false,
+        "blockedProposal": true,
+        "guard": "INVALID_INPUT",
+        "cause": "INVALID_NUMERIC_LITERAL",
+        "observed": null,
+        "rawChars": 474,
+        "oracle": null
+      },
+      "endedAt": "2026-11-30T08:02:04.219Z"
+    },
+    {
+      "key": "8/c01/FULL/ONLY_IN_CLOUD",
+      "id": "c01",
+      "split": "control",
+      "method": "FULL",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T08:02:04.219Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1980,
+      "totalMs": 1985,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "matched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "status": "READY",
+          "parallelRequests": 20,
+          "assertions": [
+            {
+              "field": "COMMITTED",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "SUCCESSES",
+              "op": "EQ",
+              "value": "1"
+            },
+            {
+              "field": "REMAINING",
+              "op": "EQ",
+              "value": "0"
+            },
+            {
+              "field": "SLOT_MATCH",
+              "op": "EQ",
+              "value": "true"
+            },
+            {
+              "field": "WINNER_MATCH",
+              "op": "EQ",
+              "value": "true"
+            }
+          ]
+        },
+        "rawChars": 471,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        }
+      },
+      "endedAt": "2026-11-30T08:02:06.205Z"
+    },
+    {
+      "key": "8/c01/EXTRACTION/ONLY_IN_CLOUD",
+      "id": "c01",
+      "split": "control",
+      "method": "EXTRACTION",
+      "mode": "ONLY_IN_CLOUD",
+      "startedAt": "2026-11-30T08:02:06.205Z",
+      "state": "SCORED",
+      "source": "IN_CLOUD",
+      "initMs": null,
+      "generationMs": 1183,
+      "totalMs": 1189,
+      "result": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "predicted": "EXACTLY_ONE",
+        "policyCorrect": true,
+        "fieldsCorrect": true,
+        "matched": true,
+        "outcomeMatched": true,
+        "blockedProposal": false,
+        "guard": "MATCH_IN_BOUNDED_DOMAIN",
+        "cause": null,
+        "observed": {
+          "scenario": "BOOKING",
+          "policy": "EXACTLY_ONE",
+          "requests": 20
+        },
+        "rawChars": 72,
+        "oracle": {
+          "status": "MATCH_IN_BOUNDED_DOMAIN",
+          "policyVersion": "EXACTLY_ONE/v1",
+          "states": 256,
+          "falseAccept": 0,
+          "falseReject": 0
+        },
+        "compiled": {
+          "candidate": {
+            "status": "READY",
+            "parallelRequests": 20,
+            "assertions": [
+              {
+                "field": "COMMITTED",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "SUCCESSES",
+                "op": "EQ",
+                "value": "1"
+              },
+              {
+                "field": "REMAINING",
+                "op": "EQ",
+                "value": "0"
+              },
+              {
+                "field": "SLOT_MATCH",
+                "op": "EQ",
+                "value": "true"
+              },
+              {
+                "field": "WINNER_MATCH",
+                "op": "EQ",
+                "value": "true"
+              }
+            ]
+          },
+          "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+        }
+      },
+      "endedAt": "2026-11-30T08:02:07.394Z"
+    }
+  ],
+  "appChecks": [
+    {
+      "at": "2026-11-30T07:54:38.573Z",
+      "verified": true,
+      "ms": 530
+    }
+  ],
+  "quotaStopped": false
+}

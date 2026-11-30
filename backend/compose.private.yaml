@@ -1,0 +1,53 @@
+name: invariantlab-private
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: invariantlab_private
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${INVARIANTLAB_PRIVATE_ADMIN_PASSWORD:?Set a separate bootstrap administrator password}
+      INVARIANTLAB_RUNTIME_PASSWORD: ${INVARIANTLAB_PRIVATE_DB_PASSWORD:?Set a private database password}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - type: bind
+        source: ./private-db-init.sql
+        target: /docker-entrypoint-initdb.d/10-invariantlab.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "invariantlab_private"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  app:
+    build: .
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/invariantlab_private?connectTimeout=3&socketTimeout=25
+      SPRING_DATASOURCE_USERNAME: invariantlab
+      INVARIANTLAB_DB_PASSWORD: ${INVARIANTLAB_PRIVATE_DB_PASSWORD:?Set a private database password}
+      SPRING_WEB_RESOURCES_STATIC_LOCATIONS: file:/opt/invariantlab/ui/
+      INVARIANTLAB_PRIVATE_PORT: ${INVARIANTLAB_PRIVATE_PORT:-18080}
+      INVARIANTLAB_RETENTION_DAYS: ${INVARIANTLAB_PRIVATE_RETENTION_DAYS:-7}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${INVARIANTLAB_PRIVATE_PORT:-18080}:8080"
+    volumes:
+      - type: bind
+        source: ../frontend/dist
+        target: /opt/invariantlab/ui
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+volumes:
+  data:

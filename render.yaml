@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: invariantlab-api
+    runtime: docker
+    region: singapore
+    plan: free
+    autoDeployTrigger: "off"
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile.render
+    healthCheckPath: /healthz
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: INVARIANTLAB_HOSTING_ORIGIN
+        sync: false
+      - key: INVARIANTLAB_OPERATOR_TOKEN
+        generateValue: true
+      - key: INVARIANTLAB_PG_URL
+        fromDatabase: {name: invariantlab-pg, property: connectionString}
+      - key: INVARIANTLAB_PG_USER
+        fromDatabase: {name: invariantlab-pg, property: user}
+      - key: INVARIANTLAB_PG_PASSWORD
+        fromDatabase: {name: invariantlab-pg, property: password}
+databases:
+  - name: invariantlab-pg
+    region: singapore
+    plan: free
+    postgresMajorVersion: "17"
+    ipAllowList: []

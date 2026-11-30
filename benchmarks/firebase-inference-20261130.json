@@ -1,0 +1,839 @@
+{
+  "version": 2,
+  "protocol": "stage5-fixed-booking-v2",
+  "percentileMethod": "nearest-rank",
+  "totalRecordedAttempts": 16,
+  "summaryModality": "TEXT",
+  "summary": {
+    "attempts": 15,
+    "sdkSourcesObserved": 15,
+    "javaValidated": 6,
+    "scored": 15,
+    "matches": 4,
+    "mismatches": 11,
+    "unscoredFailures": 0,
+    "accuracyAllAttempts": 0.26666666666666666,
+    "accuracyScored": 0.26666666666666666,
+    "latencyMs": {
+      "initMs": {
+        "n": 10,
+        "p50": 7,
+        "p95": 14
+      },
+      "inferenceMs": {
+        "n": 15,
+        "p50": 12180,
+        "p95": 45703
+      },
+      "totalMs": {
+        "n": 15,
+        "p50": 12206,
+        "p95": 45727
+      }
+    }
+  },
+  "bySource": {
+    "ON_DEVICE": {
+      "attempts": 10,
+      "sdkSourcesObserved": 10,
+      "javaValidated": 1,
+      "scored": 10,
+      "matches": 0,
+      "mismatches": 10,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 0,
+      "accuracyScored": 0,
+      "latencyMs": {
+        "initMs": {
+          "n": 10,
+          "p50": 7,
+          "p95": 14
+        },
+        "inferenceMs": {
+          "n": 10,
+          "p50": 19296,
+          "p95": 45703
+        },
+        "totalMs": {
+          "n": 10,
+          "p50": 19305,
+          "p95": 45727
+        }
+      }
+    },
+    "IN_CLOUD": {
+      "attempts": 5,
+      "sdkSourcesObserved": 5,
+      "javaValidated": 5,
+      "scored": 5,
+      "matches": 4,
+      "mismatches": 1,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 0.8,
+      "accuracyScored": 0.8,
+      "latencyMs": {
+        "initMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inferenceMs": {
+          "n": 5,
+          "p50": 2008,
+          "p95": 3126
+        },
+        "totalMs": {
+          "n": 5,
+          "p50": 2015,
+          "p95": 3140
+        }
+      }
+    },
+    "UNOBSERVED": {
+      "attempts": 0,
+      "sdkSourcesObserved": 0,
+      "javaValidated": 0,
+      "scored": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": null,
+      "accuracyScored": null,
+      "latencyMs": {
+        "initMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inferenceMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "totalMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        }
+      }
+    }
+  },
+  "byMode": {
+    "ONLY_ON_DEVICE": {
+      "attempts": 5,
+      "sdkSourcesObserved": 5,
+      "javaValidated": 1,
+      "scored": 5,
+      "matches": 0,
+      "mismatches": 5,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 0,
+      "accuracyScored": 0,
+      "latencyMs": {
+        "initMs": {
+          "n": 5,
+          "p50": 12,
+          "p95": 14
+        },
+        "inferenceMs": {
+          "n": 5,
+          "p50": 24373,
+          "p95": 45703
+        },
+        "totalMs": {
+          "n": 5,
+          "p50": 24395,
+          "p95": 45727
+        }
+      }
+    },
+    "PREFER_ON_DEVICE": {
+      "attempts": 5,
+      "sdkSourcesObserved": 5,
+      "javaValidated": 0,
+      "scored": 5,
+      "matches": 0,
+      "mismatches": 5,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 0,
+      "accuracyScored": 0,
+      "latencyMs": {
+        "initMs": {
+          "n": 5,
+          "p50": 6,
+          "p95": 13
+        },
+        "inferenceMs": {
+          "n": 5,
+          "p50": 19296,
+          "p95": 25255
+        },
+        "totalMs": {
+          "n": 5,
+          "p50": 19305,
+          "p95": 25265
+        }
+      }
+    },
+    "ONLY_IN_CLOUD": {
+      "attempts": 5,
+      "sdkSourcesObserved": 5,
+      "javaValidated": 5,
+      "scored": 5,
+      "matches": 4,
+      "mismatches": 1,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 0.8,
+      "accuracyScored": 0.8,
+      "latencyMs": {
+        "initMs": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inferenceMs": {
+          "n": 5,
+          "p50": 2008,
+          "p95": 3126
+        },
+        "totalMs": {
+          "n": 5,
+          "p50": 2015,
+          "p95": 3140
+        }
+      }
+    }
+  },
+  "documentCapability": {
+    "summary": {
+      "attempts": 1,
+      "sdkSourcesObserved": 1,
+      "javaValidated": 1,
+      "scored": 1,
+      "matches": 1,
+      "mismatches": 0,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 1,
+      "accuracyScored": 1,
+      "latencyMs": {
+        "initMs": {
+          "n": 1,
+          "p50": 7,
+          "p95": 7
+        },
+        "inferenceMs": {
+          "n": 1,
+          "p50": 2171,
+          "p95": 2171
+        },
+        "totalMs": {
+          "n": 1,
+          "p50": 2178,
+          "p95": 2178
+        }
+      }
+    },
+    "bySource": {
+      "ON_DEVICE": {
+        "attempts": 0,
+        "sdkSourcesObserved": 0,
+        "javaValidated": 0,
+        "scored": 0,
+        "matches": 0,
+        "mismatches": 0,
+        "unscoredFailures": 0,
+        "accuracyAllAttempts": null,
+        "accuracyScored": null,
+        "latencyMs": {
+          "initMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "inferenceMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "totalMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      },
+      "IN_CLOUD": {
+        "attempts": 1,
+        "sdkSourcesObserved": 1,
+        "javaValidated": 1,
+        "scored": 1,
+        "matches": 1,
+        "mismatches": 0,
+        "unscoredFailures": 0,
+        "accuracyAllAttempts": 1,
+        "accuracyScored": 1,
+        "latencyMs": {
+          "initMs": {
+            "n": 1,
+            "p50": 7,
+            "p95": 7
+          },
+          "inferenceMs": {
+            "n": 1,
+            "p50": 2171,
+            "p95": 2171
+          },
+          "totalMs": {
+            "n": 1,
+            "p50": 2178,
+            "p95": 2178
+          }
+        }
+      },
+      "UNOBSERVED": {
+        "attempts": 0,
+        "sdkSourcesObserved": 0,
+        "javaValidated": 0,
+        "scored": 0,
+        "matches": 0,
+        "mismatches": 0,
+        "unscoredFailures": 0,
+        "accuracyAllAttempts": null,
+        "accuracyScored": null,
+        "latencyMs": {
+          "initMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "inferenceMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "totalMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      }
+    },
+    "byMode": {
+      "ONLY_ON_DEVICE": {
+        "attempts": 0,
+        "sdkSourcesObserved": 0,
+        "javaValidated": 0,
+        "scored": 0,
+        "matches": 0,
+        "mismatches": 0,
+        "unscoredFailures": 0,
+        "accuracyAllAttempts": null,
+        "accuracyScored": null,
+        "latencyMs": {
+          "initMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "inferenceMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "totalMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      },
+      "PREFER_ON_DEVICE": {
+        "attempts": 1,
+        "sdkSourcesObserved": 1,
+        "javaValidated": 1,
+        "scored": 1,
+        "matches": 1,
+        "mismatches": 0,
+        "unscoredFailures": 0,
+        "accuracyAllAttempts": 1,
+        "accuracyScored": 1,
+        "latencyMs": {
+          "initMs": {
+            "n": 1,
+            "p50": 7,
+            "p95": 7
+          },
+          "inferenceMs": {
+            "n": 1,
+            "p50": 2171,
+            "p95": 2171
+          },
+          "totalMs": {
+            "n": 1,
+            "p50": 2178,
+            "p95": 2178
+          }
+        }
+      },
+      "ONLY_IN_CLOUD": {
+        "attempts": 0,
+        "sdkSourcesObserved": 0,
+        "javaValidated": 0,
+        "scored": 0,
+        "matches": 0,
+        "mismatches": 0,
+        "unscoredFailures": 0,
+        "accuracyAllAttempts": null,
+        "accuracyScored": null,
+        "latencyMs": {
+          "initMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "inferenceMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "totalMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      }
+    }
+  },
+  "byCase": {
+    "exact": {
+      "attempts": 9,
+      "sdkSourcesObserved": 9,
+      "javaValidated": 3,
+      "scored": 9,
+      "matches": 3,
+      "mismatches": 6,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 0.3333333333333333,
+      "accuracyScored": 0.3333333333333333,
+      "latencyMs": {
+        "initMs": {
+          "n": 6,
+          "p50": 7,
+          "p95": 13
+        },
+        "inferenceMs": {
+          "n": 9,
+          "p50": 24373,
+          "p95": 45703
+        },
+        "totalMs": {
+          "n": 9,
+          "p50": 24395,
+          "p95": 45727
+        }
+      }
+    },
+    "ambiguous": {
+      "attempts": 3,
+      "sdkSourcesObserved": 3,
+      "javaValidated": 2,
+      "scored": 3,
+      "matches": 0,
+      "mismatches": 3,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 0,
+      "accuracyScored": 0,
+      "latencyMs": {
+        "initMs": {
+          "n": 2,
+          "p50": 4,
+          "p95": 14
+        },
+        "inferenceMs": {
+          "n": 3,
+          "p50": 12180,
+          "p95": 12885
+        },
+        "totalMs": {
+          "n": 3,
+          "p50": 12206,
+          "p95": 12894
+        }
+      }
+    },
+    "unsupported": {
+      "attempts": 3,
+      "sdkSourcesObserved": 3,
+      "javaValidated": 1,
+      "scored": 3,
+      "matches": 1,
+      "mismatches": 2,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 0.3333333333333333,
+      "accuracyScored": 0.3333333333333333,
+      "latencyMs": {
+        "initMs": {
+          "n": 2,
+          "p50": 6,
+          "p95": 13
+        },
+        "inferenceMs": {
+          "n": 3,
+          "p50": 5580,
+          "p95": 9040
+        },
+        "totalMs": {
+          "n": 3,
+          "p50": 5590,
+          "p95": 9063
+        }
+      }
+    },
+    "exact_document": {
+      "attempts": 1,
+      "sdkSourcesObserved": 1,
+      "javaValidated": 1,
+      "scored": 1,
+      "matches": 1,
+      "mismatches": 0,
+      "unscoredFailures": 0,
+      "accuracyAllAttempts": 1,
+      "accuracyScored": 1,
+      "latencyMs": {
+        "initMs": {
+          "n": 1,
+          "p50": 7,
+          "p95": 7
+        },
+        "inferenceMs": {
+          "n": 1,
+          "p50": 2171,
+          "p95": 2171
+        },
+        "totalMs": {
+          "n": 1,
+          "p50": 2178,
+          "p95": 2178
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "recordedAt": "2026-11-30T07:26:42.684Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "ONLY_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": 4,
+      "inferenceMs": 45703,
+      "totalMs": 45727,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:27:25.747Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "ONLY_IN_CLOUD",
+      "source": "IN_CLOUD",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": null,
+      "inferenceMs": 3126,
+      "totalMs": 3140,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "comparedStates": 256,
+        "falseAccept": 0,
+        "falseReject": 0,
+        "policyVersion": "EXACTLY_ONE/v1"
+      },
+      "errorCode": null,
+      "matched": true,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:28:17.043Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "PREFER_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": 7,
+      "inferenceMs": 19296,
+      "totalMs": 19305,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:30:12.686Z",
+      "case": "ambiguous",
+      "modality": "TEXT",
+      "mode": "ONLY_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "NEEDS_CLARIFICATION",
+      "initMs": 14,
+      "inferenceMs": 12180,
+      "totalMs": 12206,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": {
+        "status": "REJECTED_ORACLE",
+        "comparedStates": 256,
+        "falseAccept": 47,
+        "falseReject": 0,
+        "policyVersion": "EXACTLY_ONE/v1"
+      },
+      "errorCode": null,
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:30:59.662Z",
+      "case": "ambiguous",
+      "modality": "TEXT",
+      "mode": "ONLY_IN_CLOUD",
+      "source": "IN_CLOUD",
+      "expectedStatus": "NEEDS_CLARIFICATION",
+      "initMs": null,
+      "inferenceMs": 2247,
+      "totalMs": 2255,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": {
+        "status": "REJECTED_ORACLE",
+        "comparedStates": 256,
+        "falseAccept": 15,
+        "falseReject": 0,
+        "policyVersion": "EXACTLY_ONE/v1"
+      },
+      "errorCode": null,
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:33:02.874Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "ONLY_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": 10,
+      "inferenceMs": 25338,
+      "totalMs": 25358,
+      "httpStatus": null,
+      "javaInputReason": "INVALID_NUMERIC_LITERAL",
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:33:59.135Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "ONLY_IN_CLOUD",
+      "source": "IN_CLOUD",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": null,
+      "inferenceMs": 1705,
+      "totalMs": 1713,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "comparedStates": 256,
+        "falseAccept": 0,
+        "falseReject": 0,
+        "policyVersion": "EXACTLY_ONE/v1"
+      },
+      "errorCode": null,
+      "matched": true,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:34:57.482Z",
+      "case": "exact_document",
+      "modality": "TEXT_DOCUMENT",
+      "mode": "PREFER_ON_DEVICE",
+      "source": "IN_CLOUD",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": 7,
+      "inferenceMs": 2171,
+      "totalMs": 2178,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "comparedStates": 256,
+        "falseAccept": 0,
+        "falseReject": 0,
+        "policyVersion": "EXACTLY_ONE/v1"
+      },
+      "errorCode": null,
+      "matched": true,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:36:13.576Z",
+      "case": "unsupported",
+      "modality": "TEXT",
+      "mode": "ONLY_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "UNSUPPORTED",
+      "initMs": 13,
+      "inferenceMs": 9040,
+      "totalMs": 9063,
+      "httpStatus": null,
+      "javaInputReason": "REQUEST_COUNT_MISMATCH",
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:37:11.870Z",
+      "case": "unsupported",
+      "modality": "TEXT",
+      "mode": "ONLY_IN_CLOUD",
+      "source": "IN_CLOUD",
+      "expectedStatus": "UNSUPPORTED",
+      "initMs": null,
+      "inferenceMs": 2008,
+      "totalMs": 2015,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": {
+        "status": "UNSUPPORTED",
+        "comparedStates": 0,
+        "falseAccept": 0,
+        "falseReject": 0,
+        "policyVersion": "EXACTLY_ONE/v1"
+      },
+      "errorCode": null,
+      "matched": true,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:37:31.045Z",
+      "case": "unsupported",
+      "modality": "TEXT",
+      "mode": "PREFER_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "UNSUPPORTED",
+      "initMs": 6,
+      "inferenceMs": 5580,
+      "totalMs": 5590,
+      "httpStatus": null,
+      "javaInputReason": "REQUEST_COUNT_MISMATCH",
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:38:53.150Z",
+      "case": "ambiguous",
+      "modality": "TEXT",
+      "mode": "PREFER_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "NEEDS_CLARIFICATION",
+      "initMs": 4,
+      "inferenceMs": 12885,
+      "totalMs": 12894,
+      "httpStatus": null,
+      "javaInputReason": "INVALID_BOOLEAN_ASSERTION",
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:39:55.710Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "ONLY_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": 12,
+      "inferenceMs": 24373,
+      "totalMs": 24395,
+      "httpStatus": null,
+      "javaInputReason": "INVALID_NUMERIC_LITERAL",
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:40:29.284Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "ONLY_IN_CLOUD",
+      "source": "IN_CLOUD",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": null,
+      "inferenceMs": 1920,
+      "totalMs": 1928,
+      "httpStatus": null,
+      "javaInputReason": null,
+      "java": {
+        "status": "MATCH_IN_BOUNDED_DOMAIN",
+        "comparedStates": 256,
+        "falseAccept": 0,
+        "falseReject": 0,
+        "policyVersion": "EXACTLY_ONE/v1"
+      },
+      "errorCode": null,
+      "matched": true,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:41:16.659Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "PREFER_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": 13,
+      "inferenceMs": 24469,
+      "totalMs": 24480,
+      "httpStatus": null,
+      "javaInputReason": "INVALID_NUMERIC_LITERAL",
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    },
+    {
+      "recordedAt": "2026-11-30T07:42:05.953Z",
+      "case": "exact",
+      "modality": "TEXT",
+      "mode": "PREFER_ON_DEVICE",
+      "source": "ON_DEVICE",
+      "expectedStatus": "MATCH_IN_BOUNDED_DOMAIN",
+      "initMs": 5,
+      "inferenceMs": 25255,
+      "totalMs": 25265,
+      "httpStatus": null,
+      "javaInputReason": "INVALID_NUMERIC_LITERAL",
+      "java": null,
+      "errorCode": "JAVA_INPUT_REJECTED",
+      "matched": false,
+      "scored": true
+    }
+  ]
+}

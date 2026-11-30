@@ -1,0 +1,67 @@
+name: Verify InvariantLab
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: |
+            backend/pom.xml
+            experiments/stage06-transaction/postgres-spike/pom.xml
+      - name: Check Docker
+        run: docker version
+      - name: Verify backend with PostgreSQL
+        run: mvn -B -ntp -f backend/pom.xml clean verify
+      - name: Verify Stage 6 protected transactions
+        shell: pwsh
+        run: ./scripts/Test-Stage6.ps1
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [frontend, experiments/stage05-firebase]
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.18.0'
+          cache: npm
+          cache-dependency-path: ${{ matrix.directory }}/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Verify intent extraction, scoring and archival evidence
+        if: matrix.directory == 'experiments/stage05-firebase'
+        working-directory: .
+        run: |
+          node --test benchmarks/summarize-intent-study.test.mjs
+          node benchmarks/verify-intent-baseline.mjs
+          node benchmarks/verify-intent-study.mjs
+      - run: npm run build
+      - name: Check production Hosting artifacts
+        if: matrix.directory == 'frontend'
+        working-directory: .
+        run: node scripts/Verify-Hosting.mjs

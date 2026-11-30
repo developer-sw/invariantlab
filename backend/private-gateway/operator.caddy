@@ -1,0 +1,7 @@
+basic_auth {
+	operator {env.INVARIANTLAB_GATEWAY_PASSWORD_HASH}
+}
+reverse_proxy app:8080 {
+	header_up -Authorization
+	header_up -Proxy-Authorization
+}

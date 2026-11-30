@@ -1,0 +1,11 @@
+# Only for Test-PrivateGateway.ps1. Use a local CA and publish HTTPS on loopback.
+services:
+  gateway:
+    ports: !override
+      - "127.0.0.1:${INVARIANTLAB_GATEWAY_TEST_PORT:?Set the local test port}:443"
+    volumes:
+      - type: bind
+        source: ./private-gateway/Caddyfile.smoke
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind: {create_host_path: false}

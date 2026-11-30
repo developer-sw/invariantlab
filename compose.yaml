@@ -1,0 +1,19 @@
+name: invariantlab
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: invariantlab
+      POSTGRES_USER: invariantlab
+      POSTGRES_PASSWORD: ${INVARIANTLAB_DB_PASSWORD:?Set INVARIANTLAB_DB_PASSWORD for the local fixture database}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - fixture_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "invariantlab", "-d", "invariantlab"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  fixture_data:

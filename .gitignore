@@ -28,10 +28,18 @@ firebase-debug*.log
 .npmrc
 .aws/
 .config/gcloud/
+.kube/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
 .private/
 *service-account*.json
 *firebase-adminsdk*.json
 application_default_credentials.json
+credentials.json
+*-credentials.json
 participant-*.json
 smoke-only-*.json
 diagnostic-rule-*.json
@@ -41,6 +49,7 @@ study-exports/
 # Local intake and original historical reproductions are retained outside the public source set.
 /START_HERE.md
 /docs/CODEX_HANDOFF.md
+/docs/offline-recheck-*.txt
 /experiments/stage05-firebase/handoff/
 /experiments/stage06-transaction/offline/experiment.py
 /experiments/stage06-transaction/postgres-spike/src/test/java/lab/invariant/PostgresInvariantTest.java

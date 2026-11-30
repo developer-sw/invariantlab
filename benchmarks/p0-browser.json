@@ -1,0 +1,91 @@
+{
+  "recordedAt": "2026-11-30T07:19:34.140Z",
+  "browser": "158.0.8127.37",
+  "runs": [
+    {
+      "name": "EXACTLY_ONE",
+      "id": "987a7981-41ba-4eaf-baf6-6ee623b69f5b",
+      "verdict": "PASS",
+      "observation": {
+        "facts": [
+          "EMPTY_SLOT",
+          "ALL_REQUESTS_VALID",
+          "NO_EXTERNAL_FAILURE"
+        ],
+        "committed": 1,
+        "remaining": 0,
+        "slotMatch": true,
+        "successes": 1,
+        "winnerMatch": true,
+        "committedUsers": [
+          8
+        ],
+        "successfulUsers": [
+          8
+        ],
+        "initialCommitted": 0,
+        "initialRemaining": 1,
+        "reportingControl": {
+          "source": "Read-only replay of this run with a seeded zero-based user-ID conversion",
+          "verdict": "FAIL",
+          "winnerMatch": false,
+          "successfulUsers": [
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "AT_MOST_ONE",
+      "id": "e7669a54-85d3-4453-a4eb-abd4c9aad8b7",
+      "verdict": "PASS",
+      "observation": {
+        "facts": [
+          "EMPTY_SLOT",
+          "ALL_REQUESTS_VALID",
+          "NO_EXTERNAL_FAILURE"
+        ],
+        "committed": 1,
+        "remaining": 0,
+        "slotMatch": true,
+        "successes": 1,
+        "winnerMatch": true,
+        "committedUsers": [
+          1
+        ],
+        "successfulUsers": [
+          1
+        ],
+        "initialCommitted": 0,
+        "initialRemaining": 1,
+        "reportingControl": {
+          "source": "Read-only replay of this run with a seeded zero-based user-ID conversion",
+          "verdict": "FAIL",
+          "winnerMatch": false,
+          "successfulUsers": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "POINTS",
+      "id": "36006d08-f41b-42ba-a352-c848319c3d2b",
+      "verdict": "PASS",
+      "observation": {
+        "passed": true,
+        "balance": 990,
+        "verdict": "PASS",
+        "committed": 1,
+        "payloadMatch": true,
+        "receiptMatch": true,
+        "rollbackBalance": 1000,
+        "distinctReceipts": 1,
+        "returnedReceipts": 20,
+        "rollbackCommitted": 0,
+        "payloadMismatchRejected": true
+      }
+    }
+  ],
+  "weakRuleFalseAccepts": 127
+}

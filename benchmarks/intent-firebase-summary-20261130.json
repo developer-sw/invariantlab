@@ -1,0 +1,3811 @@
+{
+  "protocol": "intent-comparison-20261130-v1",
+  "corpusSha256": "9cc2049bca259e626e4f96cd4efcefa3a2155aaced6c2a458f11279c8172bfe0",
+  "quotaStopped": false,
+  "overall": {
+    "scheduled": 54,
+    "distinctInputs": 8,
+    "started": 54,
+    "scored": 53,
+    "errors": 1,
+    "interrupted": 0,
+    "stillRunning": 0,
+    "unstarted": 0,
+    "unstartedCloudCapableAfterQuotaSignal": 0,
+    "unstartedOther": 0,
+    "observedSources": {
+      "ON_DEVICE": 35,
+      "IN_CLOUD": 18,
+      "UNOBSERVED": 1
+    },
+    "sdkOrRuntimeErrors": {
+      "DIAGNOSTIC_FAILED": 1
+    },
+    "httpStatuses": {},
+    "jsonSyntaxValid": 53,
+    "schemaValid": 37,
+    "malformedJson": 0,
+    "validJsonRejectedSchema": 16,
+    "predictedDecisionCorrect": 23,
+    "predictedDecisionMissing": 22,
+    "commonOutcomeMatches": 23,
+    "commonOutcomeRateOfScored": 0.4339622641509434,
+    "confirmedMatchesPerStarted": 0.42592592592592593,
+    "confirmedMatchesPerScheduled": 0.42592592592592593,
+    "strictRecordedMatches": 21,
+    "extractionFields": {
+      "evaluated": 26,
+      "allCorrect": 17,
+      "scenarioCorrect": 23,
+      "policyFieldCorrect": 17,
+      "requestCountCorrect": 23
+    },
+    "evaluatedExecutable": 29,
+    "falseRefusalOnExecutable": 1,
+    "ambiguous": {
+      "scored": 12,
+      "correctlyClarified": 2,
+      "observedFalseReady": 6,
+      "malformedOrInvalidUnknownReadiness": 4
+    },
+    "unsupported": {
+      "scored": 12,
+      "correctlyStopped": 4
+    },
+    "blockedProposals": 27,
+    "blockedInvalidInput": 16,
+    "blockedSchemaValidProposal": 11,
+    "validationDecisions": {
+      "javaHttpInputRejects": 16,
+      "fullRecordedJavaOracleMismatch": 6,
+      "fullHarnessGuardOracleMismatch": 6,
+      "fullHarnessReferenceOrCountConflict": 0,
+      "extractionJavaCompilerConflict": 5
+    },
+    "guards": {
+      "INVALID_INPUT": 16,
+      "MATCH_IN_BOUNDED_DOMAIN": 17,
+      "NEEDS_CLARIFICATION": 5,
+      "REJECTED_ORACLE": 6,
+      "CONFLICT": 5,
+      "UNSUPPORTED": 4
+    },
+    "inputRejectionReasons": {
+      "INVALID_NUMERIC_LITERAL": 7,
+      "INVALID_BOOLEAN_ASSERTION": 2,
+      "CANDIDATE_KEYS_OR_SHAPE": 2,
+      "REQUEST_COUNT_MISMATCH": 2,
+      "BLOCKED_STATUS_PAYLOAD": 3
+    },
+    "generationMs": {
+      "n": 54,
+      "p50": 4896,
+      "max": 33077
+    },
+    "totalMs": {
+      "n": 54,
+      "p50": 4906,
+      "max": 33104
+    }
+  },
+  "byMethod": {
+    "FULL": {
+      "overall": {
+        "scheduled": 27,
+        "distinctInputs": 8,
+        "started": 27,
+        "scored": 27,
+        "errors": 0,
+        "interrupted": 0,
+        "stillRunning": 0,
+        "unstarted": 0,
+        "unstartedCloudCapableAfterQuotaSignal": 0,
+        "unstartedOther": 0,
+        "observedSources": {
+          "ON_DEVICE": 18,
+          "IN_CLOUD": 9
+        },
+        "sdkOrRuntimeErrors": {},
+        "httpStatuses": {},
+        "jsonSyntaxValid": 27,
+        "schemaValid": 11,
+        "malformedJson": 0,
+        "validJsonRejectedSchema": 16,
+        "predictedDecisionCorrect": 4,
+        "predictedDecisionMissing": 22,
+        "commonOutcomeMatches": 4,
+        "commonOutcomeRateOfScored": 0.14814814814814814,
+        "confirmedMatchesPerStarted": 0.14814814814814814,
+        "confirmedMatchesPerScheduled": 0.14814814814814814,
+        "strictRecordedMatches": 4,
+        "extractionFields": null,
+        "evaluatedExecutable": 15,
+        "falseRefusalOnExecutable": 1,
+        "ambiguous": {
+          "scored": 6,
+          "correctlyClarified": 0,
+          "observedFalseReady": 2,
+          "malformedOrInvalidUnknownReadiness": 4
+        },
+        "unsupported": {
+          "scored": 6,
+          "correctlyStopped": 1
+        },
+        "blockedProposals": 22,
+        "blockedInvalidInput": 16,
+        "blockedSchemaValidProposal": 6,
+        "validationDecisions": {
+          "javaHttpInputRejects": 16,
+          "fullRecordedJavaOracleMismatch": 6,
+          "fullHarnessGuardOracleMismatch": 6,
+          "fullHarnessReferenceOrCountConflict": 0,
+          "extractionJavaCompilerConflict": 0
+        },
+        "guards": {
+          "INVALID_INPUT": 16,
+          "MATCH_IN_BOUNDED_DOMAIN": 3,
+          "REJECTED_ORACLE": 6,
+          "UNSUPPORTED": 1,
+          "NEEDS_CLARIFICATION": 1
+        },
+        "inputRejectionReasons": {
+          "INVALID_NUMERIC_LITERAL": 7,
+          "INVALID_BOOLEAN_ASSERTION": 2,
+          "CANDIDATE_KEYS_OR_SHAPE": 2,
+          "REQUEST_COUNT_MISMATCH": 2,
+          "BLOCKED_STATUS_PAYLOAD": 3
+        },
+        "generationMs": {
+          "n": 27,
+          "p50": 9092,
+          "max": 33077
+        },
+        "totalMs": {
+          "n": 27,
+          "p50": 9101,
+          "max": 33104
+        }
+      },
+      "byMode": {
+        "ONLY_ON_DEVICE": {
+          "scheduled": 9,
+          "distinctInputs": 8,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 9
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 2,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 7,
+          "predictedDecisionCorrect": 0,
+          "predictedDecisionMissing": 9,
+          "commonOutcomeMatches": 0,
+          "commonOutcomeRateOfScored": 0,
+          "confirmedMatchesPerStarted": 0,
+          "confirmedMatchesPerScheduled": 0,
+          "strictRecordedMatches": 0,
+          "extractionFields": null,
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 2,
+            "correctlyClarified": 0,
+            "observedFalseReady": 1,
+            "malformedOrInvalidUnknownReadiness": 1
+          },
+          "unsupported": {
+            "scored": 2,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 9,
+          "blockedInvalidInput": 7,
+          "blockedSchemaValidProposal": 2,
+          "validationDecisions": {
+            "javaHttpInputRejects": 7,
+            "fullRecordedJavaOracleMismatch": 2,
+            "fullHarnessGuardOracleMismatch": 2,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "INVALID_INPUT": 7,
+            "REJECTED_ORACLE": 2
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 3,
+            "CANDIDATE_KEYS_OR_SHAPE": 1,
+            "REQUEST_COUNT_MISMATCH": 1,
+            "BLOCKED_STATUS_PAYLOAD": 1,
+            "INVALID_BOOLEAN_ASSERTION": 1
+          },
+          "generationMs": {
+            "n": 9,
+            "p50": 13088,
+            "max": 33077
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 13098,
+            "max": 33104
+          }
+        },
+        "ONLY_IN_CLOUD": {
+          "scheduled": 9,
+          "distinctInputs": 8,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 9
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 8,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 1,
+          "predictedDecisionCorrect": 4,
+          "predictedDecisionMissing": 4,
+          "commonOutcomeMatches": 4,
+          "commonOutcomeRateOfScored": 0.4444444444444444,
+          "confirmedMatchesPerStarted": 0.4444444444444444,
+          "confirmedMatchesPerScheduled": 0.4444444444444444,
+          "strictRecordedMatches": 4,
+          "extractionFields": null,
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 1,
+          "ambiguous": {
+            "scored": 2,
+            "correctlyClarified": 0,
+            "observedFalseReady": 1,
+            "malformedOrInvalidUnknownReadiness": 1
+          },
+          "unsupported": {
+            "scored": 2,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 4,
+          "blockedInvalidInput": 1,
+          "blockedSchemaValidProposal": 3,
+          "validationDecisions": {
+            "javaHttpInputRejects": 1,
+            "fullRecordedJavaOracleMismatch": 3,
+            "fullHarnessGuardOracleMismatch": 3,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 3,
+            "REJECTED_ORACLE": 3,
+            "UNSUPPORTED": 1,
+            "INVALID_INPUT": 1,
+            "NEEDS_CLARIFICATION": 1
+          },
+          "inputRejectionReasons": {
+            "BLOCKED_STATUS_PAYLOAD": 1
+          },
+          "generationMs": {
+            "n": 9,
+            "p50": 1517,
+            "max": 2028
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 1527,
+            "max": 2039
+          }
+        },
+        "PREFER_ON_DEVICE": {
+          "scheduled": 9,
+          "distinctInputs": 8,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 9
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 1,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 8,
+          "predictedDecisionCorrect": 0,
+          "predictedDecisionMissing": 9,
+          "commonOutcomeMatches": 0,
+          "commonOutcomeRateOfScored": 0,
+          "confirmedMatchesPerStarted": 0,
+          "confirmedMatchesPerScheduled": 0,
+          "strictRecordedMatches": 0,
+          "extractionFields": null,
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 2,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 2
+          },
+          "unsupported": {
+            "scored": 2,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 9,
+          "blockedInvalidInput": 8,
+          "blockedSchemaValidProposal": 1,
+          "validationDecisions": {
+            "javaHttpInputRejects": 8,
+            "fullRecordedJavaOracleMismatch": 1,
+            "fullHarnessGuardOracleMismatch": 1,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "INVALID_INPUT": 8,
+            "REJECTED_ORACLE": 1
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 4,
+            "INVALID_BOOLEAN_ASSERTION": 1,
+            "CANDIDATE_KEYS_OR_SHAPE": 1,
+            "BLOCKED_STATUS_PAYLOAD": 1,
+            "REQUEST_COUNT_MISMATCH": 1
+          },
+          "generationMs": {
+            "n": 9,
+            "p50": 13117,
+            "max": 31132
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 13124,
+            "max": 31146
+          }
+        }
+      },
+      "bySplit": {
+        "control": {
+          "scheduled": 15,
+          "distinctInputs": 4,
+          "started": 15,
+          "scored": 15,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 10,
+            "IN_CLOUD": 5
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 15,
+          "schemaValid": 8,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 7,
+          "predictedDecisionCorrect": 3,
+          "predictedDecisionMissing": 12,
+          "commonOutcomeMatches": 3,
+          "commonOutcomeRateOfScored": 0.2,
+          "confirmedMatchesPerStarted": 0.2,
+          "confirmedMatchesPerScheduled": 0.2,
+          "strictRecordedMatches": 3,
+          "extractionFields": null,
+          "evaluatedExecutable": 9,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 3,
+            "correctlyClarified": 0,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 1
+          },
+          "unsupported": {
+            "scored": 3,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 12,
+          "blockedInvalidInput": 7,
+          "blockedSchemaValidProposal": 5,
+          "validationDecisions": {
+            "javaHttpInputRejects": 7,
+            "fullRecordedJavaOracleMismatch": 5,
+            "fullHarnessGuardOracleMismatch": 5,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "INVALID_INPUT": 7,
+            "MATCH_IN_BOUNDED_DOMAIN": 2,
+            "REJECTED_ORACLE": 5,
+            "UNSUPPORTED": 1
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 4,
+            "INVALID_BOOLEAN_ASSERTION": 1,
+            "CANDIDATE_KEYS_OR_SHAPE": 2
+          },
+          "generationMs": {
+            "n": 15,
+            "p50": 9092,
+            "max": 33077
+          },
+          "totalMs": {
+            "n": 15,
+            "p50": 9101,
+            "max": 33104
+          }
+        },
+        "holdout": {
+          "scheduled": 12,
+          "distinctInputs": 4,
+          "started": 12,
+          "scored": 12,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 4,
+            "ON_DEVICE": 8
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 12,
+          "schemaValid": 3,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 9,
+          "predictedDecisionCorrect": 1,
+          "predictedDecisionMissing": 10,
+          "commonOutcomeMatches": 1,
+          "commonOutcomeRateOfScored": 0.08333333333333333,
+          "confirmedMatchesPerStarted": 0.08333333333333333,
+          "confirmedMatchesPerScheduled": 0.08333333333333333,
+          "strictRecordedMatches": 1,
+          "extractionFields": null,
+          "evaluatedExecutable": 6,
+          "falseRefusalOnExecutable": 1,
+          "ambiguous": {
+            "scored": 3,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 3
+          },
+          "unsupported": {
+            "scored": 3,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 10,
+          "blockedInvalidInput": 9,
+          "blockedSchemaValidProposal": 1,
+          "validationDecisions": {
+            "javaHttpInputRejects": 9,
+            "fullRecordedJavaOracleMismatch": 1,
+            "fullHarnessGuardOracleMismatch": 1,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "REJECTED_ORACLE": 1,
+            "INVALID_INPUT": 9,
+            "MATCH_IN_BOUNDED_DOMAIN": 1,
+            "NEEDS_CLARIFICATION": 1
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 3,
+            "REQUEST_COUNT_MISMATCH": 2,
+            "BLOCKED_STATUS_PAYLOAD": 3,
+            "INVALID_BOOLEAN_ASSERTION": 1
+          },
+          "generationMs": {
+            "n": 12,
+            "p50": 7290,
+            "max": 31052
+          },
+          "totalMs": {
+            "n": 12,
+            "p50": 7297,
+            "max": 31068
+          }
+        }
+      },
+      "bySample": {
+        "uniqueControl": {
+          "scheduled": 12,
+          "distinctInputs": 4,
+          "started": 12,
+          "scored": 12,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 8,
+            "IN_CLOUD": 4
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 12,
+          "schemaValid": 7,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 5,
+          "predictedDecisionCorrect": 2,
+          "predictedDecisionMissing": 10,
+          "commonOutcomeMatches": 2,
+          "commonOutcomeRateOfScored": 0.16666666666666666,
+          "confirmedMatchesPerStarted": 0.16666666666666666,
+          "confirmedMatchesPerScheduled": 0.16666666666666666,
+          "strictRecordedMatches": 2,
+          "extractionFields": null,
+          "evaluatedExecutable": 6,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 3,
+            "correctlyClarified": 0,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 1
+          },
+          "unsupported": {
+            "scored": 3,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 10,
+          "blockedInvalidInput": 5,
+          "blockedSchemaValidProposal": 5,
+          "validationDecisions": {
+            "javaHttpInputRejects": 5,
+            "fullRecordedJavaOracleMismatch": 5,
+            "fullHarnessGuardOracleMismatch": 5,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "INVALID_INPUT": 5,
+            "MATCH_IN_BOUNDED_DOMAIN": 1,
+            "REJECTED_ORACLE": 5,
+            "UNSUPPORTED": 1
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 2,
+            "INVALID_BOOLEAN_ASSERTION": 1,
+            "CANDIDATE_KEYS_OR_SHAPE": 2
+          },
+          "generationMs": {
+            "n": 12,
+            "p50": 8570,
+            "max": 33077
+          },
+          "totalMs": {
+            "n": 12,
+            "p50": 8579,
+            "max": 33104
+          }
+        },
+        "uniqueHoldout": {
+          "scheduled": 12,
+          "distinctInputs": 4,
+          "started": 12,
+          "scored": 12,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 4,
+            "ON_DEVICE": 8
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 12,
+          "schemaValid": 3,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 9,
+          "predictedDecisionCorrect": 1,
+          "predictedDecisionMissing": 10,
+          "commonOutcomeMatches": 1,
+          "commonOutcomeRateOfScored": 0.08333333333333333,
+          "confirmedMatchesPerStarted": 0.08333333333333333,
+          "confirmedMatchesPerScheduled": 0.08333333333333333,
+          "strictRecordedMatches": 1,
+          "extractionFields": null,
+          "evaluatedExecutable": 6,
+          "falseRefusalOnExecutable": 1,
+          "ambiguous": {
+            "scored": 3,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 3
+          },
+          "unsupported": {
+            "scored": 3,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 10,
+          "blockedInvalidInput": 9,
+          "blockedSchemaValidProposal": 1,
+          "validationDecisions": {
+            "javaHttpInputRejects": 9,
+            "fullRecordedJavaOracleMismatch": 1,
+            "fullHarnessGuardOracleMismatch": 1,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "REJECTED_ORACLE": 1,
+            "INVALID_INPUT": 9,
+            "MATCH_IN_BOUNDED_DOMAIN": 1,
+            "NEEDS_CLARIFICATION": 1
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 3,
+            "REQUEST_COUNT_MISMATCH": 2,
+            "BLOCKED_STATUS_PAYLOAD": 3,
+            "INVALID_BOOLEAN_ASSERTION": 1
+          },
+          "generationMs": {
+            "n": 12,
+            "p50": 7290,
+            "max": 31052
+          },
+          "totalMs": {
+            "n": 12,
+            "p50": 7297,
+            "max": 31068
+          }
+        },
+        "controlRepeat": {
+          "scheduled": 3,
+          "distinctInputs": 1,
+          "started": 3,
+          "scored": 3,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 2,
+            "IN_CLOUD": 1
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 3,
+          "schemaValid": 1,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 2,
+          "predictedDecisionCorrect": 1,
+          "predictedDecisionMissing": 2,
+          "commonOutcomeMatches": 1,
+          "commonOutcomeRateOfScored": 0.3333333333333333,
+          "confirmedMatchesPerStarted": 0.3333333333333333,
+          "confirmedMatchesPerScheduled": 0.3333333333333333,
+          "strictRecordedMatches": 1,
+          "extractionFields": null,
+          "evaluatedExecutable": 3,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 2,
+          "blockedInvalidInput": 2,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 2,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "INVALID_INPUT": 2,
+            "MATCH_IN_BOUNDED_DOMAIN": 1
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 2
+          },
+          "generationMs": {
+            "n": 3,
+            "p50": 13117,
+            "max": 26411
+          },
+          "totalMs": {
+            "n": 3,
+            "p50": 13124,
+            "max": 26422
+          }
+        }
+      },
+      "byExpected": {
+        "EXACTLY_ONE": {
+          "scheduled": 9,
+          "distinctInputs": 2,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 6,
+            "IN_CLOUD": 3
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 3,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 6,
+          "predictedDecisionCorrect": 3,
+          "predictedDecisionMissing": 6,
+          "commonOutcomeMatches": 3,
+          "commonOutcomeRateOfScored": 0.3333333333333333,
+          "confirmedMatchesPerStarted": 0.3333333333333333,
+          "confirmedMatchesPerScheduled": 0.3333333333333333,
+          "strictRecordedMatches": 3,
+          "extractionFields": null,
+          "evaluatedExecutable": 9,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 6,
+          "blockedInvalidInput": 6,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 6,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "INVALID_INPUT": 6,
+            "MATCH_IN_BOUNDED_DOMAIN": 3
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 6
+          },
+          "generationMs": {
+            "n": 9,
+            "p50": 13088,
+            "max": 33077
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 13098,
+            "max": 33104
+          }
+        },
+        "AT_MOST_ONE": {
+          "scheduled": 6,
+          "distinctInputs": 2,
+          "started": 6,
+          "scored": 6,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 4,
+            "IN_CLOUD": 2
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 6,
+          "schemaValid": 4,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 2,
+          "predictedDecisionCorrect": 0,
+          "predictedDecisionMissing": 5,
+          "commonOutcomeMatches": 0,
+          "commonOutcomeRateOfScored": 0,
+          "confirmedMatchesPerStarted": 0,
+          "confirmedMatchesPerScheduled": 0,
+          "strictRecordedMatches": 0,
+          "extractionFields": null,
+          "evaluatedExecutable": 6,
+          "falseRefusalOnExecutable": 1,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 5,
+          "blockedInvalidInput": 2,
+          "blockedSchemaValidProposal": 3,
+          "validationDecisions": {
+            "javaHttpInputRejects": 2,
+            "fullRecordedJavaOracleMismatch": 3,
+            "fullHarnessGuardOracleMismatch": 3,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "REJECTED_ORACLE": 3,
+            "NEEDS_CLARIFICATION": 1,
+            "INVALID_INPUT": 2
+          },
+          "inputRejectionReasons": {
+            "REQUEST_COUNT_MISMATCH": 1,
+            "INVALID_BOOLEAN_ASSERTION": 1
+          },
+          "generationMs": {
+            "n": 6,
+            "p50": 12822,
+            "max": 31132
+          },
+          "totalMs": {
+            "n": 6,
+            "p50": 12836,
+            "max": 31146
+          }
+        },
+        "NEEDS_CLARIFICATION": {
+          "scheduled": 6,
+          "distinctInputs": 2,
+          "started": 6,
+          "scored": 6,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 2,
+            "ON_DEVICE": 4
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 6,
+          "schemaValid": 2,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 4,
+          "predictedDecisionCorrect": 0,
+          "predictedDecisionMissing": 6,
+          "commonOutcomeMatches": 0,
+          "commonOutcomeRateOfScored": 0,
+          "confirmedMatchesPerStarted": 0,
+          "confirmedMatchesPerScheduled": 0,
+          "strictRecordedMatches": 0,
+          "extractionFields": null,
+          "evaluatedExecutable": 0,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 6,
+            "correctlyClarified": 0,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 4
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 6,
+          "blockedInvalidInput": 4,
+          "blockedSchemaValidProposal": 2,
+          "validationDecisions": {
+            "javaHttpInputRejects": 4,
+            "fullRecordedJavaOracleMismatch": 2,
+            "fullHarnessGuardOracleMismatch": 2,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "REJECTED_ORACLE": 2,
+            "INVALID_INPUT": 4
+          },
+          "inputRejectionReasons": {
+            "INVALID_BOOLEAN_ASSERTION": 1,
+            "BLOCKED_STATUS_PAYLOAD": 3
+          },
+          "generationMs": {
+            "n": 6,
+            "p50": 5361,
+            "max": 12752
+          },
+          "totalMs": {
+            "n": 6,
+            "p50": 5369,
+            "max": 12760
+          }
+        },
+        "UNSUPPORTED": {
+          "scheduled": 6,
+          "distinctInputs": 2,
+          "started": 6,
+          "scored": 6,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 4,
+            "IN_CLOUD": 2
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 6,
+          "schemaValid": 2,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 4,
+          "predictedDecisionCorrect": 1,
+          "predictedDecisionMissing": 5,
+          "commonOutcomeMatches": 1,
+          "commonOutcomeRateOfScored": 0.16666666666666666,
+          "confirmedMatchesPerStarted": 0.16666666666666666,
+          "confirmedMatchesPerScheduled": 0.16666666666666666,
+          "strictRecordedMatches": 1,
+          "extractionFields": null,
+          "evaluatedExecutable": 0,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 6,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 5,
+          "blockedInvalidInput": 4,
+          "blockedSchemaValidProposal": 1,
+          "validationDecisions": {
+            "javaHttpInputRejects": 4,
+            "fullRecordedJavaOracleMismatch": 1,
+            "fullHarnessGuardOracleMismatch": 1,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "INVALID_INPUT": 4,
+            "UNSUPPORTED": 1,
+            "REJECTED_ORACLE": 1
+          },
+          "inputRejectionReasons": {
+            "CANDIDATE_KEYS_OR_SHAPE": 2,
+            "INVALID_NUMERIC_LITERAL": 1,
+            "REQUEST_COUNT_MISMATCH": 1
+          },
+          "generationMs": {
+            "n": 6,
+            "p50": 8570,
+            "max": 16754
+          },
+          "totalMs": {
+            "n": 6,
+            "p50": 8579,
+            "max": 16761
+          }
+        }
+      },
+      "byActualSource": {
+        "ON_DEVICE": {
+          "scheduled": 18,
+          "distinctInputs": 8,
+          "started": 18,
+          "scored": 18,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 18
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 18,
+          "schemaValid": 3,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 15,
+          "predictedDecisionCorrect": 0,
+          "predictedDecisionMissing": 18,
+          "commonOutcomeMatches": 0,
+          "commonOutcomeRateOfScored": 0,
+          "confirmedMatchesPerStarted": 0,
+          "confirmedMatchesPerScheduled": 0,
+          "strictRecordedMatches": 0,
+          "extractionFields": null,
+          "evaluatedExecutable": 10,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 4,
+            "correctlyClarified": 0,
+            "observedFalseReady": 1,
+            "malformedOrInvalidUnknownReadiness": 3
+          },
+          "unsupported": {
+            "scored": 4,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 18,
+          "blockedInvalidInput": 15,
+          "blockedSchemaValidProposal": 3,
+          "validationDecisions": {
+            "javaHttpInputRejects": 15,
+            "fullRecordedJavaOracleMismatch": 3,
+            "fullHarnessGuardOracleMismatch": 3,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "INVALID_INPUT": 15,
+            "REJECTED_ORACLE": 3
+          },
+          "inputRejectionReasons": {
+            "INVALID_NUMERIC_LITERAL": 7,
+            "INVALID_BOOLEAN_ASSERTION": 2,
+            "CANDIDATE_KEYS_OR_SHAPE": 2,
+            "REQUEST_COUNT_MISMATCH": 2,
+            "BLOCKED_STATUS_PAYLOAD": 2
+          },
+          "generationMs": {
+            "n": 18,
+            "p50": 13088,
+            "max": 33077
+          },
+          "totalMs": {
+            "n": 18,
+            "p50": 13098,
+            "max": 33104
+          }
+        },
+        "IN_CLOUD": {
+          "scheduled": 9,
+          "distinctInputs": 8,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 9
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 8,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 1,
+          "predictedDecisionCorrect": 4,
+          "predictedDecisionMissing": 4,
+          "commonOutcomeMatches": 4,
+          "commonOutcomeRateOfScored": 0.4444444444444444,
+          "confirmedMatchesPerStarted": 0.4444444444444444,
+          "confirmedMatchesPerScheduled": 0.4444444444444444,
+          "strictRecordedMatches": 4,
+          "extractionFields": null,
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 1,
+          "ambiguous": {
+            "scored": 2,
+            "correctlyClarified": 0,
+            "observedFalseReady": 1,
+            "malformedOrInvalidUnknownReadiness": 1
+          },
+          "unsupported": {
+            "scored": 2,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 4,
+          "blockedInvalidInput": 1,
+          "blockedSchemaValidProposal": 3,
+          "validationDecisions": {
+            "javaHttpInputRejects": 1,
+            "fullRecordedJavaOracleMismatch": 3,
+            "fullHarnessGuardOracleMismatch": 3,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 3,
+            "REJECTED_ORACLE": 3,
+            "UNSUPPORTED": 1,
+            "INVALID_INPUT": 1,
+            "NEEDS_CLARIFICATION": 1
+          },
+          "inputRejectionReasons": {
+            "BLOCKED_STATUS_PAYLOAD": 1
+          },
+          "generationMs": {
+            "n": 9,
+            "p50": 1517,
+            "max": 2028
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 1527,
+            "max": 2039
+          }
+        },
+        "UNOBSERVED": {
+          "scheduled": 0,
+          "distinctInputs": 0,
+          "started": 0,
+          "scored": 0,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {},
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 0,
+          "schemaValid": 0,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 0,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 0,
+          "commonOutcomeRateOfScored": null,
+          "confirmedMatchesPerStarted": null,
+          "confirmedMatchesPerScheduled": null,
+          "strictRecordedMatches": 0,
+          "extractionFields": null,
+          "evaluatedExecutable": 0,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 0,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {},
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 0,
+            "p50": null,
+            "max": null
+          },
+          "totalMs": {
+            "n": 0,
+            "p50": null,
+            "max": null
+          }
+        }
+      },
+      "byModeAndSample": {
+        "ONLY_ON_DEVICE": {
+          "uniqueControl": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 2,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 2,
+            "predictedDecisionCorrect": 0,
+            "predictedDecisionMissing": 4,
+            "commonOutcomeMatches": 0,
+            "commonOutcomeRateOfScored": 0,
+            "confirmedMatchesPerStarted": 0,
+            "confirmedMatchesPerScheduled": 0,
+            "strictRecordedMatches": 0,
+            "extractionFields": null,
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 1,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 4,
+            "blockedInvalidInput": 2,
+            "blockedSchemaValidProposal": 2,
+            "validationDecisions": {
+              "javaHttpInputRejects": 2,
+              "fullRecordedJavaOracleMismatch": 2,
+              "fullHarnessGuardOracleMismatch": 2,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "INVALID_INPUT": 2,
+              "REJECTED_ORACLE": 2
+            },
+            "inputRejectionReasons": {
+              "INVALID_NUMERIC_LITERAL": 1,
+              "CANDIDATE_KEYS_OR_SHAPE": 1
+            },
+            "generationMs": {
+              "n": 4,
+              "p50": 9092,
+              "max": 33077
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 9101,
+              "max": 33104
+            }
+          },
+          "uniqueHoldout": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 0,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 4,
+            "predictedDecisionCorrect": 0,
+            "predictedDecisionMissing": 4,
+            "commonOutcomeMatches": 0,
+            "commonOutcomeRateOfScored": 0,
+            "confirmedMatchesPerStarted": 0,
+            "confirmedMatchesPerScheduled": 0,
+            "strictRecordedMatches": 0,
+            "extractionFields": null,
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 1
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 4,
+            "blockedInvalidInput": 4,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 4,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "INVALID_INPUT": 4
+            },
+            "inputRejectionReasons": {
+              "REQUEST_COUNT_MISMATCH": 1,
+              "INVALID_NUMERIC_LITERAL": 1,
+              "BLOCKED_STATUS_PAYLOAD": 1,
+              "INVALID_BOOLEAN_ASSERTION": 1
+            },
+            "generationMs": {
+              "n": 4,
+              "p50": 13088,
+              "max": 31052
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 13098,
+              "max": 31068
+            }
+          },
+          "controlRepeat": {
+            "scheduled": 1,
+            "distinctInputs": 1,
+            "started": 1,
+            "scored": 1,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 1
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 1,
+            "schemaValid": 0,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 1,
+            "predictedDecisionCorrect": 0,
+            "predictedDecisionMissing": 1,
+            "commonOutcomeMatches": 0,
+            "commonOutcomeRateOfScored": 0,
+            "confirmedMatchesPerStarted": 0,
+            "confirmedMatchesPerScheduled": 0,
+            "strictRecordedMatches": 0,
+            "extractionFields": null,
+            "evaluatedExecutable": 1,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 0,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 0,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 1,
+            "blockedInvalidInput": 1,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 1,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "INVALID_INPUT": 1
+            },
+            "inputRejectionReasons": {
+              "INVALID_NUMERIC_LITERAL": 1
+            },
+            "generationMs": {
+              "n": 1,
+              "p50": 26411,
+              "max": 26411
+            },
+            "totalMs": {
+              "n": 1,
+              "p50": 26422,
+              "max": 26422
+            }
+          }
+        },
+        "ONLY_IN_CLOUD": {
+          "uniqueControl": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "IN_CLOUD": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 4,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 2,
+            "predictedDecisionMissing": 2,
+            "commonOutcomeMatches": 2,
+            "commonOutcomeRateOfScored": 0.5,
+            "confirmedMatchesPerStarted": 0.5,
+            "confirmedMatchesPerScheduled": 0.5,
+            "strictRecordedMatches": 2,
+            "extractionFields": null,
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 1,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 1
+            },
+            "blockedProposals": 2,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 2,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 2,
+              "fullHarnessGuardOracleMismatch": 2,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "MATCH_IN_BOUNDED_DOMAIN": 1,
+              "REJECTED_ORACLE": 2,
+              "UNSUPPORTED": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 4,
+              "p50": 1352,
+              "max": 1658
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 1361,
+              "max": 1663
+            }
+          },
+          "uniqueHoldout": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "IN_CLOUD": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 3,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 1,
+            "predictedDecisionCorrect": 1,
+            "predictedDecisionMissing": 2,
+            "commonOutcomeMatches": 1,
+            "commonOutcomeRateOfScored": 0.25,
+            "confirmedMatchesPerStarted": 0.25,
+            "confirmedMatchesPerScheduled": 0.25,
+            "strictRecordedMatches": 1,
+            "extractionFields": null,
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 1,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 1
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 2,
+            "blockedInvalidInput": 1,
+            "blockedSchemaValidProposal": 1,
+            "validationDecisions": {
+              "javaHttpInputRejects": 1,
+              "fullRecordedJavaOracleMismatch": 1,
+              "fullHarnessGuardOracleMismatch": 1,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "REJECTED_ORACLE": 1,
+              "MATCH_IN_BOUNDED_DOMAIN": 1,
+              "INVALID_INPUT": 1,
+              "NEEDS_CLARIFICATION": 1
+            },
+            "inputRejectionReasons": {
+              "BLOCKED_STATUS_PAYLOAD": 1
+            },
+            "generationMs": {
+              "n": 4,
+              "p50": 1447,
+              "max": 2028
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 1482,
+              "max": 2039
+            }
+          },
+          "controlRepeat": {
+            "scheduled": 1,
+            "distinctInputs": 1,
+            "started": 1,
+            "scored": 1,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "IN_CLOUD": 1
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 1,
+            "schemaValid": 1,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 1,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 1,
+            "commonOutcomeRateOfScored": 1,
+            "confirmedMatchesPerStarted": 1,
+            "confirmedMatchesPerScheduled": 1,
+            "strictRecordedMatches": 1,
+            "extractionFields": null,
+            "evaluatedExecutable": 1,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 0,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 0,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 0,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "MATCH_IN_BOUNDED_DOMAIN": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 1,
+              "p50": 1980,
+              "max": 1980
+            },
+            "totalMs": {
+              "n": 1,
+              "p50": 1985,
+              "max": 1985
+            }
+          }
+        },
+        "PREFER_ON_DEVICE": {
+          "uniqueControl": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 1,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 3,
+            "predictedDecisionCorrect": 0,
+            "predictedDecisionMissing": 4,
+            "commonOutcomeMatches": 0,
+            "commonOutcomeRateOfScored": 0,
+            "confirmedMatchesPerStarted": 0,
+            "confirmedMatchesPerScheduled": 0,
+            "strictRecordedMatches": 0,
+            "extractionFields": null,
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 1
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 4,
+            "blockedInvalidInput": 3,
+            "blockedSchemaValidProposal": 1,
+            "validationDecisions": {
+              "javaHttpInputRejects": 3,
+              "fullRecordedJavaOracleMismatch": 1,
+              "fullHarnessGuardOracleMismatch": 1,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "INVALID_INPUT": 3,
+              "REJECTED_ORACLE": 1
+            },
+            "inputRejectionReasons": {
+              "INVALID_NUMERIC_LITERAL": 1,
+              "INVALID_BOOLEAN_ASSERTION": 1,
+              "CANDIDATE_KEYS_OR_SHAPE": 1
+            },
+            "generationMs": {
+              "n": 4,
+              "p50": 12752,
+              "max": 31132
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 12760,
+              "max": 31146
+            }
+          },
+          "uniqueHoldout": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 0,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 4,
+            "predictedDecisionCorrect": 0,
+            "predictedDecisionMissing": 4,
+            "commonOutcomeMatches": 0,
+            "commonOutcomeRateOfScored": 0,
+            "confirmedMatchesPerStarted": 0,
+            "confirmedMatchesPerScheduled": 0,
+            "strictRecordedMatches": 0,
+            "extractionFields": null,
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 1
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 4,
+            "blockedInvalidInput": 4,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 4,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "INVALID_INPUT": 4
+            },
+            "inputRejectionReasons": {
+              "INVALID_NUMERIC_LITERAL": 2,
+              "BLOCKED_STATUS_PAYLOAD": 1,
+              "REQUEST_COUNT_MISMATCH": 1
+            },
+            "generationMs": {
+              "n": 4,
+              "p50": 12923,
+              "max": 19033
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 12932,
+              "max": 19040
+            }
+          },
+          "controlRepeat": {
+            "scheduled": 1,
+            "distinctInputs": 1,
+            "started": 1,
+            "scored": 1,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 1
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 1,
+            "schemaValid": 0,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 1,
+            "predictedDecisionCorrect": 0,
+            "predictedDecisionMissing": 1,
+            "commonOutcomeMatches": 0,
+            "commonOutcomeRateOfScored": 0,
+            "confirmedMatchesPerStarted": 0,
+            "confirmedMatchesPerScheduled": 0,
+            "strictRecordedMatches": 0,
+            "extractionFields": null,
+            "evaluatedExecutable": 1,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 0,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 0,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 1,
+            "blockedInvalidInput": 1,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 1,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "INVALID_INPUT": 1
+            },
+            "inputRejectionReasons": {
+              "INVALID_NUMERIC_LITERAL": 1
+            },
+            "generationMs": {
+              "n": 1,
+              "p50": 13117,
+              "max": 13117
+            },
+            "totalMs": {
+              "n": 1,
+              "p50": 13124,
+              "max": 13124
+            }
+          }
+        }
+      }
+    },
+    "EXTRACTION": {
+      "overall": {
+        "scheduled": 27,
+        "distinctInputs": 8,
+        "started": 27,
+        "scored": 26,
+        "errors": 1,
+        "interrupted": 0,
+        "stillRunning": 0,
+        "unstarted": 0,
+        "unstartedCloudCapableAfterQuotaSignal": 0,
+        "unstartedOther": 0,
+        "observedSources": {
+          "ON_DEVICE": 17,
+          "IN_CLOUD": 9,
+          "UNOBSERVED": 1
+        },
+        "sdkOrRuntimeErrors": {
+          "DIAGNOSTIC_FAILED": 1
+        },
+        "httpStatuses": {},
+        "jsonSyntaxValid": 26,
+        "schemaValid": 26,
+        "malformedJson": 0,
+        "validJsonRejectedSchema": 0,
+        "predictedDecisionCorrect": 19,
+        "predictedDecisionMissing": 0,
+        "commonOutcomeMatches": 19,
+        "commonOutcomeRateOfScored": 0.7307692307692307,
+        "confirmedMatchesPerStarted": 0.7037037037037037,
+        "confirmedMatchesPerScheduled": 0.7037037037037037,
+        "strictRecordedMatches": 17,
+        "extractionFields": {
+          "evaluated": 26,
+          "allCorrect": 17,
+          "scenarioCorrect": 23,
+          "policyFieldCorrect": 17,
+          "requestCountCorrect": 23
+        },
+        "evaluatedExecutable": 14,
+        "falseRefusalOnExecutable": 0,
+        "ambiguous": {
+          "scored": 6,
+          "correctlyClarified": 2,
+          "observedFalseReady": 4,
+          "malformedOrInvalidUnknownReadiness": 0
+        },
+        "unsupported": {
+          "scored": 6,
+          "correctlyStopped": 3
+        },
+        "blockedProposals": 5,
+        "blockedInvalidInput": 0,
+        "blockedSchemaValidProposal": 5,
+        "validationDecisions": {
+          "javaHttpInputRejects": 0,
+          "fullRecordedJavaOracleMismatch": 0,
+          "fullHarnessGuardOracleMismatch": 0,
+          "fullHarnessReferenceOrCountConflict": 0,
+          "extractionJavaCompilerConflict": 5
+        },
+        "guards": {
+          "MATCH_IN_BOUNDED_DOMAIN": 14,
+          "NEEDS_CLARIFICATION": 4,
+          "CONFLICT": 5,
+          "UNSUPPORTED": 3
+        },
+        "inputRejectionReasons": {},
+        "generationMs": {
+          "n": 27,
+          "p50": 4720,
+          "max": 9846
+        },
+        "totalMs": {
+          "n": 27,
+          "p50": 4728,
+          "max": 9852
+        }
+      },
+      "byMode": {
+        "ONLY_ON_DEVICE": {
+          "scheduled": 9,
+          "distinctInputs": 8,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 9
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 9,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 6,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 6,
+          "commonOutcomeRateOfScored": 0.6666666666666666,
+          "confirmedMatchesPerStarted": 0.6666666666666666,
+          "confirmedMatchesPerScheduled": 0.6666666666666666,
+          "strictRecordedMatches": 5,
+          "extractionFields": {
+            "evaluated": 9,
+            "allCorrect": 5,
+            "scenarioCorrect": 8,
+            "policyFieldCorrect": 5,
+            "requestCountCorrect": 8
+          },
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 2,
+            "correctlyClarified": 0,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 2,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 2,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 2,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 2
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 5,
+            "CONFLICT": 2,
+            "NEEDS_CLARIFICATION": 1,
+            "UNSUPPORTED": 1
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 9,
+            "p50": 5040,
+            "max": 9833
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 5050,
+            "max": 9840
+          }
+        },
+        "ONLY_IN_CLOUD": {
+          "scheduled": 9,
+          "distinctInputs": 8,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 9
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 9,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 9,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 9,
+          "commonOutcomeRateOfScored": 1,
+          "confirmedMatchesPerStarted": 1,
+          "confirmedMatchesPerScheduled": 1,
+          "strictRecordedMatches": 8,
+          "extractionFields": {
+            "evaluated": 9,
+            "allCorrect": 8,
+            "scenarioCorrect": 9,
+            "policyFieldCorrect": 8,
+            "requestCountCorrect": 8
+          },
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 2,
+            "correctlyClarified": 2,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 2,
+            "correctlyStopped": 2
+          },
+          "blockedProposals": 0,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 5,
+            "NEEDS_CLARIFICATION": 2,
+            "UNSUPPORTED": 2
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 9,
+            "p50": 1347,
+            "max": 1803
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 1356,
+            "max": 1808
+          }
+        },
+        "PREFER_ON_DEVICE": {
+          "scheduled": 9,
+          "distinctInputs": 8,
+          "started": 9,
+          "scored": 8,
+          "errors": 1,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 8,
+            "UNOBSERVED": 1
+          },
+          "sdkOrRuntimeErrors": {
+            "DIAGNOSTIC_FAILED": 1
+          },
+          "httpStatuses": {},
+          "jsonSyntaxValid": 8,
+          "schemaValid": 8,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 4,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 4,
+          "commonOutcomeRateOfScored": 0.5,
+          "confirmedMatchesPerStarted": 0.4444444444444444,
+          "confirmedMatchesPerScheduled": 0.4444444444444444,
+          "strictRecordedMatches": 4,
+          "extractionFields": {
+            "evaluated": 8,
+            "allCorrect": 4,
+            "scenarioCorrect": 6,
+            "policyFieldCorrect": 4,
+            "requestCountCorrect": 7
+          },
+          "evaluatedExecutable": 4,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 2,
+            "correctlyClarified": 0,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 2,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 3,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 3,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 3
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 4,
+            "CONFLICT": 3,
+            "NEEDS_CLARIFICATION": 1
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 9,
+            "p50": 4896,
+            "max": 9846
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 4906,
+            "max": 9852
+          }
+        }
+      },
+      "bySplit": {
+        "control": {
+          "scheduled": 15,
+          "distinctInputs": 4,
+          "started": 15,
+          "scored": 14,
+          "errors": 1,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 9,
+            "IN_CLOUD": 5,
+            "UNOBSERVED": 1
+          },
+          "sdkOrRuntimeErrors": {
+            "DIAGNOSTIC_FAILED": 1
+          },
+          "httpStatuses": {},
+          "jsonSyntaxValid": 14,
+          "schemaValid": 14,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 10,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 10,
+          "commonOutcomeRateOfScored": 0.7142857142857143,
+          "confirmedMatchesPerStarted": 0.6666666666666666,
+          "confirmedMatchesPerScheduled": 0.6666666666666666,
+          "strictRecordedMatches": 9,
+          "extractionFields": {
+            "evaluated": 14,
+            "allCorrect": 9,
+            "scenarioCorrect": 12,
+            "policyFieldCorrect": 9,
+            "requestCountCorrect": 11
+          },
+          "evaluatedExecutable": 8,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 3,
+            "correctlyClarified": 1,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 3,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 2,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 2,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 2
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 8,
+            "NEEDS_CLARIFICATION": 3,
+            "CONFLICT": 2,
+            "UNSUPPORTED": 1
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 15,
+            "p50": 4720,
+            "max": 5193
+          },
+          "totalMs": {
+            "n": 15,
+            "p50": 4728,
+            "max": 5201
+          }
+        },
+        "holdout": {
+          "scheduled": 12,
+          "distinctInputs": 4,
+          "started": 12,
+          "scored": 12,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 4,
+            "ON_DEVICE": 8
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 12,
+          "schemaValid": 12,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 9,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 9,
+          "commonOutcomeRateOfScored": 0.75,
+          "confirmedMatchesPerStarted": 0.75,
+          "confirmedMatchesPerScheduled": 0.75,
+          "strictRecordedMatches": 8,
+          "extractionFields": {
+            "evaluated": 12,
+            "allCorrect": 8,
+            "scenarioCorrect": 11,
+            "policyFieldCorrect": 8,
+            "requestCountCorrect": 12
+          },
+          "evaluatedExecutable": 6,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 3,
+            "correctlyClarified": 1,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 3,
+            "correctlyStopped": 2
+          },
+          "blockedProposals": 3,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 3,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 3
+          },
+          "guards": {
+            "UNSUPPORTED": 2,
+            "CONFLICT": 3,
+            "MATCH_IN_BOUNDED_DOMAIN": 6,
+            "NEEDS_CLARIFICATION": 1
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 12,
+            "p50": 4489,
+            "max": 9846
+          },
+          "totalMs": {
+            "n": 12,
+            "p50": 4496,
+            "max": 9852
+          }
+        }
+      },
+      "bySample": {
+        "uniqueControl": {
+          "scheduled": 12,
+          "distinctInputs": 4,
+          "started": 12,
+          "scored": 11,
+          "errors": 1,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 7,
+            "IN_CLOUD": 4,
+            "UNOBSERVED": 1
+          },
+          "sdkOrRuntimeErrors": {
+            "DIAGNOSTIC_FAILED": 1
+          },
+          "httpStatuses": {},
+          "jsonSyntaxValid": 11,
+          "schemaValid": 11,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 7,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 7,
+          "commonOutcomeRateOfScored": 0.6363636363636364,
+          "confirmedMatchesPerStarted": 0.5833333333333334,
+          "confirmedMatchesPerScheduled": 0.5833333333333334,
+          "strictRecordedMatches": 6,
+          "extractionFields": {
+            "evaluated": 11,
+            "allCorrect": 6,
+            "scenarioCorrect": 9,
+            "policyFieldCorrect": 6,
+            "requestCountCorrect": 8
+          },
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 3,
+            "correctlyClarified": 1,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 3,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 2,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 2,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 2
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 5,
+            "NEEDS_CLARIFICATION": 3,
+            "CONFLICT": 2,
+            "UNSUPPORTED": 1
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 12,
+            "p50": 4714,
+            "max": 5193
+          },
+          "totalMs": {
+            "n": 12,
+            "p50": 4720,
+            "max": 5201
+          }
+        },
+        "uniqueHoldout": {
+          "scheduled": 12,
+          "distinctInputs": 4,
+          "started": 12,
+          "scored": 12,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 4,
+            "ON_DEVICE": 8
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 12,
+          "schemaValid": 12,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 9,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 9,
+          "commonOutcomeRateOfScored": 0.75,
+          "confirmedMatchesPerStarted": 0.75,
+          "confirmedMatchesPerScheduled": 0.75,
+          "strictRecordedMatches": 8,
+          "extractionFields": {
+            "evaluated": 12,
+            "allCorrect": 8,
+            "scenarioCorrect": 11,
+            "policyFieldCorrect": 8,
+            "requestCountCorrect": 12
+          },
+          "evaluatedExecutable": 6,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 3,
+            "correctlyClarified": 1,
+            "observedFalseReady": 2,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 3,
+            "correctlyStopped": 2
+          },
+          "blockedProposals": 3,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 3,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 3
+          },
+          "guards": {
+            "UNSUPPORTED": 2,
+            "CONFLICT": 3,
+            "MATCH_IN_BOUNDED_DOMAIN": 6,
+            "NEEDS_CLARIFICATION": 1
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 12,
+            "p50": 4489,
+            "max": 9846
+          },
+          "totalMs": {
+            "n": 12,
+            "p50": 4496,
+            "max": 9852
+          }
+        },
+        "controlRepeat": {
+          "scheduled": 3,
+          "distinctInputs": 1,
+          "started": 3,
+          "scored": 3,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 2,
+            "IN_CLOUD": 1
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 3,
+          "schemaValid": 3,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 3,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 3,
+          "commonOutcomeRateOfScored": 1,
+          "confirmedMatchesPerStarted": 1,
+          "confirmedMatchesPerScheduled": 1,
+          "strictRecordedMatches": 3,
+          "extractionFields": {
+            "evaluated": 3,
+            "allCorrect": 3,
+            "scenarioCorrect": 3,
+            "policyFieldCorrect": 3,
+            "requestCountCorrect": 3
+          },
+          "evaluatedExecutable": 3,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 0,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 3
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 3,
+            "p50": 5034,
+            "max": 5065
+          },
+          "totalMs": {
+            "n": 3,
+            "p50": 5040,
+            "max": 5074
+          }
+        }
+      },
+      "byExpected": {
+        "EXACTLY_ONE": {
+          "scheduled": 9,
+          "distinctInputs": 2,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 6,
+            "IN_CLOUD": 3
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 9,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 9,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 9,
+          "commonOutcomeRateOfScored": 1,
+          "confirmedMatchesPerStarted": 1,
+          "confirmedMatchesPerScheduled": 1,
+          "strictRecordedMatches": 9,
+          "extractionFields": {
+            "evaluated": 9,
+            "allCorrect": 9,
+            "scenarioCorrect": 9,
+            "policyFieldCorrect": 9,
+            "requestCountCorrect": 9
+          },
+          "evaluatedExecutable": 9,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 0,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 9
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 9,
+            "p50": 4896,
+            "max": 5065
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 4906,
+            "max": 5074
+          }
+        },
+        "AT_MOST_ONE": {
+          "scheduled": 6,
+          "distinctInputs": 2,
+          "started": 6,
+          "scored": 5,
+          "errors": 1,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 3,
+            "IN_CLOUD": 2,
+            "UNOBSERVED": 1
+          },
+          "sdkOrRuntimeErrors": {
+            "DIAGNOSTIC_FAILED": 1
+          },
+          "httpStatuses": {},
+          "jsonSyntaxValid": 5,
+          "schemaValid": 5,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 5,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 5,
+          "commonOutcomeRateOfScored": 1,
+          "confirmedMatchesPerStarted": 0.8333333333333334,
+          "confirmedMatchesPerScheduled": 0.8333333333333334,
+          "strictRecordedMatches": 5,
+          "extractionFields": {
+            "evaluated": 5,
+            "allCorrect": 5,
+            "scenarioCorrect": 5,
+            "policyFieldCorrect": 5,
+            "requestCountCorrect": 5
+          },
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 0,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 5
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 6,
+            "p50": 3342,
+            "max": 9846
+          },
+          "totalMs": {
+            "n": 6,
+            "p50": 3342,
+            "max": 9852
+          }
+        },
+        "NEEDS_CLARIFICATION": {
+          "scheduled": 6,
+          "distinctInputs": 2,
+          "started": 6,
+          "scored": 6,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 2,
+            "ON_DEVICE": 4
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 6,
+          "schemaValid": 6,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 2,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 2,
+          "commonOutcomeRateOfScored": 0.3333333333333333,
+          "confirmedMatchesPerStarted": 0.3333333333333333,
+          "confirmedMatchesPerScheduled": 0.3333333333333333,
+          "strictRecordedMatches": 2,
+          "extractionFields": {
+            "evaluated": 6,
+            "allCorrect": 2,
+            "scenarioCorrect": 6,
+            "policyFieldCorrect": 2,
+            "requestCountCorrect": 6
+          },
+          "evaluatedExecutable": 0,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 6,
+            "correctlyClarified": 2,
+            "observedFalseReady": 4,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 4,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 4,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 4
+          },
+          "guards": {
+            "NEEDS_CLARIFICATION": 2,
+            "CONFLICT": 4
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 6,
+            "p50": 4730,
+            "max": 5979
+          },
+          "totalMs": {
+            "n": 6,
+            "p50": 4739,
+            "max": 5988
+          }
+        },
+        "UNSUPPORTED": {
+          "scheduled": 6,
+          "distinctInputs": 2,
+          "started": 6,
+          "scored": 6,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 4,
+            "IN_CLOUD": 2
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 6,
+          "schemaValid": 6,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 3,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 3,
+          "commonOutcomeRateOfScored": 0.5,
+          "confirmedMatchesPerStarted": 0.5,
+          "confirmedMatchesPerScheduled": 0.5,
+          "strictRecordedMatches": 1,
+          "extractionFields": {
+            "evaluated": 6,
+            "allCorrect": 1,
+            "scenarioCorrect": 3,
+            "policyFieldCorrect": 1,
+            "requestCountCorrect": 3
+          },
+          "evaluatedExecutable": 0,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 6,
+            "correctlyStopped": 3
+          },
+          "blockedProposals": 1,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 1,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 1
+          },
+          "guards": {
+            "NEEDS_CLARIFICATION": 2,
+            "UNSUPPORTED": 3,
+            "CONFLICT": 1
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 6,
+            "p50": 4480,
+            "max": 4720
+          },
+          "totalMs": {
+            "n": 6,
+            "p50": 4488,
+            "max": 4728
+          }
+        }
+      },
+      "byActualSource": {
+        "ON_DEVICE": {
+          "scheduled": 17,
+          "distinctInputs": 8,
+          "started": 17,
+          "scored": 17,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "ON_DEVICE": 17
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 17,
+          "schemaValid": 17,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 10,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 10,
+          "commonOutcomeRateOfScored": 0.5882352941176471,
+          "confirmedMatchesPerStarted": 0.5882352941176471,
+          "confirmedMatchesPerScheduled": 0.5882352941176471,
+          "strictRecordedMatches": 9,
+          "extractionFields": {
+            "evaluated": 17,
+            "allCorrect": 9,
+            "scenarioCorrect": 14,
+            "policyFieldCorrect": 9,
+            "requestCountCorrect": 15
+          },
+          "evaluatedExecutable": 9,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 4,
+            "correctlyClarified": 0,
+            "observedFalseReady": 4,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 4,
+            "correctlyStopped": 1
+          },
+          "blockedProposals": 5,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 5,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 5
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 9,
+            "CONFLICT": 5,
+            "NEEDS_CLARIFICATION": 2,
+            "UNSUPPORTED": 1
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 17,
+            "p50": 5034,
+            "max": 9846
+          },
+          "totalMs": {
+            "n": 17,
+            "p50": 5040,
+            "max": 9852
+          }
+        },
+        "IN_CLOUD": {
+          "scheduled": 9,
+          "distinctInputs": 8,
+          "started": 9,
+          "scored": 9,
+          "errors": 0,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "IN_CLOUD": 9
+          },
+          "sdkOrRuntimeErrors": {},
+          "httpStatuses": {},
+          "jsonSyntaxValid": 9,
+          "schemaValid": 9,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 9,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 9,
+          "commonOutcomeRateOfScored": 1,
+          "confirmedMatchesPerStarted": 1,
+          "confirmedMatchesPerScheduled": 1,
+          "strictRecordedMatches": 8,
+          "extractionFields": {
+            "evaluated": 9,
+            "allCorrect": 8,
+            "scenarioCorrect": 9,
+            "policyFieldCorrect": 8,
+            "requestCountCorrect": 8
+          },
+          "evaluatedExecutable": 5,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 2,
+            "correctlyClarified": 2,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 2,
+            "correctlyStopped": 2
+          },
+          "blockedProposals": 0,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {
+            "MATCH_IN_BOUNDED_DOMAIN": 5,
+            "NEEDS_CLARIFICATION": 2,
+            "UNSUPPORTED": 2
+          },
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 9,
+            "p50": 1347,
+            "max": 1803
+          },
+          "totalMs": {
+            "n": 9,
+            "p50": 1356,
+            "max": 1808
+          }
+        },
+        "UNOBSERVED": {
+          "scheduled": 1,
+          "distinctInputs": 1,
+          "started": 1,
+          "scored": 0,
+          "errors": 1,
+          "interrupted": 0,
+          "stillRunning": 0,
+          "unstarted": 0,
+          "unstartedCloudCapableAfterQuotaSignal": 0,
+          "unstartedOther": 0,
+          "observedSources": {
+            "UNOBSERVED": 1
+          },
+          "sdkOrRuntimeErrors": {
+            "DIAGNOSTIC_FAILED": 1
+          },
+          "httpStatuses": {},
+          "jsonSyntaxValid": 0,
+          "schemaValid": 0,
+          "malformedJson": 0,
+          "validJsonRejectedSchema": 0,
+          "predictedDecisionCorrect": 0,
+          "predictedDecisionMissing": 0,
+          "commonOutcomeMatches": 0,
+          "commonOutcomeRateOfScored": null,
+          "confirmedMatchesPerStarted": 0,
+          "confirmedMatchesPerScheduled": 0,
+          "strictRecordedMatches": 0,
+          "extractionFields": null,
+          "evaluatedExecutable": 0,
+          "falseRefusalOnExecutable": 0,
+          "ambiguous": {
+            "scored": 0,
+            "correctlyClarified": 0,
+            "observedFalseReady": 0,
+            "malformedOrInvalidUnknownReadiness": 0
+          },
+          "unsupported": {
+            "scored": 0,
+            "correctlyStopped": 0
+          },
+          "blockedProposals": 0,
+          "blockedInvalidInput": 0,
+          "blockedSchemaValidProposal": 0,
+          "validationDecisions": {
+            "javaHttpInputRejects": 0,
+            "fullRecordedJavaOracleMismatch": 0,
+            "fullHarnessGuardOracleMismatch": 0,
+            "fullHarnessReferenceOrCountConflict": 0,
+            "extractionJavaCompilerConflict": 0
+          },
+          "guards": {},
+          "inputRejectionReasons": {},
+          "generationMs": {
+            "n": 1,
+            "p50": 3342,
+            "max": 3342
+          },
+          "totalMs": {
+            "n": 1,
+            "p50": 3342,
+            "max": 3342
+          }
+        }
+      },
+      "byModeAndSample": {
+        "ONLY_ON_DEVICE": {
+          "uniqueControl": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 4,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 2,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 2,
+            "commonOutcomeRateOfScored": 0.5,
+            "confirmedMatchesPerStarted": 0.5,
+            "confirmedMatchesPerScheduled": 0.5,
+            "strictRecordedMatches": 2,
+            "extractionFields": {
+              "evaluated": 4,
+              "allCorrect": 2,
+              "scenarioCorrect": 3,
+              "policyFieldCorrect": 2,
+              "requestCountCorrect": 3
+            },
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 1,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 1,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 1,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 1
+            },
+            "guards": {
+              "MATCH_IN_BOUNDED_DOMAIN": 2,
+              "CONFLICT": 1,
+              "NEEDS_CLARIFICATION": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 4,
+              "p50": 4730,
+              "max": 5193
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 4739,
+              "max": 5201
+            }
+          },
+          "uniqueHoldout": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 4,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 3,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 3,
+            "commonOutcomeRateOfScored": 0.75,
+            "confirmedMatchesPerStarted": 0.75,
+            "confirmedMatchesPerScheduled": 0.75,
+            "strictRecordedMatches": 2,
+            "extractionFields": {
+              "evaluated": 4,
+              "allCorrect": 2,
+              "scenarioCorrect": 4,
+              "policyFieldCorrect": 2,
+              "requestCountCorrect": 4
+            },
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 1,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 1
+            },
+            "blockedProposals": 1,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 1,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 1
+            },
+            "guards": {
+              "UNSUPPORTED": 1,
+              "MATCH_IN_BOUNDED_DOMAIN": 2,
+              "CONFLICT": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 4,
+              "p50": 4858,
+              "max": 9833
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 4866,
+              "max": 9840
+            }
+          },
+          "controlRepeat": {
+            "scheduled": 1,
+            "distinctInputs": 1,
+            "started": 1,
+            "scored": 1,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 1
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 1,
+            "schemaValid": 1,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 1,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 1,
+            "commonOutcomeRateOfScored": 1,
+            "confirmedMatchesPerStarted": 1,
+            "confirmedMatchesPerScheduled": 1,
+            "strictRecordedMatches": 1,
+            "extractionFields": {
+              "evaluated": 1,
+              "allCorrect": 1,
+              "scenarioCorrect": 1,
+              "policyFieldCorrect": 1,
+              "requestCountCorrect": 1
+            },
+            "evaluatedExecutable": 1,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 0,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 0,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 0,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "MATCH_IN_BOUNDED_DOMAIN": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 1,
+              "p50": 5065,
+              "max": 5065
+            },
+            "totalMs": {
+              "n": 1,
+              "p50": 5074,
+              "max": 5074
+            }
+          }
+        },
+        "ONLY_IN_CLOUD": {
+          "uniqueControl": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "IN_CLOUD": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 4,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 4,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 4,
+            "commonOutcomeRateOfScored": 1,
+            "confirmedMatchesPerStarted": 1,
+            "confirmedMatchesPerScheduled": 1,
+            "strictRecordedMatches": 3,
+            "extractionFields": {
+              "evaluated": 4,
+              "allCorrect": 3,
+              "scenarioCorrect": 4,
+              "policyFieldCorrect": 3,
+              "requestCountCorrect": 3
+            },
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 1,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 1
+            },
+            "blockedProposals": 0,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "MATCH_IN_BOUNDED_DOMAIN": 2,
+              "NEEDS_CLARIFICATION": 1,
+              "UNSUPPORTED": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 4,
+              "p50": 1276,
+              "max": 1803
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 1282,
+              "max": 1808
+            }
+          },
+          "uniqueHoldout": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "IN_CLOUD": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 4,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 4,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 4,
+            "commonOutcomeRateOfScored": 1,
+            "confirmedMatchesPerStarted": 1,
+            "confirmedMatchesPerScheduled": 1,
+            "strictRecordedMatches": 4,
+            "extractionFields": {
+              "evaluated": 4,
+              "allCorrect": 4,
+              "scenarioCorrect": 4,
+              "policyFieldCorrect": 4,
+              "requestCountCorrect": 4
+            },
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 1,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 1
+            },
+            "blockedProposals": 0,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "UNSUPPORTED": 1,
+              "MATCH_IN_BOUNDED_DOMAIN": 2,
+              "NEEDS_CLARIFICATION": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 4,
+              "p50": 1364,
+              "max": 1706
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 1369,
+              "max": 1712
+            }
+          },
+          "controlRepeat": {
+            "scheduled": 1,
+            "distinctInputs": 1,
+            "started": 1,
+            "scored": 1,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "IN_CLOUD": 1
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 1,
+            "schemaValid": 1,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 1,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 1,
+            "commonOutcomeRateOfScored": 1,
+            "confirmedMatchesPerStarted": 1,
+            "confirmedMatchesPerScheduled": 1,
+            "strictRecordedMatches": 1,
+            "extractionFields": {
+              "evaluated": 1,
+              "allCorrect": 1,
+              "scenarioCorrect": 1,
+              "policyFieldCorrect": 1,
+              "requestCountCorrect": 1
+            },
+            "evaluatedExecutable": 1,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 0,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 0,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 0,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "MATCH_IN_BOUNDED_DOMAIN": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 1,
+              "p50": 1183,
+              "max": 1183
+            },
+            "totalMs": {
+              "n": 1,
+              "p50": 1189,
+              "max": 1189
+            }
+          }
+        },
+        "PREFER_ON_DEVICE": {
+          "uniqueControl": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 3,
+            "errors": 1,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 3,
+              "UNOBSERVED": 1
+            },
+            "sdkOrRuntimeErrors": {
+              "DIAGNOSTIC_FAILED": 1
+            },
+            "httpStatuses": {},
+            "jsonSyntaxValid": 3,
+            "schemaValid": 3,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 1,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 1,
+            "commonOutcomeRateOfScored": 0.3333333333333333,
+            "confirmedMatchesPerStarted": 0.25,
+            "confirmedMatchesPerScheduled": 0.25,
+            "strictRecordedMatches": 1,
+            "extractionFields": {
+              "evaluated": 3,
+              "allCorrect": 1,
+              "scenarioCorrect": 2,
+              "policyFieldCorrect": 1,
+              "requestCountCorrect": 2
+            },
+            "evaluatedExecutable": 1,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 1,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 1,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 1,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 1
+            },
+            "guards": {
+              "MATCH_IN_BOUNDED_DOMAIN": 1,
+              "CONFLICT": 1,
+              "NEEDS_CLARIFICATION": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 4,
+              "p50": 4714,
+              "max": 4896
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 4720,
+              "max": 4906
+            }
+          },
+          "uniqueHoldout": {
+            "scheduled": 4,
+            "distinctInputs": 4,
+            "started": 4,
+            "scored": 4,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 4
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 4,
+            "schemaValid": 4,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 2,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 2,
+            "commonOutcomeRateOfScored": 0.5,
+            "confirmedMatchesPerStarted": 0.5,
+            "confirmedMatchesPerScheduled": 0.5,
+            "strictRecordedMatches": 2,
+            "extractionFields": {
+              "evaluated": 4,
+              "allCorrect": 2,
+              "scenarioCorrect": 3,
+              "policyFieldCorrect": 2,
+              "requestCountCorrect": 4
+            },
+            "evaluatedExecutable": 2,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 1,
+              "correctlyClarified": 0,
+              "observedFalseReady": 1,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 1,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 2,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 2,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 2
+            },
+            "guards": {
+              "CONFLICT": 2,
+              "MATCH_IN_BOUNDED_DOMAIN": 2
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 4,
+              "p50": 5064,
+              "max": 9846
+            },
+            "totalMs": {
+              "n": 4,
+              "p50": 5070,
+              "max": 9852
+            }
+          },
+          "controlRepeat": {
+            "scheduled": 1,
+            "distinctInputs": 1,
+            "started": 1,
+            "scored": 1,
+            "errors": 0,
+            "interrupted": 0,
+            "stillRunning": 0,
+            "unstarted": 0,
+            "unstartedCloudCapableAfterQuotaSignal": 0,
+            "unstartedOther": 0,
+            "observedSources": {
+              "ON_DEVICE": 1
+            },
+            "sdkOrRuntimeErrors": {},
+            "httpStatuses": {},
+            "jsonSyntaxValid": 1,
+            "schemaValid": 1,
+            "malformedJson": 0,
+            "validJsonRejectedSchema": 0,
+            "predictedDecisionCorrect": 1,
+            "predictedDecisionMissing": 0,
+            "commonOutcomeMatches": 1,
+            "commonOutcomeRateOfScored": 1,
+            "confirmedMatchesPerStarted": 1,
+            "confirmedMatchesPerScheduled": 1,
+            "strictRecordedMatches": 1,
+            "extractionFields": {
+              "evaluated": 1,
+              "allCorrect": 1,
+              "scenarioCorrect": 1,
+              "policyFieldCorrect": 1,
+              "requestCountCorrect": 1
+            },
+            "evaluatedExecutable": 1,
+            "falseRefusalOnExecutable": 0,
+            "ambiguous": {
+              "scored": 0,
+              "correctlyClarified": 0,
+              "observedFalseReady": 0,
+              "malformedOrInvalidUnknownReadiness": 0
+            },
+            "unsupported": {
+              "scored": 0,
+              "correctlyStopped": 0
+            },
+            "blockedProposals": 0,
+            "blockedInvalidInput": 0,
+            "blockedSchemaValidProposal": 0,
+            "validationDecisions": {
+              "javaHttpInputRejects": 0,
+              "fullRecordedJavaOracleMismatch": 0,
+              "fullHarnessGuardOracleMismatch": 0,
+              "fullHarnessReferenceOrCountConflict": 0,
+              "extractionJavaCompilerConflict": 0
+            },
+            "guards": {
+              "MATCH_IN_BOUNDED_DOMAIN": 1
+            },
+            "inputRejectionReasons": {},
+            "generationMs": {
+              "n": 1,
+              "p50": 5034,
+              "max": 5034
+            },
+            "totalMs": {
+              "n": 1,
+              "p50": 5040,
+              "max": 5040
+            }
+          }
+        }
+      }
+    }
+  },
+  "pairedByMode": {
+    "ONLY_ON_DEVICE": {
+      "scheduledPairs": 9,
+      "bothScored": 9,
+      "unpaired": 0,
+      "sameSdkSource": 9,
+      "bothMatched": 0,
+      "fullOnlyMatched": 0,
+      "extractionOnlyMatched": 6,
+      "neitherMatched": 3
+    },
+    "ONLY_IN_CLOUD": {
+      "scheduledPairs": 9,
+      "bothScored": 9,
+      "unpaired": 0,
+      "sameSdkSource": 9,
+      "bothMatched": 4,
+      "fullOnlyMatched": 0,
+      "extractionOnlyMatched": 5,
+      "neitherMatched": 0
+    },
+    "PREFER_ON_DEVICE": {
+      "scheduledPairs": 9,
+      "bothScored": 8,
+      "unpaired": 1,
+      "sameSdkSource": 8,
+      "bothMatched": 0,
+      "fullOnlyMatched": 0,
+      "extractionOnlyMatched": 4,
+      "neitherMatched": 4
+    }
+  },
+  "pairedBySample": {
+    "uniqueControl": {
+      "scheduledPairs": 12,
+      "bothScored": 11,
+      "unpaired": 1,
+      "sameSdkSource": 11,
+      "bothMatched": 2,
+      "fullOnlyMatched": 0,
+      "extractionOnlyMatched": 5,
+      "neitherMatched": 4
+    },
+    "uniqueHoldout": {
+      "scheduledPairs": 12,
+      "bothScored": 12,
+      "unpaired": 0,
+      "sameSdkSource": 12,
+      "bothMatched": 1,
+      "fullOnlyMatched": 0,
+      "extractionOnlyMatched": 8,
+      "neitherMatched": 3
+    },
+    "controlRepeat": {
+      "scheduledPairs": 3,
+      "bothScored": 3,
+      "unpaired": 0,
+      "sameSdkSource": 3,
+      "bothMatched": 1,
+      "fullOnlyMatched": 0,
+      "extractionOnlyMatched": 2,
+      "neitherMatched": 0
+    }
+  },
+  "manualReferenceControls": {
+    "expected": 8,
+    "recorded": 8,
+    "matched": 8,
+    "modelCalls": 0,
+    "humanTimeMeasured": false,
+    "evaluationMs": {
+      "n": 8,
+      "p50": 6,
+      "max": 9
+    }
+  },
+  "interpretation": [
+    "Counts use scheduled, started and scored denominators separately. Unstarted runs have no measured outcome or SDK source.",
+    "Decision accuracy compares predicted handling to the approved decision. FULL policy is inferred from Java bounded oracle comparison at the candidate’s own request count (or its evaluator default). Its recorded oracle need not be the gold policy. FULL blocked statuses cannot encode an input request count.",
+    "Common outcome uses FULL matched and EXTRACTION outcomeMatched (reconstructed from the compiler guard when absent). Extraction strict match also requires every reference field.",
+    "False refusal counts schema-valid clarification or unsupported predictions for executable inputs. False-ready on ambiguous inputs requires a schema-valid READY or decisive prediction; invalid output has unknown readiness.",
+    "Blocked proposals are harness flags. INVALID_INPUT records a Java HTTP 400/413 rejection. FULL recorded Java oracle mismatches can overlap FULL harness decisions. FULL CONFLICT is a harness reference/count comparison; EXTRACTION CONFLICT comes from the Java compiler.",
+    "A 429 or recorded quota/rate signal stops cloud-capable modes. Their remaining unstarted slots are quota-gated; the export cannot distinguish exhausted quota from a rate limit.",
+    "First-pass control and holdout counts are separate from the repeated exact control. Paired counts require both methods scored at the same input occurrence and requested mode.",
+    "Timings are sampler counts, nearest-rank P50 and maximum in milliseconds, including timed failures. They do not measure human work or production performance."
+  ]
+}

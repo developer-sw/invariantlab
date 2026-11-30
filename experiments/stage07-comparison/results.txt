@@ -1,0 +1,15 @@
+Java=21.0.12.1+1-1-deb13u1-Debian
+Observed records=20 distinct outcomes=2
+Focused synthetic=7, bounded synthetic=256
+Full direct errors: observed=0 focused=0 bounded=0
+Full DSL errors: observed=0 focused=0 bounded=0
+variant,observed_errors,focused_errors,bounded_errors
+omit_WINNER_MATCH,0,1,1
+omit_SLOT_MATCH,0,1,1
+omit_REMAINING,0,1,3
+omit_SUCCESSES,0,1,3
+omit_COMMITTED,0,1,3
+Nonempty proper subsets detected (of 30): observed=3 focused=30 bounded=30
+Direct subset predicate vs DSL parity=7680/7680
+Manual template: 99/99 valid request counts matched bounded policy (no model call).
+One preconfigured choice plus request-count input; this is not a human timing study.

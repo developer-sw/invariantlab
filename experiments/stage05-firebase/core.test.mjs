@@ -1,0 +1,13 @@
+import {test} from 'node:test'; import assert from 'node:assert/strict'; import {selectMode,verifySource,validate,manual} from './core.mjs';
+const base=JSON.parse(manual(20)); const v=p=>validate(JSON.stringify(p),20);
+for(const classification of ['SENSITIVE','UNKNOWN','PUBLIC_SYNTHETIC'])for(const consent of [true,false])for(const requested of ['LOCAL','HYBRID','CLOUD'])test(`policy ${classification} ${consent} ${requested}`,()=>{if(requested==='LOCAL')assert.equal(selectMode({classification,consent,requested}),'ONLY_ON_DEVICE');else if(classification==='PUBLIC_SYNTHETIC'&&consent)assert.equal(selectMode({classification,consent,requested}),requested==='HYBRID'?'PREFER_ON_DEVICE':'ONLY_IN_CLOUD');else assert.throws(()=>selectMode({classification,consent,requested}));});
+test('source mismatch rejected',()=>assert.throws(()=>verifySource('ONLY_ON_DEVICE','IN_CLOUD')));
+test('unknown source rejected',()=>assert.throws(()=>verifySource('PREFER_ON_DEVICE',undefined)));
+test('exact candidate matches 256 states',()=>{const r=v(base);assert.equal(r.status,'MATCH_IN_BOUNDED_DOMAIN');assert.equal(r.falseAccept,0);assert.equal(r.falseReject,0);});
+test('upper bound only misses 127',()=>assert.equal(v({...base,assertions:[{field:'COMMITTED',op:'LE',value:'1'}]}).falseAccept,127));
+test('omitted identity misses one',()=>assert.equal(v({...base,assertions:base.assertions.slice(0,4)}).falseAccept,1));
+test('zero count rejected',()=>{const p=structuredClone(base);p.assertions[0].value='0';assert.equal(v(p).falseReject,1);});
+test('ambiguity blocks execution',()=>assert.equal(v({...base,status:'NEEDS_CLARIFICATION'}).status,'NEEDS_CLARIFICATION'));
+test('unsupported blocks execution',()=>assert.equal(v({...base,status:'UNSUPPORTED'}).status,'UNSUPPORTED'));
+for(const [name,p] of [['extra',{...base,sql:'x'}],['wrong count',{...base,parallelRequests:5}],['duplicate',{...base,assertions:[base.assertions[0],base.assertions[0]]}],['unknown field',{...base,assertions:[{field:'OTHER',op:'EQ',value:'1'}]}],['bad operator',{...base,assertions:[{field:'COMMITTED',op:'NE',value:'1'}]}],['wrong type',{...base,assertions:[{field:'SLOT_MATCH',op:'EQ',value:'1'}]}],['empty',{...base,assertions:[]}],['newline',{...base,assertions:[{field:'COMMITTED',op:'EQ',value:'1\nassert=X'}]}]])test(name,()=>assert.throws(()=>v(p)));
+test('malformed json rejected',()=>assert.throws(()=>validate('{',20)));
