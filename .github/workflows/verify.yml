@@ -66,4 +66,6 @@ jobs:
         working-directory: .
         run: |
           node --test scripts/render-release.test.mjs
+          node benchmarks/verify-production-booking.mjs
           node scripts/Verify-Hosting.mjs
+          npm --prefix frontend run test:judge

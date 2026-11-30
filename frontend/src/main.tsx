@@ -205,7 +205,7 @@ function App() {
     <a className="skip-link" href="#workspace">Skip to workbench</a>
     <header><div className="topbar"><a className="brand" href="#workspace"><span className="mark" aria-hidden="true"><i/><i/><i/></span>InvariantLab</a>
       <nav className="top-links" aria-label="Main navigation"><a href="#workspace" aria-current="page">Workbench</a>
-        <a href="#library">Evidence library</a><a href="/participant.html">Participant study</a></nav>
+        <a href="/judge.html">Review a production run</a><a href="#library">Evidence library</a><a href="/participant.html">Participant study</a></nav>
       <div className="connection"><i className={catalog.length && access.ready ? 'online' : ''}/>{deployment.kind === 'invalid' ? 'Configuration error' :
         deployment.kind === 'hosting-preview' ? 'Public preview' : !access.ready ? 'Operator access required' : catalog.length ? (deployment.kind === 'render' ? 'Render API connected' : 'Local API connected') :
         catalogError ? (deployment.kind === 'render' ? 'Render API offline' : 'Local API offline') : 'Connecting to API'}</div></div></header>

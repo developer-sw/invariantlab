@@ -1,0 +1,11 @@
+{
+  "runId": "23f04c62-1e8f-4fc6-955e-91a511817815",
+  "exportSha256": "b8a583e55d5625c183dbdd4b9334b3b5e4712b09458036e0e621f2eb86dc0892",
+  "checkedAt": "2026-11-30T09:35:01.9536741+00:00",
+  "retainedReportDeepEqual": true,
+  "oracleStatus": "MATCH_IN_BOUNDED_DOMAIN",
+  "comparedStates": 256,
+  "falseAccept": 0,
+  "falseReject": 0,
+  "dsl": "version=1\nscenario=BOOKING\nparallelRequests=20\nrequires=EMPTY_SLOT,ALL_REQUESTS_VALID,NO_EXTERNAL_FAILURE\nassert=COMMITTED EQ 1\nassert=SUCCESSES EQ 1\nassert=REMAINING EQ 0\nassert=SLOT_MATCH EQ true\nassert=WINNER_MATCH EQ true\n"
+}

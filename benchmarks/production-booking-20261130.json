@@ -1,0 +1,65 @@
+{
+  "report": {
+    "id": "23f04c62-1e8f-4fc6-955e-91a511817815",
+    "scenario": "BOOKING",
+    "state": "SUCCEEDED",
+    "verdict": "PASS",
+    "observation": {
+      "facts": [
+        "EMPTY_SLOT",
+        "ALL_REQUESTS_VALID",
+        "NO_EXTERNAL_FAILURE"
+      ],
+      "committed": 1,
+      "remaining": 0,
+      "slotMatch": true,
+      "successes": 1,
+      "winnerMatch": true,
+      "committedUsers": [
+        1
+      ],
+      "successfulUsers": [
+        1
+      ],
+      "initialCommitted": 0,
+      "initialRemaining": 1,
+      "reportingControl": {
+        "source": "Read-only replay of this run with a seeded zero-based user-ID conversion",
+        "verdict": "FAIL",
+        "winnerMatch": false,
+        "successfulUsers": [
+          0
+        ]
+      }
+    },
+    "error": null,
+    "candidate": "{\"status\":\"READY\",\"parallelRequests\":20,\"assertions\":[{\"field\":\"COMMITTED\",\"op\":\"EQ\",\"value\":\"1\"},{\"field\":\"SUCCESSES\",\"op\":\"EQ\",\"value\":\"1\"},{\"field\":\"REMAINING\",\"op\":\"EQ\",\"value\":\"0\"},{\"field\":\"SLOT_MATCH\",\"op\":\"EQ\",\"value\":\"true\"},{\"field\":\"WINNER_MATCH\",\"op\":\"EQ\",\"value\":\"true\"}]}",
+    "policy": "EXACTLY_ONE",
+    "approvedRequests": 20,
+    "createdAt": "2026-11-30T09:27:27.076010Z",
+    "startedAt": "2026-11-30T09:27:27.176208Z",
+    "finishedAt": "2026-11-30T09:27:29.080344Z",
+    "deadline": "2026-11-30T09:28:27.076010Z"
+  },
+  "candidateOrigin": {
+    "source": "ON_DEVICE",
+    "mode": "ONLY_ON_DEVICE",
+    "initMs": 5,
+    "inferenceMs": 41636,
+    "totalMs": 41641,
+    "method": "COMPACT_EXTRACTION"
+  },
+  "browserAppCheck": {
+    "verified": true,
+    "elapsedMs": 1317
+  },
+  "compactReview": {
+    "extraction": {
+      "scenario": "BOOKING",
+      "policy": "EXACTLY_ONE",
+      "requests": 20
+    },
+    "reference": "EXACTLY_ONE",
+    "approvedRequests": 20
+  }
+}

@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$ReportPath)
+param([Parameter(Mandatory)][string]$ReportPath, [switch]$RecordOracleCheck)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -21,8 +21,25 @@ try {
         $secret = Read-Host 'Render operator credential (hidden)' -AsSecureString
         $env:INVARIANTLAB_OPERATOR_TOKEN = [System.Net.NetworkCredential]::new('', $secret).Password
     }
+    $exportHash = (Get-FileHash -LiteralPath $report -Algorithm SHA256).Hash.ToLowerInvariant()
     node (Join-Path $root 'scripts/Verify-WorkbenchReport.mjs') $report --render
     if ($LASTEXITCODE) { throw 'The export could not be verified against Render.' }
+    if ($RecordOracleCheck) {
+        $run = (Get-Content -Raw -LiteralPath $report | ConvertFrom-Json).report
+        if ($run.id -notmatch '^[0-9a-f-]{36}$' -or (Get-FileHash -LiteralPath $report).Hash -ine $exportHash) {
+            throw 'The selected export changed during verification.'
+        }
+        $payload = @{candidate=$run.candidate; policy=$run.policy; approvedRequests=$run.approvedRequests} | ConvertTo-Json -Compress
+        $headers = @{Origin=$targets.hosting; Authorization=('Bearer ' + $env:INVARIANTLAB_OPERATOR_TOKEN)}
+        $oracle = Invoke-RestMethod -Method Post -Uri ($targets.api + '/api/specs/validate') -Headers $headers -Body $payload -ContentType 'application/json' -MaximumRedirection 0 -TimeoutSec 90
+        if ($oracle.status -cne 'MATCH_IN_BOUNDED_DOMAIN' -or $oracle.comparedStates -ne 256 -or
+            $oracle.falseAccept -ne 0 -or $oracle.falseReject -ne 0 -or -not $oracle.dsl) { throw 'Java oracle recheck did not match the approved candidate.' }
+        $receipt = [ordered]@{runId=$run.id; exportSha256=$exportHash; checkedAt=[DateTimeOffset]::UtcNow.ToString('o')
+            retainedReportDeepEqual=$true; oracleStatus=$oracle.status; comparedStates=$oracle.comparedStates
+            falseAccept=$oracle.falseAccept; falseReject=$oracle.falseReject; dsl=$oracle.dsl}
+        $receipt | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $root ('.local/verified-' + $run.id + '.json')) -Encoding utf8
+        Write-Host 'Retained report and Java oracle verified. The local receipt is ready.'
+    }
 } finally {
     foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name, $saved[$name], 'Process') }
     if ($secret) { $secret.Dispose() }

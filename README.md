@@ -1,61 +1,58 @@
 # InvariantLab
 
-테스트가 성공했어도 판정 조건이 틀리면 결함을 놓칠 수 있다. InvariantLab은 예약 규칙을 사용자가 선택한 독립 정책과 비교한 뒤, 격리된 PostgreSQL에서 동시 요청을 실행해 커밋 행과 응답을 대조한다. 예를 들어 “저장 건수 ≤ 1”만 검사한 후보는 “한 명이 예약에 성공해야 한다”는 정책에서 잘못된 합성 상태 127개를 통과시켰다.
+A reservation test can report one success even when it tells the wrong customer they won. InvariantLab checks the proposed **test rule** against a human-approved policy, runs concurrent requests against PostgreSQL, and compares client acknowledgements with committed rows.
 
-## 로컬 실행
+## Review the production run
 
-Firebase Hosting과 무료 Render 웹·PostgreSQL 구성, 운영자 접근 방법, 외부 검증 진행 상태는 배포 문서에 있다. [Render 배포](docs/RENDER.md) · [실측 상태](docs/IMPLEMENTATION_STATUS.md)
+Open **Review a production run** on the hosted workbench, or append `/judge.html` to its address. The public page works in a fresh Chrome session. Choose **Guarded run**, then **Seeded reporting fault**. The committed user stays at 1 while the acknowledged user changes from 1 to 0. Both counts stay at one. Only the winner check changes. Download the original JSON and the separate Render verification receipt there. The review reads fixed synthetic evidence and makes no model or database calls. [English judging instructions](docs/submission/JUDGING.md) · [Production export](benchmarks/production-booking-20261130.json) · [Recheck receipt](benchmarks/production-booking-check-20261130.json)
 
-Windows에서 Docker Desktop의 Linux 엔진, JDK 21, Maven 3.9+, Node 24.18.0과 npm을 사용했다. 저장소 루트에서 PowerShell 창 두 개를 연다.
+| Production booking, 30 Nov 2026 | Measured result |
+|---|---|
+| Firebase in Chrome | App Check 1.317 s. Requested `ONLY_ON_DEVICE`, observed `ON_DEVICE`. Initialization 0.005 s, inference **41.636 s**, total AI time 41.641 s. |
+| Independent approval | The model extracted `BOOKING / EXACTLY_ONE / 20`. The operator approved the policy and count, reviewed the Java DSL and authorized execution. |
+| Java oracle | 256 bounded synthetic states, 0 false accepts, 0 false rejects. Revalidating the exported candidate on Render reproduced this result. |
+| PostgreSQL | 20 requests, one committed row, one successful acknowledgement, zero capacity left. The slot and winner matched. Guarded run **PASS**, read-only fault replay **FAIL**. |
+| Subsequent retrieval | The authenticated Render report for `23f04c62-1e8f-4fc6-955e-91a511817815` matched the entire exported server report. SDK timings come from Chrome. |
 
-첫 번째 창에서 프로젝트 전용 PostgreSQL과 Spring API를 시작한다. 스크립트는 PATH 또는 IntelliJ의 Maven을 찾고, 처음 실행할 때 로컬 DB 비밀번호를 Git에서 제외한 `.env`에 생성한다.
+## How the workbench works
+
+1. Enter an English booking requirement or use the manual template. Firebase AI Logic can propose the scenario, policy and request count. The tester can require a winner, allow zero winners, request clarification or reject an unsupported domain.
+2. Review the independent policy and count. Java compiles the approved intent into a small DSL. The bounded oracle returns the first contradictory state for a weak rule. Under the exactly-one policy, checking only that at most one row committed produced **127 false accepts**.
+3. Authorize the database run. The bounded job queue runs synthetic requests against PostgreSQL and retains a JSON report. The second protocol exercises a fixed virtual-points debit with a shared idempotency key, receipts and rollback checks. [Java compiler](backend/src/main/java/lab/invariant/engine/IntentCompiler.java) · [Fixture SQL](backend/src/main/java/lab/invariant/db/FixtureService.java) · [API](docs/API.md)
+
+The Chrome app calls the Firebase AI Logic SDK at runtime and records the source returned by the SDK. Cloud-capable modes require an exact built-in public synthetic sample and explicit consent. Editing a requirement resets its route to device-only. A failed extraction offers manual review. The hosted operator workflow also requires App Check for Firebase requests and an operator credential for the Render API. [SDK entry point](frontend/src/firebase.ts) · [Route enforcement](frontend/src/rules.ts) · [Recorded device-preferred document fallback to cloud](benchmarks/firebase-hybrid-document-rule-20261130.json)
+
+## Earlier Firebase comparison
+
+The original 54 attempts cover eight distinct synthetic inputs and three requested inference modes. Full specification generation matched the expected disposition 4/27 times. Compact extraction plus Java compilation matched 19/27. The change included the prompt, the output shape and Java support for both booking policies. One runtime error remains in the denominator. The later production booking is a separate case. The participant study has **zero submitted human comparisons**. User time savings, general model accuracy and competitor comparisons remain unmeasured. [Protocol and breakdown](benchmarks/INTENT_STUDY.md) · [All 54 attempts](benchmarks/intent-firebase-study-20261130.json) · [Study procedure](docs/PARTICIPANT_STUDY.md)
+
+## Run the workbench locally
+
+Use JDK 21, Maven 3.9+, Node 24 and Docker with a Linux container engine. On Windows, open two PowerShell terminals in the repository root.
 
 ```powershell
-.\scripts\Start-Backend.ps1
+# Terminal 1. Creates a private local DB password on the first run.
+./scripts/Start-Backend.ps1
 ```
 
-두 번째 창에서 영어 UI를 시작한다.
-
 ```powershell
+# Terminal 2
 npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run dev
 ```
 
-Chrome에서 [로컬 워크벤치](http://127.0.0.1:5173)를 연다. 수동 템플릿과 DB 검증은 Firebase 계정 없이 사용할 수 있다. Vite가 API 요청을 로컬 Spring 서비스의 8080번 포트로 전달하며, PostgreSQL은 루프백의 55432번 포트를 사용한다.
+Open the local workbench and run a manual booking or points fixture. For a booking, read the requirement, choose the reference policy, select **Use manual template → Validate against reference policy**, review it, then approve the database run. The manual workflow needs no Firebase account or production token. To make new AI calls, supply your own registered web configuration and App Check setup. [Local workbench](http://127.0.0.1:5173/) · [Local reviewer page](http://127.0.0.1:5173/judge.html) · [Firebase setup](docs/FIREBASE.md) · [Configuration template](experiments/stage05-firebase/.env.example)
 
-| 사용 목적 | 진입점 |
-|---|---|
-| 정식 제품 | [워크벤치](http://127.0.0.1:5173/)에서 예약 또는 포인트 프로토콜을 선택한다. 보고서는 실제 DB 관측, 승인 정책 및 규칙 출처를 담는다. |
-| 실제 사람의 수동·Hybrid 비교 | [참가 페이지](http://127.0.0.1:5173/participant.html)에서 같은 네 문장을 두 방식으로 수행한다. [참가 안내](docs/PARTICIPANT_STUDY.md) |
-| 고정 SDK 비교 재현 | [Stage 5 진단 페이지](http://127.0.0.1:5174/intent-study.html)는 기계 측정과 재현을 위한 별도 앱이다. [54회 측정](benchmarks/INTENT_STUDY.md) |
-| 배포 빌드 검증 | `npm.cmd --prefix frontend run build` 후 `node scripts/Verify-Hosting.mjs`를 실행한다. 격리된 PostgreSQL과 같은 출처에서 서비스하는 Compose 구성이 있다. [배포 절차](docs/DEPLOYMENT.md) · [외부 Hosting 확인 결과](benchmarks/s12-hosting-20261130.json) |
+```sh
+mvn -B -ntp -f backend/pom.xml clean verify
+npm --prefix frontend test
+npm --prefix frontend run build
+node scripts/Verify-Hosting.mjs
+npm --prefix frontend run test:judge
+```
 
-## Try a verification run
+The last command uses installed Chrome and an ephemeral local preview of the built app. Firebase Hosting serves the public UI. Render runs the protected Spring API and private PostgreSQL. Public assets preserve the approved run through the judging period independently of the operational database's seven-day history. [Deployment](docs/RENDER.md) · [Implementation record](docs/IMPLEMENTATION_STATUS.md) · [Korean guide](README.ko.md)
 
-1. Select **Single-slot booking**, **Exactly one commit**, and 20 parallel requests.
-2. Click **Use manual template**, then **Validate against reference policy**. Open **Validated DSL** to inspect the rule. To see a counterexample, keep only the `COMMITTED` assertion and change its operator to `LE`. Validate again, then restore the template to proceed.
-3. Approve the validated rule and click **Run verification**. Compare the committed and successful user IDs in **Run evidence**. **Export JSON** downloads the observation, approved policy and candidate provenance.
-4. Select **Idempotent points debit** and approve the fixed protocol. The report shows the balance immediately after rollback and after 20 retries with the same request key.
+## License
 
-## 구조와 증거
-
-| 구성 요소 | 확인할 내용 |
-| --- | --- |
-| React · TypeScript · Firebase AI Logic | 브라우저에서 요구사항을 입력하거나 수동 템플릿을 선택한다. 민감·미분류 입력에는 기기 전용 정책을 적용한다. 클라우드 경로는 공개 합성 입력에 대해 별도 동의가 필요하다. 요청 모드와 실제 SDK가 보고한 추론 출처를 구분한다. |
-| Java DSL · Test Oracle | 서버가 JSON 중복 키, 타입, 필드, 전제조건 및 승인된 요청 수를 검사한다. 정확히 한 건과 최대 한 건의 정책을 구별하고, 제한 상태 탐색에서 예상 판정과 다른 첫 반례를 돌려준다. [문법과 탐색 범위](docs/ENGINE.md) |
-| Spring JDBC · Flyway · PostgreSQL 17 | 예약은 조건부 UPDATE와 유일성 제약으로 보호한다. 포인트 차감은 동일 키·동일 금액에 기존 영수증을 반환한다. 실험은 실행 ID별로 분리한 합성 행만 사용한다. [재현 절차 및 실험 기록](docs/POSTGRES.md) |
-| 비동기 REST API | 작업 상태와 업무 판정을 분리하고 실행 요청, 승인 정보, 관측값을 PostgreSQL에 저장한다. 제한된 대기열·기한·대기 중 취소를 지원한다. [API 계약](docs/API.md) |
-
-2026-11-30 KST 의도 추출 단계에서 DSL·반례 탐색·PostgreSQL·의도 컴파일러 회귀 72/72가 통과했다. S12 최종 Maven 빌드는 비동기 수명과 배포 경계 검증까지 포함해 **79/79**가 통과했다. 예약 및 포인트 각각 10회 × 20개 작업에서 예약은 매회 커밋 1건·잔여 0, 포인트는 롤백 직후 원장 0건·잔액 1000, 재시도 후 1건·990이었다. Chrome 158에서 예약 두 정책과 포인트 시나리오의 보고서 세 건을 내보냈다. 보고 코드에 식별자 변환 오류를 주입한 읽기 전용 대조군은 두 예약 실행에서 모두 FAIL이었다. [최종 제품 QA](benchmarks/s11-product-qa-20261130.json) · [의도 추출 단계 기준점](benchmarks/intent-regression-20261130.json) · [브라우저 실측 데이터](benchmarks/p0-browser.json)
-
-합성 상태 탐색과 로컬 DB 실험이 검증한 범위는 제공된 두 시나리오다. 고객 수요, 실제 운영 장애 검출률, 다른 도구 대비 우위는 미검증이다. 과거 SQLite 관측과 새로운 PostgreSQL 측정치는 각 실험 기록에서 구별한다. 공개 배포와 해커톤 제출은 별도 단계다. Firebase의 기기·클라우드 실증 결과는 실행 출처별 검증 기록에서 확인할 수 있다. [구현 현황](docs/IMPLEMENTATION_STATUS.md)
-
-Firebase 실측에서 같은 Chrome 프로필의 App Check 토큰 발급과 두 SDK 추론 출처를 확인했다. 고정 텍스트 5건씩에서 기대 판정은 기기 전용 0/5, 클라우드 전용 4/5, 기기 우선 0/5였다. 동일한 합성 요구사항을 텍스트 문서로 보낸 별도 Hybrid 요청은 클라우드로 자동 전환됐고 Java 검증을 통과했다. [실행별 시간과 판정](benchmarks/firebase-inference-20261130.json) · [생성된 규칙과 Java DSL](benchmarks/firebase-hybrid-document-rule-20261130.json)
-
-워크벤치의 **Extract intent**는 자연어에서 예약 도메인, 정책, 요청 수를 제안한다. **Reference policy**에서 사용자가 업무 의도와 수량을 별도로 확인하고 **Compile approved intent**를 누르면 Java가 고정 전제조건과 검증식을 생성한다. 동일한 영어 합성 문장에 대한 새 SDK 실험에서 기존 전체 명세 생성은 4/27, 의도 추출과 Java 컴파일은 19/27이 기대 동작과 일치했다. 기기 출처에서 모호한 문장에 대한 명확화는 0/4였다. 수동 템플릿은 독립 정책과 수량을 제공했을 때 8/8이었고, 사용자 작업 시간은 측정하지 않았다. [실험 설계와 결과](benchmarks/INTENT_STUDY.md) · [실제 응답에서 PostgreSQL까지 재검증](benchmarks/intent-booking-replay-20261130.json)
-
-## Verification commands
-
-From the repository root with Docker running, use `mvn -B -ntp -f backend/pom.xml clean verify` to compile the engine, run JUnit and PostgreSQL Testcontainers tests, and package the backend. On Windows, run `.\scripts\Test-Stage6.ps1` to reproduce the protected cases from the historical Stage 6 harness. With the local UI and API running, use `node frontend/test/browser-smoke.mjs` to repeat the Chrome manual workflow. Install Google Chrome and the frontend dependencies first.
-
-For Firebase diagnostics, enter the registered web configuration and site key in the ignored `experiments/stage05-firebase/.env.local`. Register any localhost App Check debug token privately in the Firebase console and keep App Check enforcement enabled. The workbench reads this file unless `frontend/.env.local` exists. [Configuration template](experiments/stage05-firebase/.env.example) · [Firebase setup and evidence](docs/FIREBASE.md)
+The project’s original code is available under Apache License 2.0. Dependencies retain their own licenses. [License](LICENSE)

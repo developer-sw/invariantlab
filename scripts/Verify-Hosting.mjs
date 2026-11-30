@@ -13,13 +13,15 @@ const evidencePaths = [
   'experiments/stage06-transaction/offline/results.json','experiments/stage07-comparison/results.txt',
   'benchmarks/firebase-cloud-text-rule-20261130.json','benchmarks/p0-browser.json',
   'benchmarks/intent-firebase-study-20261130.json','benchmarks/intent-firebase-summary-20261130.json',
-  'benchmarks/intent-booking-replay-20261130.json'
+  'benchmarks/intent-booking-replay-20261130.json','benchmarks/production-booking-20261130.json',
+  'benchmarks/production-booking-check-20261130.json','benchmarks/firebase-hybrid-document-rule-20261130.json'
 ];
 const evidenceHashes = new Set(await Promise.all(evidencePaths.map(async path => digest(await readFile(resolve(root,path))))));
 const files = (await readdir(dist,{recursive:true,withFileTypes:true}))
   .filter(entry => entry.isFile())
   .map(entry => relative(dist,resolve(entry.parentPath,entry.name)).replaceAll('\\','/'));
-for (const html of ['index.html','participant.html']) {
+const entryPages = ['index.html','participant.html','judge.html'];
+for (const html of entryPages) {
   assert.ok(files.includes(html), 'Missing product entry ' + html);
   const content = await readFile(resolve(dist,html),'utf8');
   const modules = [...content.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]);
@@ -27,7 +29,7 @@ for (const html of ['index.html','participant.html']) {
   for (const url of modules) assert.ok(files.includes(url.replace(/^\//,'')), 'Unresolved local script');
 }
 for (const name of files) {
-  assert.ok(['index.html','participant.html'].includes(name) ||
+  assert.ok(entryPages.includes(name) ||
     /^assets\/[\w.-]+-[A-Za-z0-9_-]{8}\.(css|js|json|txt)$/.test(name), 'Unexpected file in the Hosting upload directory');
   assert.ok(!/(^|\/)(\.|node_modules\/)|\.(?:map|log|pem|key|ts|tsx)$/i.test(name), 'Unexpected private build file');
   assert.ok(!/(?:intent-study|diagnostic|stage05-firebase)/i.test(name),'Diagnostic page in production release');

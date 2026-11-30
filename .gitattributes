@@ -1,3 +1,5 @@
 # Preserve hash-verifiable synthetic evidence and frozen experiment sources on Windows.
 benchmarks/*.json -text
+# Preserve the recorded PowerShell receipt's original line endings.
+benchmarks/production-booking-check-20261130.json whitespace=trailing-space,space-before-tab,cr-at-eol
 experiments/stage05-firebase/*.mjs text eol=lf

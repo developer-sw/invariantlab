@@ -155,3 +155,17 @@ Chrome 자동 회귀에서 실제 Spring·PostgreSQL로 수동 예약 두 정책
 2. Render에서 웹 서비스가 **Live**가 되면 공개 `.onrender.com` 주소를 확인한다. `./scripts/Publish-Hosting.ps1 -RenderOrigin <Render의-HTTPS-출처>`는 실제 서비스의 준비 상태·운영자 인증 요구·Hosting Origin 허용을 확인한 후, 해당 출처로 새 빌드를 생성하여 정적 Hosting만 배포한다. 이어서 공용 HTTPS의 응답 바이트와 헤더를 확인한다. [배포 스크립트](../scripts/Publish-Hosting.ps1)
 3. 운영 Hosting 주소에서 Render 운영자 토큰을 **Operator credential**에 직접 입력한다. **Verify App Check → Extract intent** 실행 후 사람 본인이 독립 정책·요청 수를 선택하고 의도를 승인한다. **Compile approved intent**로 DSL·오라클 결과를 읽고 실행 승인 후 **Run verification → Export JSON**을 완료한다. 토큰 값은 로컬 보고서에도 들어가지 않는다. 같은 조건으로 로컬 기기 검증도 가능하다.
 4. 로컬 보고서는 `node scripts/Verify-WorkbenchReport.mjs "<파일>"`로 확인한다. 이 프로젝트에서 배포한 Render 보고서는 `./scripts/Verify-HostedReport.ps1 -ReportPath "<파일>"`로 대조한다. 배포 때 로컬에 저장한 확인된 출처를 사용하고, 운영자 자격증명은 숨김 입력으로 받는다. 검증기는 저장된 DB 보고서 전체와 다운로드한 내용을 대조한다. SDK 출처·App Check 시간은 브라우저 관측값이다. [운영 보고서 확인](../scripts/Verify-HostedReport.ps1) · [보고서 검증기](../scripts/Verify-WorkbenchReport.mjs)
+
+## S15 · 실제 운영 전체 경로 완료
+
+2026-11-30 18:27 KST, 사용자가 운영 Chrome에서 Firebase App Check, 기기 추론, 독립 정책·요청 수 승인, DSL 확인 및 PostgreSQL 실행을 거쳐 보고서를 내려받았다. 실행 ID는 `23f04c62-1e8f-4fc6-955e-91a511817815`다. App Check **1,317ms**, 모드 **ONLY_ON_DEVICE**, 실제 출처 **ON_DEVICE**, 초기화 **5ms**, 추론 **41,636ms**, 전체 AI 처리 **41,641ms**였다. 자연어에서 BOOKING / EXACTLY_ONE / 20을 추출했다. 이 1회는 이전 Firebase 54회의 분모·중앙값에 합산하지 않았다.
+
+18:35 KST에 사용자 숨김 인증으로 운영 Render의 실행 ID별 저장 보고서를 다시 조회했다. 내려받은 서버 보고서 전체가 동등했고, 공개 원본 SHA-256과 대조 영수증의 해시가 일치했다. 같은 후보를 운영 Java에서 다시 검증해 DSL, 256개 상태, 거짓 수락·거짓 거절 각 0건을 확인했다. 빈 슬롯 1개로 시작해 요청 20건 후 커밋 1건, 성공 응답 1건, 잔여 0이었다. 커밋한 합성 사용자와 성공 응답 사용자는 모두 1이었고 슬롯도 일치했다. 결과는 SUCCEEDED / PASS였다. 응답 사용자 번호를 0으로 바꾼 읽기 전용 대조군은 FAIL이었다. API 대조는 PostgreSQL에 저장된 관측을 조회했다. 운영 DB 원시 테이블을 별도 SQL 세션에서 재조회하지는 않았다. [원본 보고서](../benchmarks/production-booking-20261130.json) · [Render 영수증 및 DSL](../benchmarks/production-booking-check-20261130.json)
+
+## S16 · 공개 심사 경로와 제출 전 검증
+
+Spark Hosting에 `/judge.html`을 게시했다. 새 Chrome 세션에서 운영자 토큰 없이 두 관측을 바꿔 보고 후보의 다섯 조건을 비교하고 원본과 영수증을 다운로드했다. 23개 파일의 외부 응답 바이트를 대조했다. 심사 페이지는 정적 파일만 읽는다. 새 Java·DB 작업은 로컬 워크벤치에서 직접 수행할 수 있다. Maven 86/86, 프런트엔드 21/21, Stage 5 59/59, 집계·배포 계약 5/5가 통과했다. 기존 320px 레이아웃 회귀에서 발견한 메뉴 넘침을 수정하고 재검증했다. 실제 사용자 비교 실험 접수는 0건이며 시간 단축, 편의성 및 경쟁 제품 대비 우위는 미검증이다. [종합 검증](submission/RELEASE.md)
+
+## S17 · 영어 시연 및 Devpost 제출 준비
+
+공개 원본 코드에 소유자가 선택한 Apache-2.0을 적용했다. 영어 README, 심사 안내, Devpost 초안, 영어 음성·자막을 포함한 2분 17초 시연 MP4를 준비했다. 영상은 실제 로컬 Java 검증 동작과 배포된 화면에서 조회한 운영 증거를 담았다. 제출용 링크와 영상은 소유자의 로컬 패키지에 있다. 공개 YouTube 영상 URL 등록과 Devpost 최종 제출은 남아 있다. 마감은 2026-12-01 07:00 KST다. [영문 제출 초안](submission/DEVPOST.md) · [심사 절차](submission/JUDGING.md) · [라이선스](../LICENSE)

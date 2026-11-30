@@ -163,7 +163,7 @@ footer span { margin-right: auto; font-weight: 700; }
 }
 @media (max-width: 680px) {
   .topbar { display: grid; grid-template-columns: auto 1fr; gap: .2rem .5rem; padding-top: .7rem; }
-  .top-links { grid-row: 2; grid-column: 1 / -1; gap: 1.45rem; }
+  .top-links { grid-row: 2; grid-column: 1 / -1; min-width: 0; flex-wrap: wrap; gap: 0 1.15rem; }
   .top-links a { padding: .43rem 0 .47rem; }
   .connection { grid-column: 2; grid-row: 1; }
   .intro { grid-template-columns: 1fr; padding: 1.5rem 0 1.1rem; gap: 1rem; }

@@ -9,7 +9,7 @@ export default defineConfig({
   resolve: { dedupe:['firebase'] },
   build: {
     rollupOptions: {
-      input: { workbench:local + 'index.html', participant:local + 'participant.html' }
+      input: { workbench:local + 'index.html', participant:local + 'participant.html', judge:local + 'judge.html' }
     }
   },
   server: {

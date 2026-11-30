@@ -10,7 +10,8 @@
     "test:browser": "node test/browser-smoke.mjs",
     "test:privacy": "node test/privacy-browser.mjs",
     "test:intent": "node test/intent-browser.mjs",
-    "test:render": "node test/render-browser.mjs"
+    "test:render": "node test/render-browser.mjs",
+    "test:judge": "node test/judge-browser.mjs"
   },
   "dependencies": {
     "firebase": "13.0.0",

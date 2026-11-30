@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:03,164
+Twenty people try to book the last slot.
+
+2
+00:00:03,164 --> 00:00:09,095
+A database can store exactly one booking and still tell the wrong person they won.
+
+3
+00:00:09,095 --> 00:00:11,072
+Invariant Lab checks both sides.
+
+4
+00:00:11,680 --> 00:00:17,331
+The workbench asks Firebase for the scenario, policy, and request count.
+
+5
+00:00:17,331 --> 00:00:23,497
+A person independently selects the intended policy, approves the compiled rule, and
+
+6
+00:00:23,497 --> 00:00:25,552
+separately authorizes database execution.
+
+7
+00:00:26,160 --> 00:00:28,689
+Here is a live local check.
+
+8
+00:00:28,689 --> 00:00:33,327
+Requiring at most one stored row lets an empty result pass.
+
+9
+00:00:33,327 --> 00:00:39,229
+Against the exactly one policy, Java finds one hundred twenty seven false accepts and
+
+10
+00:00:39,229 --> 00:00:40,072
+blocks execution.
+
+11
+00:00:40,680 --> 00:00:46,581
+In the production export, App Check took one point three one seven seconds.
+
+12
+00:00:46,581 --> 00:00:48,397
+Firebase reported on-device inference.
+
+13
+00:00:48,397 --> 00:00:53,845
+Initialization took five milliseconds, inference took forty one point six three six
+
+14
+00:00:53,845 --> 00:00:59,746
+seconds, and total AI time was forty one point six four one seconds.
+
+15
+00:01:00,360 --> 00:01:04,269
+The operator approved exactly one booking across twenty requests.
+
+16
+00:01:04,269 --> 00:01:09,482
+We retrieved the retained report from Render and checked the candidate again.
+
+17
+00:01:09,482 --> 00:01:15,563
+Java found zero false accepts and zero false rejects across two hundred fifty six
+
+18
+00:01:15,563 --> 00:01:16,431
+synthetic states.
+
+19
+00:01:17,040 --> 00:01:20,673
+This public review reads the measured run.
+
+20
+00:01:20,673 --> 00:01:23,268
+PostgreSQL committed synthetic user one.
+
+21
+00:01:23,268 --> 00:01:26,900
+Exactly one client succeeded, also user one.
+
+22
+00:01:26,900 --> 00:01:31,052
+The slot was correct and no capacity remained.
+
+23
+00:01:31,680 --> 00:01:34,430
+Switch to the recorded reporting fault.
+
+24
+00:01:34,430 --> 00:01:37,180
+The acknowledgement now names user zero.
+
+25
+00:01:37,180 --> 00:01:41,305
+The row count and success count still look right.
+
+26
+00:01:41,305 --> 00:01:44,972
+The winner check fails, without changing the database.
+
+27
+00:01:45,600 --> 00:01:49,958
+An earlier eight-input study kept all fifty four attempts.
+
+28
+00:01:49,958 --> 00:01:53,832
+Full generation matched four of twenty seven decisions.
+
+29
+00:01:53,832 --> 00:01:58,191
+Compact extraction plus Java matched nineteen of twenty seven.
+
+30
+00:01:58,191 --> 00:02:00,612
+This production run is separate.
+
+31
+00:02:01,240 --> 00:02:06,426
+For a fixed public document, the device-preferred Firebase route returned a cloud
+
+32
+00:02:06,426 --> 00:02:06,858
+result.
+
+33
+00:02:06,858 --> 00:02:08,587
+Edited inputs stay local.
+
+34
+00:02:08,587 --> 00:02:14,638
+Judges can compare the records and download the evidence without a credential, or run
+
+35
+00:02:14,638 --> 00:02:16,366
+a fresh database locally.
