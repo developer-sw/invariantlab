@@ -1,0 +1,35 @@
+Java=21.0.12.1+1-1-deb13u1-Debian
+Offline synthetic domain: committed=0..3, successes=0..3, remaining=-1..2, two boolean flags; states=256
+upper_bound_only | falseAccept=127/255 | falseReject=0/1 | equivalentInDomain=false
+  false-accept witness: Outcome[committed=0, successes=0, remaining=-1, slotMatch=false, winnerMatch=false]
+exact_count_only | falseAccept=63/255 | falseReject=0/1 | equivalentInDomain=false
+  false-accept witness: Outcome[committed=1, successes=0, remaining=-1, slotMatch=false, winnerMatch=false]
+omit_winner | falseAccept=1/255 | falseReject=0/1 | equivalentInDomain=false
+  false-accept witness: Outcome[committed=1, successes=1, remaining=0, slotMatch=true, winnerMatch=false]
+omit_capacity | falseAccept=3/255 | falseReject=0/1 | equivalentInDomain=false
+  false-accept witness: Outcome[committed=1, successes=1, remaining=-1, slotMatch=true, winnerMatch=true]
+incorrect_zero | falseAccept=1/255 | falseReject=1/1 | equivalentInDomain=false
+  false-accept witness: Outcome[committed=0, successes=1, remaining=0, slotMatch=true, winnerMatch=true]
+  false-reject witness: Outcome[committed=1, successes=1, remaining=0, slotMatch=true, winnerMatch=true]
+complete_exact | falseAccept=0/255 | falseReject=0/1 | equivalentInDomain=true
+exact candidate under AT_MOST_ONE policy: Comparison[expectedValid=2, expectedInvalid=254, falseAccept=0, falseReject=1, firstFalseAccept=null, firstFalseReject=Outcome[committed=0, successes=0, remaining=1, slotMatch=true, winnerMatch=true]]
+REJECT unknown_key: unknown key: sql
+REJECT unknown_field: No enum constant InvariantDslSpike.Field.UNKNOWN
+REJECT unknown_operator: No enum constant InvariantDslSpike.Op.NE
+REJECT invalid_boolean: invalid boolean assertion
+REJECT boolean_ordering: invalid boolean assertion
+REJECT duplicate_assertion: duplicate assertion: COMMITTED
+REJECT duplicate_metadata: duplicate key: version
+REJECT missing_precondition: required scenario facts missing
+REJECT missing_metadata: required metadata missing
+REJECT out_of_range_requests: parallel requests out of range
+REJECT negative_value: invalid unsigned integer: -1
+REJECT empty_assertions: empty assertions
+REJECT unsupported_version: unsupported version
+REJECT unsupported_scenario: unsupported scenario
+REJECT oversize: input too large or missing
+NOT_APPLICABLE missing EMPTY_SLOT
+NOT_APPLICABLE missing ALL_REQUESTS_VALID
+NOT_APPLICABLE missing NO_EXTERNAL_FAILURE
+RUN_CONFIG_MISMATCH candidate=5 approved=20 (separate from semantic comparison)
+PASS: candidates=6, malformedRejected=15/15, missingFacts=3/3, policy and run-configuration distinction checks passed

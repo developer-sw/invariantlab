@@ -1,0 +1,3 @@
+# Preserve hash-verifiable synthetic evidence and frozen experiment sources on Windows.
+benchmarks/*.json -text
+experiments/stage05-firebase/*.mjs text eol=lf

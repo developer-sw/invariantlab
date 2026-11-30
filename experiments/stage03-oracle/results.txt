@@ -1,0 +1,9 @@
+fixtures=12 valid=2 invalid=10
+upper_bound_only | detected=1/10 | falseReject=0/2 | missed=[no_commit, all_rejected, double_success, no_success_response, capacity_not_decremented, negative_capacity, wrong_slot, wrong_winner, wrong_slot_and_winner] | rejectedValid=[]
+exact_rows_only | detected=3/10 | falseReject=0/2 | missed=[double_success, no_success_response, capacity_not_decremented, negative_capacity, wrong_slot, wrong_winner, wrong_slot_and_winner] | rejectedValid=[]
+rows_and_responses | detected=5/10 | falseReject=0/2 | missed=[capacity_not_decremented, negative_capacity, wrong_slot, wrong_winner, wrong_slot_and_winner] | rejectedValid=[]
+omit_identity | detected=7/10 | falseReject=0/2 | missed=[wrong_slot, wrong_winner, wrong_slot_and_winner] | rejectedValid=[]
+omit_capacity | detected=8/10 | falseReject=0/2 | missed=[capacity_not_decremented, negative_capacity] | rejectedValid=[]
+complete_fixture_rule | detected=10/10 | falseReject=0/2 | missed=[] | rejectedValid=[]
+always_pass | detected=0/10 | falseReject=0/2 | missed=[no_commit, all_rejected, double_booking, double_success, no_success_response, capacity_not_decremented, negative_capacity, wrong_slot, wrong_winner, wrong_slot_and_winner] | rejectedValid=[]
+always_fail | detected=10/10 | falseReject=2/2 | missed=[] | rejectedValid=[valid_winner_A, valid_winner_B]
