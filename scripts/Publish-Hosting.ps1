@@ -42,6 +42,9 @@ try {
     if ($LASTEXITCODE) { throw 'The Hosting release command failed. Check CLI access and Spark quota in the Firebase console.' }
     node scripts/Verify-Hosting.mjs --live
     if ($LASTEXITCODE) { throw 'The release was submitted, but public response verification failed.' }
+    $localDirectory = New-Item -ItemType Directory -Path (Join-Path $root '.local') -Force
+    @{ hosting = $env:INVARIANTLAB_HOSTING_ORIGIN; api = $RenderOrigin } | ConvertTo-Json |
+        Set-Content -LiteralPath (Join-Path $localDirectory.FullName 'hosted-report-origins.json') -Encoding utf8
 } finally {
     foreach ($name in $restore.Keys) { [Environment]::SetEnvironmentVariable($name, $restore[$name], 'Process') }
     Pop-Location

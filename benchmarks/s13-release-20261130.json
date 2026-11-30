@@ -36,11 +36,36 @@
     }
   },
   "publicDeploymentCheck": {
-    "firebaseCliSignedInAccountsAtCheck": 0,
-    "firebaseHostingManagementAccess": "authentication required",
-    "defaultHostingHttps": { "/": 404, "/participant.html": 404, "/api/scenarios": 404 },
+    "initialCheck": { "firebaseCliSignedInAccounts": 0, "managementAccess": "authentication required", "https": { "/": 404, "/participant.html": 404, "/api/scenarios": 404 } },
+    "hostingPreviewRelease": {
+      "firebaseCliSignedInAccounts": 1,
+      "defaultSiteVerifiedInSelectedProject": true,
+      "staticPublish": "success",
+      "externalHttpsBytesMatched": 15,
+      "externalHeadersMatched": true,
+      "https": { "/": 200, "/participant.html": 200, "/api/scenarios": 404 },
+      "behavior": "published product with model and database execution locked pending Render connection"
+    },
     "renderBlueprintSchema": "validated against official schema",
-    "renderDashboardProvisioning": "not confirmed",
+    "githubRenderDeploymentObserved": true,
+    "renderConnectedRelease": {
+      "checkedAt": "2026-11-30T18:15:49+09:00",
+      "githubRenderDeployment": 8161491565,
+      "postgresProviderDeployment": 8161460362,
+      "postgresProviderStatus": "success",
+      "sourceCommit": "3c81fb4",
+      "providerDeploymentStatus": "success",
+      "registeredApiOriginInPublishedBundle": true,
+      "publicReadiness": 200,
+      "registeredHostingPreflight": 204,
+      "registeredOriginWithoutOperator": 401,
+      "missingOrigin": 403,
+      "unregisteredOrigin": 403,
+      "externalHttpsBytesMatched": 15,
+      "publicArtifactManifestSha256": "f7d08e89b3aa1d20b4626974412f03506bc4b2a0f8d78821af84d837997fe1c7",
+      "manifestFormat": "Sorted relative POSIX paths, space, lowercase SHA-256 of each file, LF (UTF-8).",
+      "externalDatabaseTransactionVerified": false
+    },
     "deployedFrontendToDatabaseRunAndExport": "not observed"
   },
   "workbenchHandoff": {
