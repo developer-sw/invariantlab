@@ -1,63 +1,95 @@
-# InvariantLab
+# InvariantLab 실행 및 검증 가이드
 
-운영 실행에서 기기 추론 41.636초, App Check 1.317초를 기록했다. Render의 저장 보고서 전체가 다운로드 원본과 일치했고 Java 재검증은 256개 상태에서 오판 0건이었다. 운영 워크벤치의 **Review a production run**은 토큰 없이 사용할 수 있다. [영어 사용법과 최신 결과](README.md) · [심사 안내](docs/submission/JUDGING.md)
+[프로젝트 소개](README.md) · [공개 데모](https://invariantlab-hybrid-spike.web.app/judge.html) · [영문 가이드](README.en.md)
 
-테스트가 성공했어도 판정 조건이 틀리면 결함을 놓칠 수 있다. InvariantLab은 예약 규칙을 사용자가 선택한 독립 정책과 비교한 뒤, 격리된 PostgreSQL에서 동시 요청을 실행해 커밋 행과 응답을 대조한다. 예를 들어 “저장 건수 ≤ 1”만 검사한 후보는 “한 명이 예약에 성공해야 한다”는 정책에서 잘못된 합성 상태 127개를 통과시켰다.
+| 확인할 내용 | 준비물 | 시작 위치 |
+| --- | --- | --- |
+| 제출 당시 정상 예약과 잘못된 성공 응답 비교 | 브라우저 | [공개 데모](https://invariantlab-hybrid-spike.web.app/judge.html) |
+| 저장된 보고서와 대조 기록의 일치 여부 | Node.js 24 | 아래 오프라인 검증 명령 |
+| 새 예약 및 포인트 차감 실행 | JDK 21, Maven 3.9 이상, Node.js 24, Docker Desktop, Chrome | [로컬 실행](README.md#run-the-workbench-locally) |
+| 실제 AI로 예약 요구사항 해석 | 로컬 실행 환경, 본인의 Firebase 웹 앱과 App Check 설정 | [Firebase 설정 안내](docs/FIREBASE.md) |
 
-## 로컬 실행
+## 저장된 결과 확인
 
-Firebase Hosting과 무료 Render 웹·PostgreSQL 구성, 운영자 접근 방법, 외부 검증 진행 상태는 배포 문서에 있다. [Render 배포](docs/RENDER.md) · [실측 상태](docs/IMPLEMENTATION_STATUS.md)
+공개 데모에서 **Guarded run**을 선택하면 DB와 성공 응답의 사용자 ID가 모두 `1`입니다. **Seeded reporting fault**로 바꾸면 응답 ID만 `0`이 되고 다섯 조건 중 **Correct winners**만 실패합니다. **Inspect the Java DSL and oracle recheck**에서 검증에 쓰인 규칙을 볼 수 있습니다.
 
-Windows에서 Docker Desktop의 Linux 엔진, JDK 21, Maven 3.9+, Node 24.18.0과 npm을 사용했다. 저장소 루트에서 PowerShell 창 두 개를 연다.
+저장소 루트에서 다음 명령을 실행하면 패키지 설치나 서버 연결 없이 [원본 보고서](benchmarks/production-booking-20261130.json)와 [재검증 기록](benchmarks/production-booking-check-20261130.json)을 확인합니다.
 
-첫 번째 창에서 프로젝트 전용 PostgreSQL과 Spring API를 시작한다. 스크립트는 PATH 또는 IntelliJ의 Maven을 찾고, 처음 실행할 때 로컬 DB 비밀번호를 Git에서 제외한 `.env`에 생성한다.
-
-```powershell
-.\scripts\Start-Backend.ps1
+```sh
+node benchmarks/verify-production-booking.mjs
 ```
 
-두 번째 창에서 영어 UI를 시작한다.
+스크립트는 두 파일의 무결성, 실행 ID, 검증 규칙과 관측값을 검사합니다. 2026년 11월 30일에는 운영자 인증을 거쳐 Render API에서 다시 조회한 서버 보고서가 내려받은 보고서와 일치했습니다. 당시 대조 범위는 서버에 저장된 보고서까지이며 별도 SQL 세션에서 원본 테이블을 다시 조회하지 않았습니다.
 
-```powershell
-npm.cmd --prefix frontend ci
-npm.cmd --prefix frontend run dev
-```
+## 서버와 워크벤치 준비
 
-Chrome에서 [로컬 워크벤치](http://127.0.0.1:5173)를 연다. 수동 템플릿과 DB 검증은 Firebase 계정 없이 사용할 수 있다. Vite가 API 요청을 로컬 Spring 서비스의 8080번 포트로 전달하며, PostgreSQL은 루프백의 55432번 포트를 사용한다.
+[로컬 실행 절차](README.md#run-the-workbench-locally)에 따라 서버와 프론트엔드를 실행합니다. Windows용 [시작 스크립트](scripts/Start-Backend.ps1)는 기존 DB 설정이 없으면 첫 실행 때 비밀번호를 생성해 저장소 루트의 `.env`에 저장합니다. 이 파일은 Git 추적 대상에서 제외됩니다.
 
-| 사용 목적 | 진입점 |
-|---|---|
-| 정식 제품 | [워크벤치](http://127.0.0.1:5173/)에서 예약 또는 포인트 프로토콜을 선택한다. 보고서는 실제 DB 관측, 승인 정책 및 규칙 출처를 담는다. |
-| 실제 사람의 수동·Hybrid 비교 | [참가 페이지](http://127.0.0.1:5173/participant.html)에서 같은 네 문장을 두 방식으로 수행한다. [참가 안내](docs/PARTICIPANT_STUDY.md) |
-| 고정 SDK 비교 재현 | [Stage 5 진단 페이지](http://127.0.0.1:5174/intent-study.html)는 기계 측정과 재현을 위한 별도 앱이다. [54회 측정](benchmarks/INTENT_STUDY.md) |
-| 배포 빌드 검증 | `npm.cmd --prefix frontend run build` 후 `node scripts/Verify-Hosting.mjs`를 실행한다. 격리된 PostgreSQL과 같은 출처에서 서비스하는 Compose 구성이 있다. [배포 절차](docs/DEPLOYMENT.md) · [외부 Hosting 확인 결과](benchmarks/s12-hosting-20261130.json) |
-
-## Try a verification run
-
-1. Select **Single-slot booking**, **Exactly one commit**, and 20 parallel requests.
-2. Click **Use manual template**, then **Validate against reference policy**. Open **Validated DSL** to inspect the rule. To see a counterexample, keep only the `COMMITTED` assertion and change its operator to `LE`. Validate again, then restore the template to proceed.
-3. Approve the validated rule and click **Run verification**. Compare the committed and successful user IDs in **Run evidence**. **Export JSON** downloads the observation, approved policy and candidate provenance.
-4. Select **Idempotent points debit** and approve the fixed protocol. The report shows the balance immediately after rollback and after 20 retries with the same request key.
-
-## 구조와 증거
-
-| 구성 요소 | 확인할 내용 |
+| 서비스 | 로컬 주소 |
 | --- | --- |
-| React · TypeScript · Firebase AI Logic | 브라우저에서 요구사항을 입력하거나 수동 템플릿을 선택한다. 민감·미분류 입력에는 기기 전용 정책을 적용한다. 클라우드 경로는 공개 합성 입력에 대해 별도 동의가 필요하다. 요청 모드와 실제 SDK가 보고한 추론 출처를 구분한다. |
-| Java DSL · Test Oracle | 서버가 JSON 중복 키, 타입, 필드, 전제조건 및 승인된 요청 수를 검사한다. 정확히 한 건과 최대 한 건의 정책을 구별하고, 제한 상태 탐색에서 예상 판정과 다른 첫 반례를 돌려준다. [문법과 탐색 범위](docs/ENGINE.md) |
-| Spring JDBC · Flyway · PostgreSQL 17 | 예약은 조건부 UPDATE와 유일성 제약으로 보호한다. 포인트 차감은 동일 키·동일 금액에 기존 영수증을 반환한다. 실험은 실행 ID별로 분리한 합성 행만 사용한다. [재현 절차 및 실험 기록](docs/POSTGRES.md) |
-| 비동기 REST API | 작업 상태와 업무 판정을 분리하고 실행 요청, 승인 정보, 관측값을 PostgreSQL에 저장한다. 제한된 대기열·기한·대기 중 취소를 지원한다. [API 계약](docs/API.md) |
+| 워크벤치 | [http://127.0.0.1:5173/](http://127.0.0.1:5173/) |
+| 저장된 결과 비교 | [http://127.0.0.1:5173/judge.html](http://127.0.0.1:5173/judge.html) |
+| Spring API | `127.0.0.1:8080`으로 Vite가 `/api` 요청을 전달 |
+| PostgreSQL | `127.0.0.1:55432/invariantlab` |
 
-2026-11-30 KST 의도 추출 단계에서 DSL·반례 탐색·PostgreSQL·의도 컴파일러 회귀 72/72가 통과했다. S12 최종 Maven 빌드는 비동기 수명과 배포 경계 검증까지 포함해 **79/79**가 통과했다. 예약 및 포인트 각각 10회 × 20개 작업에서 예약은 매회 커밋 1건·잔여 0, 포인트는 롤백 직후 원장 0건·잔액 1000, 재시도 후 1건·990이었다. Chrome 158에서 예약 두 정책과 포인트 시나리오의 보고서 세 건을 내보냈다. 보고 코드에 식별자 변환 오류를 주입한 읽기 전용 대조군은 두 예약 실행에서 모두 FAIL이었다. [최종 제품 QA](benchmarks/s11-product-qa-20261130.json) · [의도 추출 단계 기준점](benchmarks/intent-regression-20261130.json) · [브라우저 실측 데이터](benchmarks/p0-browser.json)
+[운영자용 워크벤치](https://invariantlab-hybrid-spike.web.app/)는 Firebase Hosting에서 제공하며 배포 당시 연결한 API 주소는 `https://invariantlab-api.onrender.com`입니다. 이 주소는 운영자 인증이 필요한 API 서버입니다. [공개 데모](https://invariantlab-hybrid-spike.web.app/judge.html)와 로컬 실행은 이 서버에 의존하지 않습니다.
 
-합성 상태 탐색과 로컬 DB 실험이 검증한 범위는 제공된 두 시나리오다. 고객 수요, 실제 운영 장애 검출률, 다른 도구 대비 우위는 미검증이다. 과거 SQLite 관측과 새로운 PostgreSQL 측정치는 각 실험 기록에서 구별한다. 이후 Firebase Hosting과 Render에 외부 배포를 완료했다. 해커톤 제출은 소유자가 별도로 진행한다. Firebase의 기기·클라우드 실증 결과는 실행 출처별 검증 기록에서 확인할 수 있다. [구현 현황](docs/IMPLEMENTATION_STATUS.md)
+## 잘못된 예약 규칙 재현
 
-Firebase 실측에서 같은 Chrome 프로필의 App Check 토큰 발급과 두 SDK 추론 출처를 확인했다. 고정 텍스트 5건씩에서 기대 판정은 기기 전용 0/5, 클라우드 전용 4/5, 기기 우선 0/5였다. 동일한 합성 요구사항을 텍스트 문서로 보낸 별도 Hybrid 요청은 클라우드로 자동 전환됐고 Java 검증을 통과했다. [실행별 시간과 판정](benchmarks/firebase-inference-20261130.json) · [생성된 규칙과 Java DSL](benchmarks/firebase-hybrid-document-rule-20261130.json)
+1. 로컬 워크벤치에서 **Single-slot booking**, **Parallel requests** 20, **Exactly one commit**을 선택합니다.
+2. **Use manual template**을 누른 뒤 **Candidate JSON**을 아래 내용으로 교체합니다. 이 규칙은 예약이 한 건 이하로 저장됐는지만 봅니다.
 
-워크벤치의 **Extract intent**는 자연어에서 예약 도메인, 정책, 요청 수를 제안한다. **Reference policy**에서 사용자가 업무 의도와 수량을 별도로 확인하고 **Compile approved intent**를 누르면 Java가 고정 전제조건과 검증식을 생성한다. 동일한 영어 합성 문장에 대한 새 SDK 실험에서 기존 전체 명세 생성은 4/27, 의도 추출과 Java 컴파일은 19/27이 기대 동작과 일치했다. 기기 출처에서 모호한 문장에 대한 명확화는 0/4였다. 수동 템플릿은 독립 정책과 수량을 제공했을 때 8/8이었고, 사용자 작업 시간은 측정하지 않았다. [실험 설계와 결과](benchmarks/INTENT_STUDY.md) · [실제 응답에서 PostgreSQL까지 재검증](benchmarks/intent-booking-replay-20261130.json)
+```json
+{
+  "status": "READY",
+  "parallelRequests": 20,
+  "assertions": [
+    { "field": "COMMITTED", "op": "LE", "value": "1" }
+  ]
+}
+```
 
-## Verification commands
+3. **Validate against reference policy**를 누르면 `REJECTED ORACLE`과 `127 false accepts`가 표시됩니다. **Counterexample**에서 첫 반례를 확인합니다. 이 상태에서는 DB 실행 버튼이 비활성화됩니다.
+4. **Use manual template**으로 전체 규칙을 복원하고 다시 검증합니다. `MATCH IN BOUNDED DOMAIN`을 확인한 뒤 실행에 동의하고 **Run verification**을 누릅니다.
+5. **Run evidence**에서 예약자와 성공 응답 사용자를 비교하고 **Export JSON**으로 결과를 저장합니다. 실행마다 먼저 예약한 사용자 번호는 달라질 수 있습니다.
 
-From the repository root with Docker running, use `mvn -B -ntp -f backend/pom.xml clean verify` to compile the engine, run JUnit and PostgreSQL Testcontainers tests, and package the backend. On Windows, run `.\scripts\Test-Stage6.ps1` to reproduce the protected cases from the historical Stage 6 harness. With the local UI and API running, use `node frontend/test/browser-smoke.mjs` to repeat the Chrome manual workflow. Install Google Chrome and the frontend dependencies first.
+[규칙 문법과 반례 산출 방식](docs/ENGINE.md) · [브라우저 회귀 테스트](frontend/test/browser-smoke.mjs)
 
-For Firebase diagnostics, enter the registered web configuration and site key in the ignored `experiments/stage05-firebase/.env.local`. Register any localhost App Check debug token privately in the Firebase console and keep App Check enforcement enabled. The workbench reads this file unless `frontend/.env.local` exists. [Configuration template](experiments/stage05-firebase/.env.example) · [Firebase setup and evidence](docs/FIREBASE.md)
+## 동일한 포인트 차감 요청 재시도
+
+**Idempotent points debit**을 선택해 요청 수를 20으로 설정하고 고정된 실험 조건을 확인합니다. 실행에 동의한 뒤 **Run verification**을 누릅니다.
+
+| 단계 | 기대 결과 |
+| --- | --- |
+| 1,000점에서 10점을 차감한 직후 예외 발생 | 롤백 후 잔액 1,000점, 원장 0건 |
+| 같은 키와 금액으로 20회 병렬 재시도 | 잔액 990점, 원장 1건, 응답 20개가 같은 영수증을 반환 |
+| 같은 키로 11점 차감 요청 | 금액 불일치로 거부, 잔액 990점 유지 |
+
+[PostgreSQL 재현 기록](docs/POSTGRES.md) · [실제 트랜잭션 코드](backend/src/main/java/lab/invariant/db/FixtureService.java)
+
+## Firebase AI Logic으로 실행
+
+[설정 예시](experiments/stage05-firebase/.env.example)를 참고해 같은 폴더의 `.env.local`을 준비하고 [App Check 설정](docs/FIREBASE.md)을 완료합니다. `frontend/.env.local`이 있으면 워크벤치는 해당 파일을 우선합니다. 설정을 변경하면 Vite를 다시 시작합니다.
+
+1. 예약 예문을 선택하고 **Firebase App Check**를 펼친 뒤 **Verify App Check**를 누릅니다. **Extract intent**로 시나리오, 정책, 요청 수를 확인합니다.
+2. 사용자가 요구사항에 맞는 정책과 요청 수를 따로 선택합니다. 고정 전제조건을 확인한 뒤 **Compile approved intent**를 누릅니다.
+3. 검증 결과를 확인하고 실행에 동의한 뒤 **Run verification**을 누릅니다. 보고서에서 요청한 추론 모드와 SDK가 반환한 실제 추론 위치를 따로 확인합니다.
+
+제출 당시 예약 실행은 기기에서 처리했습니다. 별도의 공개 문서 실험에서는 기기 우선 요청이 클라우드로 전환됐습니다. [기기 추론 기록](benchmarks/production-booking-20261130.json) · [클라우드 전환 기록](benchmarks/firebase-hybrid-document-rule-20261130.json)
+
+## 자동화 테스트
+
+저장소 루트에서 실행합니다. 백엔드 통합 테스트는 Testcontainers로 임시 PostgreSQL을 생성합니다. 프론트엔드의 `test:judge`는 빌드 결과와 설치된 Chrome을 사용합니다.
+
+```powershell
+mvn -B -ntp -f backend/pom.xml clean verify
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run build
+node scripts/Verify-Hosting.mjs
+npm.cmd --prefix frontend run test:judge
+```
+
+서버와 프론트엔드가 실행 중이면 `node frontend/test/browser-smoke.mjs`로 수동 예약과 포인트 시나리오도 자동으로 검증할 수 있습니다.
+
+[CI 설정](.github/workflows/verify.yml) · [AI 비교 실험](benchmarks/INTENT_STUDY.md) · [참가자 실험 절차](docs/PARTICIPANT_STUDY.md) · [Firebase Hosting 배포](docs/DEPLOYMENT.md) · [Render 배포](docs/RENDER.md) · [제출 전 점검 기록](docs/submission/RELEASE.md)
